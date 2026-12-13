@@ -40,6 +40,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 .set{background:#fff;color:var(--mar);border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px;flex:none;display:flex;gap:8px;align-items:center}
 .set svg{width:20px;height:20px}
 .who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.sync.s-ok::before,.sync.s-busy::before,.sync.s-bad::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#6fd897;vertical-align:1px}.sync.s-busy::before{background:#f2b705}.sync.s-bad::before{background:#ff8a8a}
 .who span{font-weight:600;color:#fff;background:#0003;padding:8px 12px;border-radius:10px}
 .set.out{background:transparent;color:#fff;border:2px solid #fff8}
 body.locked nav{display:none}
@@ -69,7 +70,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
       <h1>Rotary works job tracker</h1>
       <p><span class="co" id="coName">Pump overhaul &amp; rotary maintenance</span> · HPCL Visakh Refinery</p>
     </div>
-    <div class="who" id="who" hidden><span id="whoName"></span><button class="set" data-a="settings" id="setBtn"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg>Settings</button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
+    <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set" data-a="settings" id="setBtn"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg>Settings</button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
   </div>
 </header>
 <nav><div class="in" id="nav">
@@ -323,9 +324,47 @@ function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LK)||'null');if
 const qs={};
 function write(path,fn){if(local){saveLocal();return Promise.resolve()}
   qs[path]=(qs[path]||Promise.resolve()).then(fn).catch(e=>toast('Could not save: '+(e&&(e.message||e.code)||'error')));return qs[path]}
-function put(c,id,obj){S[c][id]=obj;render();return write(c+'/'+id,()=>db.doc(c+'/'+id).set(obj))}
-function del(c,id){delete S[c][id];render();return write(c+'/'+id,()=>db.doc(c+'/'+id).delete())}
-function putSet(obj){S.set=obj;render();return write('settings/main',()=>db.doc('settings/main').set(obj))}
+
+/* ---------- Google Sheet storage (used outside Claude, e.g. on GitHub Pages) ---------- */
+const SHEET_URL_DEFAULT=''; /* paste the Apps Script web app URL here so every device connects automatically */
+const SUK='rotary-tracker-sheet-url',OBK='rotary-tracker-outbox';
+let sheetUrl=SHEET_URL_DEFAULT;try{sheetUrl=localStorage.getItem(SUK)||SHEET_URL_DEFAULT}catch(e){}
+let outbox=[];try{outbox=JSON.parse(localStorage.getItem(OBK)||'[]')}catch(e){}
+let syncBusy=false,syncState='',lastSync='';
+const useSheet=()=>local&&!!sheetUrl;
+const saveOB=()=>{try{localStorage.setItem(OBK,JSON.stringify(outbox))}catch(e){}};
+function sView(c,id,o){const st=x=>S.staff[x]||{};
+  if(c==='staff')return {main:[id,o.emp||'',o.name||'',o.cat||'',o.trade||'',o.phone||'',o.doj||'',o.active===false?'Inactive':'Active']};
+  if(c==='jobs')return {main:[id,o.no||'',fmtDT(o.createdAt),o.tag||'',o.eqType||'',o.unit||'',o.workType||'',o.priority||'Normal',o.wo||'',o.eng||'',(o.workers||[]).map(sName).join(', '),curStage(o),o.status||'',o.completedAt?fmtDT(o.completedAt):'',o.target||''],
+    log:(o.log||[]).map(l=>[id,o.no||'',o.tag||'',fmtDT(l.at),l.status||'',l.stage||'',[l.note,l.crew&&crewTxt(l.crew)].filter(Boolean).join(' — '),l.by||'']),
+    work:(o.work||[]).map(w=>[id,o.no||'',o.tag||'',w.date||'',w.from||'',w.to||'',String(w.hrs??''),String(w.ot??''),(w.workers||[]).map(sName).join(', '),w.note||''])};
+  if(c==='att'){const L={P:'Present',H:'Half day',A:'Absent',L:'Leave'};return {rows:Object.entries(o.r||{}).map(([sid,x])=>[id,sid,st(sid).emp||'',st(sid).name||'',st(sid).cat||'',L[x.s]||'',x.in||'',x.out||'',String(worked(x)),String(otOf(x)),x.note||'',JSON.stringify(x)])}}
+  return {}}
+function enqueue(op){if(!useSheet())return;outbox=outbox.filter(x=>!(x.c===op.c&&x.id===op.id));outbox.push(op);saveOB();clearTimeout(enqueue.t);enqueue.t=setTimeout(flush,700);syncUI()}
+async function flush(){if(syncBusy||!outbox.length||!useSheet())return;syncBusy=true;const ops=outbox.slice(0,40);syncState='saving';syncUI();
+  try{const r=await fetch(sheetUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ops})});const j=await r.json();if(!j.ok)throw new Error(j.error||'refused');
+    outbox=outbox.filter(x=>!ops.includes(x));saveOB();syncState='ok';lastSync=nowLocal()}
+  catch(e){syncState='err';clearTimeout(flush.t);flush.t=setTimeout(flush,15000)}
+  syncBusy=false;syncUI();if(outbox.length&&syncState==='ok')flush()}
+async function pull(first){if(!useSheet()||syncBusy||outbox.length)return;
+  try{const r=await fetch(sheetUrl+(sheetUrl.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(!j.ok)throw new Error(j.error||'refused');if(syncBusy||outbox.length)return;
+    const empty=!Object.keys(j.staff||{}).length&&!Object.keys(j.jobs||{}).length&&!Object.keys(j.att||{}).length;
+    if(empty&&(Object.keys(S.staff).length||Object.keys(S.jobs).length||Object.keys(S.att).length)){syncState='empty';syncUI();return}
+    S.staff=j.staff||{};S.jobs=j.jobs||{};S.att=j.att||{};if(j.set)S.set=fixSet(j.set);saveLocal();syncState='ok';lastSync=nowLocal();render()}
+  catch(e){syncState='err';if(first)toast('Could not reach the Google Sheet. Showing the copy saved on this device.')}
+  syncUI()}
+function pushAll(){if(!useSheet()){toast('Add the Google Sheet link first');return}
+  for(const [id,o] of Object.entries(S.staff))enqueue({t:'put',c:'staff',id,d:o,v:sView('staff',id,o)});
+  for(const [id,o] of Object.entries(S.jobs))enqueue({t:'put',c:'jobs',id,d:o,v:sView('jobs',id,o)});
+  for(const [id,o] of Object.entries(S.att))enqueue({t:'put',c:'att',id,d:o,v:sView('att',id,o)});
+  enqueue({t:'put',c:'set',id:'app',d:S.set});syncState='ok';toast('Uploading '+outbox.length+' records to the Google Sheet…');flush()}
+function syncUI(){const el=$('#sync');if(!el)return;if(!useSheet()){el.hidden=true;return}el.hidden=false;
+  const t=syncState==='err'?'Sheet offline · '+outbox.length+' waiting, will retry':syncState==='empty'?'Google Sheet is empty · upload from Settings':(syncState==='saving'||outbox.length)?'Saving to Google Sheet…':'Google Sheet · saved'+(lastSync?' '+lastSync.slice(11,16):'');
+  el.textContent=t;el.className='sync s-'+(syncState==='err'||syncState==='empty'?'bad':outbox.length?'busy':'ok');
+  if(syncState==='empty')banner('The Google Sheet is empty and this device has records. Open Settings and press “Upload this device’s data to the sheet”.');else if(useSheet())banner('')}
+function put(c,id,obj){S[c][id]=obj;if(c!=='users')enqueue({t:'put',c,id,d:obj,v:sView(c,id,obj)});render();return write(c+'/'+id,()=>db.doc(c+'/'+id).set(obj))}
+function del(c,id){delete S[c][id];if(c!=='users')enqueue({t:'del',c,id});render();return write(c+'/'+id,()=>db.doc(c+'/'+id).delete())}
+function putSet(obj){S.set=obj;enqueue({t:'put',c:'set',id:'app',d:obj});render();return write('settings/main',()=>db.doc('settings/main').set(obj))}
 
 /* ---------- helpers ---------- */
 const staffList=(all)=>Object.entries(S.staff).map(([id,s])=>({id,...s})).filter(s=>all||s.active!==false).sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||String(a.name).localeCompare(b.name));
@@ -578,7 +617,7 @@ function staffForm(id){const s=id?S.staff[id]:{};
 
 function settingsForm(){const s=S.set;const smp=Object.values(S.staff).some(x=>x.sample)||Object.values(S.jobs).some(x=>x.sample);
   const us=Object.entries(S.users).sort((a,b)=>String(a[1].role).localeCompare(b[1].role)||String(a[1].name).localeCompare(b[1].name));
-  openD('Settings','Workshop · admin only',`<form id="fSet"><label>Company name<input name="company" value="${esc(s.company)}" placeholder="Your contract firm's name"></label><div class="fg" style="margin-top:12px"><label>General shift starts<input type="time" name="in" value="${esc(s.in)}"></label><label>General shift ends<input type="time" name="out" value="${esc(s.out)}"></label><label>Lunch break (hours)<input type="number" step="0.25" min="0" name="brk" value="${esc(s.brk)}"></label></div><p class="note">Any time worked before the shift starts or after it ends counts as overtime.</p><div class="row"><span>${smp?'<button type="button" class="btn o" data-a="clearSample">Remove sample data</button>':''}</span><button class="btn">Save settings</button></div></form>
+  openD('Settings','Workshop · admin only',`<form id="fSet">${local?`<div class="box" style="margin-bottom:14px;border-left:5px solid var(--grn)"><b>Google Sheet storage</b><p class="note" style="margin:4px 0 10px">All records are saved in your Google Sheet so every phone and computer sees the same data. Paste the web app link from the sheet's Apps Script here.</p><label>Google Sheet link (Apps Script web app URL)<input name="sheet" type="url" value="${esc(sheetUrl)}" placeholder="https://script.google.com/macros/s/…/exec"></label><p class="note">${useSheet()?esc($('#sync')?.textContent||''):'Not connected: records are saved in this browser only.'}</p>${useSheet()?'<div class="tools"><button type="button" class="btn o sm" data-a="pullNow">Reload from sheet</button><button type="button" class="btn sm xl" data-a="pushAll">Upload this device’s data to the sheet</button></div>':''}</div>`:''}<label>Company name<input name="company" value="${esc(s.company)}" placeholder="Your contract firm's name"></label><div class="fg" style="margin-top:12px"><label>General shift starts<input type="time" name="in" value="${esc(s.in)}"></label><label>General shift ends<input type="time" name="out" value="${esc(s.out)}"></label><label>Lunch break (hours)<input type="number" step="0.25" min="0" name="brk" value="${esc(s.brk)}"></label></div><p class="note">Any time worked before the shift starts or after it ends counts as overtime.</p><div class="row"><span>${smp?'<button type="button" class="btn o" data-a="clearSample">Remove sample data</button>':''}</span><button class="btn">Save settings</button></div></form>
   ${LOGINS?`<h3>User logins</h3><p class="note" style="margin-top:-4px"><b>Admin</b>: everything, including settings, logins, staff import and deleting records. <b>Manager</b>: job cards, status updates, crew changes, work log and attendance.</p>
   <table class="stack"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr></thead><tbody>${us.map(([id,u])=>`<tr><td><b>${esc(u.name)}</b>${id===me.id?'<small>You</small>':''}</td><td>${esc(u.user)}</td><td>${esc(u.role)}</td><td><button class="btn o sm" data-a="pwUser" data-id="${esc(id)}">Reset password</button> ${id!==me.id?`<button class="btn o sm" data-a="delUser" data-id="${esc(id)}">Remove</button>`:''}</td></tr>`).join('')}</tbody></table>
   <form id="fUser" class="box" style="margin-top:12px"><b>Add a login</b><div class="fg" style="margin-top:10px"><label>Full name<input name="n" required></label><label>Username<input name="u" autocapitalize="none" required></label><label>Role<select name="r"><option>Manager</option><option>Admin</option></select></label><label>Password<input name="p" type="password" autocomplete="new-password" minlength="6" required></label></div><div class="row"><span class="note">Share the username and password with the person yourself.</span><button class="btn g">Add login</button></div></form>`:''}`)}
@@ -648,6 +687,7 @@ const ACT={
  delUser:b=>{const id=b.dataset.id;const u=S.users[id];if(u.role==='Admin'&&Object.values(S.users).filter(x=>x.role==='Admin').length<2){toast('Keep at least one admin');return}if(!armed[id]){armed[id]=1;b.textContent='Tap again to remove';setTimeout(()=>delete armed[id],4000);return}del('users',id);settingsForm();toast('Login removed')},newJob:()=>jobForm(),editJob:b=>jobForm(b.dataset.id),openJob:b=>jobDetail(b.dataset.id),
  newStaff:()=>staffForm(),editStaff:b=>staffForm(b.dataset.id),sample:()=>loadSample(),clearSample:()=>clearSample(),
  fset:b=>{const [a,k]=b.dataset.k.split('.');F[a][k]=b.dataset.v;render()},freset:b=>{const k=b.dataset.v,v=F.jobs.v;F[k]=clone(FDEF[k]);if(k==='jobs')F.jobs.v=v;render()},
+ pushAll:()=>{pushAll();closeD()},pullNow:()=>{pull(true);closeD();toast('Reloading from the Google Sheet…')},
  exp:b=>exportRep(b.dataset.v,b.dataset.f,b.dataset.id,b),attTab:b=>{attTab=b.dataset.v;render()},
  dPrev:()=>{const d=new Date(attDate+'T00:00');d.setDate(d.getDate()-1);attDate=ds(d);render()},
  dNext:()=>{const d=new Date(attDate+'T00:00');d.setDate(d.getDate()+1);attDate=ds(d);render()},
@@ -717,7 +757,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     toast(ch?'Work logged · attendance updated':'Work logged');jobDetail(id);return}
   if(f.id==='fStaff'){const id=f.dataset.id||'s'+uid();const old=S.staff[id]?clone(S.staff[id]):{};delete old.sample;delete old.wage;
     put('staff',id,{...old,name:g('name'),emp:g('emp'),cat:g('cat'),trade:g('trade'),phone:g('phone'),doj:g('doj'),active:g('active')==='1'});closeD();toast('Staff saved');return}
-  if(f.id==='fSet'&&isAdmin()){putSet({company:g('company'),in:g('in')||'08:00',out:g('out')||'16:30',brk:+g('brk')||0,v:2});closeD();toast('Settings saved')}
+  if(f.id==='fSet'&&isAdmin()){if(local){const u=g('sheet');if(u!==sheetUrl){sheetUrl=u;try{u?localStorage.setItem(SUK,u):localStorage.removeItem(SUK)}catch(_){}syncState='';if(u){syncUI();pull(true).then(()=>{if(syncState==='ok')toast('Connected to the Google Sheet')})}else{syncUI();banner('Records are kept in this browser only.')}}}putSet({company:g('company'),in:g('in')||'08:00',out:g('out')||'16:30',brk:+g('brk')||0,v:2});closeD();toast('Settings saved')}
 });
 
 function animIn(){const v=$('#view');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');clearTimeout(animIn.t);animIn.t=setTimeout(()=>v.classList.remove('enter'),1500)}
@@ -740,7 +780,9 @@ window.addEventListener('hashchange',route);
 async function init(){route();
   const timer=setTimeout(()=>banner('Still connecting to the saved records… you can keep working; changes will sync.'),10000);
   let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){}
-  if(!d){clearTimeout(timer);local=true;loadLocal();usersReady=true;restoreMe();banner('Offline mode: records are kept in this browser only. Open the app from its Claude link to share records across phones.');render();return}
+  if(!d){clearTimeout(timer);local=true;loadLocal();usersReady=true;restoreMe();
+    if(sheetUrl){syncState=outbox.length?'saving':'';syncUI();render();flush();await pull(true);setInterval(()=>{if(!document.hidden){flush();pull()}},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});return}
+    banner('Records are kept in this browser only. To keep them in Google Sheets and share them across phones and computers, add the Google Sheet link in Settings.');render();return}
   db=d;
   db.collection('users').onSnapshot(s=>{const o={};s.docs.forEach(x=>o[x.id]=x.data());S.users=o;if(!s.metadata.fromCache||s.size)usersReady=true;restoreMe();render()},e=>{usersReady=true;banner('Could not reach the login list ('+(e&&e.code)+'). Reopen the page to try again.');render()});
   const sub=c=>db.collection(c).onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(timer);banner('')}const o={};s.docs.forEach(x=>o[x.id]=x.data());S[c]=o;ready[c]=1;render()},e=>{clearTimeout(timer);ready[c]=1;banner('Could not reach saved records ('+(e&&e.code)+'). Reopen the page to try again.')});
