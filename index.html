@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotary works job tracker</title>
+<meta name="claude:search" content="A workshop job tracker for a pump overhaul and rotary maintenance contractor. Admins and managers sign in, open job cards, assign or change crew from four skill categories, resume on-hold jobs, log status updates with date and time, record work hours and overtime past the general shift, import staff lists from Excel or CSV, mark daily attendance, filter every list by date range, category, status or staff, and download reports as Excel or PDF. Liquid glass look in maroon, white, yellow and green with mechanical gear artwork and smooth motion, like a maintenance management system or job card register.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--mar:#7b1e2b;--mar2:#561320;--yel:#f2b705;--grn:#1e7a3c;--bg:light-dark(#ffffff,#170b0f);--card:light-dark(#fbf6f6,#22121a);--ink:light-dark(#22131a,#f6eef0);--mut:light-dark(#6e5a5f,#c2abb1);--line:light-dark(#ecdcdf,#3d2530);--mt:light-dark(#7b1e2b,#ff9aa8);--gt:light-dark(#1e7a3c,#6fd897)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="tooth"><rect x="-8" y="-53" width="16" height="17" rx="2.5"/></g>
+<g id="gear"><circle r="40"/><use href="#tooth"/><use href="#tooth" transform="rotate(30)"/><use href="#tooth" transform="rotate(60)"/><use href="#tooth" transform="rotate(90)"/><use href="#tooth" transform="rotate(120)"/><use href="#tooth" transform="rotate(150)"/><use href="#tooth" transform="rotate(180)"/><use href="#tooth" transform="rotate(210)"/><use href="#tooth" transform="rotate(240)"/><use href="#tooth" transform="rotate(270)"/><use href="#tooth" transform="rotate(300)"/><use href="#tooth" transform="rotate(330)"/><circle r="27" style="fill:var(--hole,#561320);opacity:.35"/><circle r="12" style="fill:var(--hole,#561320)"/></g>
+</defs></svg>
+
+<style>
+.top{background:var(--mar);color:#fff;position:relative;overflow:hidden}
+.top .in{max-width:1240px;margin:auto;padding:26px 20px 22px;display:flex;gap:20px;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.top h1{font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:.3px}
+.top p{margin:6px 0 0;color:#f3dfe2;font-size:16px}
+.top .co{color:var(--yel);font-weight:700}
+.gears{position:absolute;right:-30px;top:-40px;width:min(520px,70vw);height:260px;pointer-events:none}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 36s linear infinite}
+.rev{animation-direction:reverse;animation-duration:24s}
+.fast{animation-duration:14s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.set{background:#fff;color:var(--mar);border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px;flex:none;display:flex;gap:8px;align-items:center}
+.set svg{width:20px;height:20px}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.who span{font-weight:600;color:#fff;background:#0003;padding:8px 12px;border-radius:10px}
+.set.out{background:transparent;color:#fff;border:2px solid #fff8}
+body.locked nav{display:none}
+[hidden]{display:none!important}
+.gate{max-width:440px;margin:30px auto;background:var(--card);border:1px solid var(--line);border-top:8px solid var(--mar);border-radius:16px;padding:26px;text-align:start}
+.gate h2{font-size:34px;color:var(--mt);margin-bottom:6px}
+.gate label{margin-top:12px}
+.gate .btn{width:100%;margin-top:18px}
+.err{color:var(--mt);font-weight:700;min-height:1.4em;margin:10px 0 0}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--yel) 0 16px,var(--mar2) 16px 32px)}
+nav{background:var(--mar2);position:sticky;top:0;z-index:5}
+nav .in{max-width:1240px;margin:auto;display:flex;gap:4px;padding:0 12px;overflow-x:auto}
+nav a{color:#f3dfe2;text-decoration:none;font:700 18px "Saira Condensed",sans-serif;padding:12px 16px;border-bottom:4px solid transparent;white-space:nowrap;letter-spacing:.3px}
+nav a.on{color:#fff;border-color:var(--yel)}
+nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
+#banner{max-width:1240px;margin:12px auto 0;padding:10px 16px;background:light-dark(#fff6d6,#3a2c06);border-left:5px solid var(--yel);border-radius:6px}
+</style>
+<header class="top">
+  <svg class="gears" viewBox="0 0 520 260" aria-hidden="true">
+    <g transform="translate(390 120) scale(1.9)"><use href="#gear" class="spin" fill="#8f2a38" style="--hole:#7b1e2b"/></g>
+    <g transform="translate(240 58) scale(1.05)"><use href="#gear" class="spin rev" fill="#f2b705" style="--hole:#7b1e2b"/></g>
+    <g transform="translate(262 196) scale(.8)"><use href="#gear" class="spin rev fast" fill="#ffffff" style="--hole:#7b1e2b"/></g>
+    <g transform="translate(150 150) scale(.55)"><use href="#gear" class="spin fast" fill="#1e7a3c" style="--hole:#7b1e2b"/></g>
+  </svg>
+  <div class="in">
+    <div>
+      <h1>Rotary works job tracker</h1>
+      <p><span class="co" id="coName">Pump overhaul &amp; rotary maintenance</span> · HPCL Visakh Refinery</p>
+    </div>
+    <div class="who" id="who" hidden><span id="whoName"></span><button class="set" data-a="settings" id="setBtn"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg>Settings</button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
+  </div>
+</header>
+<nav><div class="in" id="nav">
+  <a href="#dashboard">Dashboard</a><a href="#jobs">Job cards</a><a href="#staff">Staff</a><a href="#attendance">Attendance</a><a href="#overtime">Overtime</a>
+</div></nav>
+<div id="banner" hidden></div>
+
+<style>
+main{max-width:1240px;margin:auto;padding:22px 16px 60px}
+.hd{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:6px 0 16px}
+.hd h2{font-size:clamp(28px,4vw,40px);color:var(--mt)}
+.hd p{margin:4px 0 0;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:2px solid var(--mar);background:var(--mar);color:#fff;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.btn.g{background:var(--grn);border-color:var(--grn)}
+.btn.o{background:transparent;color:var(--mt);border-color:currentColor}
+.btn.y{background:var(--yel);border-color:var(--yel);color:#2b1a00}
+.btn.sm{min-height:36px;padding:5px 12px;font-size:15px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.seg button:focus-visible,.card:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;color:var(--mut)}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font-size:24px;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.box h3 svg{width:22px;height:22px;color:var(--mt)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.kpi{border-radius:14px;padding:16px;background:var(--card);border:1px solid var(--line)}
+.kpi b{display:block;font:800 clamp(36px,5vw,50px)/1 "Saira Condensed",sans-serif;color:var(--mt)}
+.kpi span{font-weight:600;color:var(--mut);font-size:15px}
+.kpi.m{background:var(--mar);border-color:var(--mar)}.kpi.m b,.kpi.m span{color:#fff}
+.kpi.y{background:var(--yel);border-color:var(--yel)}.kpi.y b,.kpi.y span{color:#2b1a00}
+.kpi.g{background:var(--grn);border-color:var(--grn)}.kpi.g b,.kpi.g span{color:#fff}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:9px 0;font-weight:600;font-size:15px}
+.bar i{display:block;height:20px;background:light-dark(#f1e5e7,#342029);border-radius:5px;overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:5px}
+.bar em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}
+th{text-align:start;font-size:13px;color:var(--mut);font-weight:700;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td small{display:block;color:var(--mut);font-size:13px}
+.num{text-align:end;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:700;font-size:13px;white-space:nowrap}
+.s-open{background:var(--yel);color:#2b1a00}.s-in-progress{background:var(--mar);color:#fff}.s-on-hold{background:light-dark(#e9dfe1,#40303a);color:var(--ink)}.s-completed{background:var(--grn);color:#fff}.s-closed{background:light-dark(#d6eadb,#1d3a28);color:var(--gt)}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;border:1.5px solid var(--line);white-space:nowrap;margin:2px 4px 2px 0}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 14px 26px;border-left:3px solid var(--line);margin-left:8px}
+.tl li::before{content:"";position:absolute;left:-9px;top:3px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--mar)}
+.tl li.c::before{border-color:var(--grn);background:var(--grn)}
+.tl li:last-child{border-color:transparent}
+.tl b{display:block}.tl small{color:var(--mut);font-size:13px}.tl p{margin:3px 0 0}
+.welcome{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:16px}
+.welcome h3{font-size:32px;color:var(--mt)}
+.welcome ol{padding-left:20px;margin:12px 0 16px}
+.welcome svg{width:100%;max-height:220px}
+@media(max-width:700px){.welcome{grid-template-columns:1fr}.welcome svg{display:none}}
+.note{font-size:13px;color:var(--mut)}
+.fbar{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
+.fact{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:10px}
+.btn.xl{background:var(--grn);border-color:var(--grn)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--grn);color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;z-index:50;max-width:90vw}
+</style>
+<main id="view"><p class="empty">Loading…</p></main>
+
+<style>
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--mar);border-radius:14px;padding:16px;cursor:pointer;text-align:start;width:100%;display:block}
+.card.st-completed,.card.st-closed{border-top-color:var(--grn)}.card.st-open{border-top-color:var(--yel)}.card.st-on-hold{border-top-color:var(--mut)}
+.card .r{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card h4{font:800 28px/1.05 "Saira Condensed",sans-serif;margin:8px 0 2px;color:var(--mt)}
+.card .w{font-weight:600}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mut);font-size:14px;margin-top:8px}
+.prog{height:8px;background:light-dark(#f1e5e7,#342029);border-radius:4px;margin:12px 0 6px;overflow:hidden}
+.prog b{display:block;height:100%;background:var(--yel)}
+.card.st-completed .prog b,.card.st-closed .prog b{background:var(--grn)}
+.last{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fb{border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:40px}
+.fb.on{background:var(--mar);border-color:var(--mar);color:#fff}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:0 12px;min-height:40px;min-width:40px;font-weight:800;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg .P.on{background:var(--grn);color:#fff}.seg .H.on{background:var(--yel);color:#2b1a00}.seg .A.on{background:var(--mar);color:#fff}.seg .L.on{background:light-dark(#6e5a5f,#c2abb1);color:var(--bg)}
+.att input{min-height:40px;padding:6px 8px}
+.att td{white-space:nowrap}
+.att td:first-child{white-space:normal;min-width:150px}
+.mgrid td,.mgrid th{padding:5px 4px;text-align:center;font-size:13px;border:1px solid var(--line)}
+.mgrid td:first-child,.mgrid th:first-child{text-align:start;white-space:nowrap;position:sticky;left:0;background:var(--card);z-index:1;padding-inline:8px}
+.mgrid .P{color:var(--gt);font-weight:800}.mgrid .A{color:var(--mt);font-weight:800}.mgrid .H{color:#b98900;font-weight:800}.mgrid .L{color:var(--mut);font-weight:800}
+.mgrid .ot{box-shadow:inset 0 -3px 0 var(--yel)}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+</style>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,96vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0007}
+dialog::backdrop{background:#2a0a10aa}
+.dh{background:var(--mar);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;gap:10px;align-items:start;position:sticky;top:0;z-index:2}
+.dh h2{font-size:30px}.dh small{color:#f3dfe2;font-weight:600}
+.x{background:transparent;border:2px solid #fff8;color:#fff;border-radius:9px;min-width:44px;min-height:44px;font-size:22px;cursor:pointer;flex:none}
+.db{padding:18px 20px 24px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:12px}
+.ck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:4px 12px;max-height:260px;overflow:auto;border:1.5px solid var(--line);border-radius:10px;padding:10px}
+.ck label{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:500;min-height:36px}
+.ck input{width:20px;height:20px;min-height:0;flex:none}
+.ck h5{grid-column:1/-1;margin:8px 0 0;font-size:13px;color:var(--mut)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin:4px 0 14px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.info span{display:block;font-size:13px;color:var(--mut);font-weight:600}.info b{font:700 20px "Saira Condensed",sans-serif}
+.db h3{font-size:22px;color:var(--mt);margin:20px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:14px}
+.desc{white-space:pre-wrap;margin:0 0 6px}
+</style>
+<style>
+/* ===== Liquid glass theme ===== */
+:root{--gl:light-dark(rgba(255,255,255,.5),rgba(40,14,23,.5));--gl2:light-dark(rgba(255,255,255,.76),rgba(42,15,25,.78));--edge:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.14));--edge2:light-dark(rgba(123,30,43,.10),rgba(255,255,255,.07));--sh:0 12px 34px -12px light-dark(rgba(90,19,32,.28),rgba(0,0,0,.6));--ez:cubic-bezier(.22,.9,.24,1);--line:light-dark(rgba(123,30,43,.13),rgba(255,255,255,.1))}
+body{background:light-dark(#f8eff2,#0f0609)}
+.liquid{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.liquid i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.42;animation:drift 28s ease-in-out infinite alternate;will-change:transform}
+.liquid i:nth-child(1){width:48vw;height:48vw;left:-12vw;top:6vh;background:#b3263d}
+.liquid i:nth-child(2){width:34vw;height:34vw;right:-8vw;top:28vh;background:#f2b705;animation-duration:34s;opacity:.3}
+.liquid i:nth-child(3){width:42vw;height:42vw;left:28vw;bottom:-16vw;background:#1e7a3c;animation-duration:40s;opacity:.3}
+.liquid i:nth-child(4){width:26vw;height:26vw;left:58vw;top:-8vw;background:#7b1e2b;animation-duration:24s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(7vw,-5vh) scale(1.14)}100%{transform:translate(-5vw,6vh) scale(.92)}}
+.box,.kpi,.card,.fbar,.welcome,.gate,.info div,.ck,#banner{background:var(--gl);-webkit-backdrop-filter:blur(22px) saturate(175%);backdrop-filter:blur(22px) saturate(175%);border:1px solid var(--edge2);box-shadow:var(--sh),inset 0 1px 0 var(--edge),inset 0 -1px 0 var(--edge2)}
+#banner{border-left:5px solid var(--yel)}
+.fbar{border-left:5px solid var(--yel)}
+.gate{border-top:6px solid var(--mar)}
+.card{border-top:5px solid var(--mar)}.card.st-completed,.card.st-closed{border-top-color:var(--grn)}.card.st-open{border-top-color:var(--yel)}.card.st-on-hold{border-top-color:#8a7a7e}
+.kpi.m{background:linear-gradient(140deg,rgba(158,40,60,.9),rgba(105,22,38,.86))}
+.kpi.y{background:linear-gradient(140deg,rgba(255,214,80,.92),rgba(242,183,5,.86))}
+.kpi.g{background:linear-gradient(140deg,rgba(44,160,82,.9),rgba(22,104,50,.86))}
+.top{background:linear-gradient(135deg,rgba(123,30,43,.96),rgba(88,19,34,.92) 55%,rgba(130,34,50,.9));box-shadow:0 14px 40px -16px rgba(90,19,32,.6)}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 50%);pointer-events:none}
+.gears{transition:transform .8s var(--ez);transform:translate(calc(var(--px,0)*-18px),calc(var(--py,0)*-12px))}
+.set{background:rgba(255,255,255,.9);box-shadow:0 6px 20px -8px rgba(0,0,0,.4),inset 0 1px 0 #fff;transition:transform .3s var(--ez),box-shadow .3s}
+.set:hover{transform:translateY(-2px)}.set.out{background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.who span{background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+nav{background:rgba(66,13,24,.74);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.1)}
+nav .in{padding:6px 12px;gap:6px}
+nav a{border:0;border-radius:11px;padding:8px 16px;transition:background .3s var(--ez),color .3s,transform .3s var(--ez)}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateY(-1px)}
+nav a.on{background:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 14px -6px rgba(0,0,0,.4)}
+.btn{position:relative;overflow:hidden;transition:transform .3s var(--ez),box-shadow .3s var(--ez),background .3s,color .3s;box-shadow:0 8px 20px -10px rgba(123,30,43,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.42) 50%,transparent 70%);transform:translateX(-130%);transition:transform .8s var(--ez);pointer-events:none}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(123,30,43,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:hover::after{transform:translateX(130%)}
+.btn:active:not(:disabled){transform:scale(.96)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.o{background:var(--gl);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 16px -10px rgba(123,30,43,.5),inset 0 1px 0 var(--edge)}
+.btn.xl{box-shadow:0 8px 20px -10px rgba(30,122,60,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .65s var(--ez) forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.fb{background:var(--gl);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--edge2);box-shadow:inset 0 1px 0 var(--edge);transition:transform .3s var(--ez),background .3s,color .3s,box-shadow .3s}
+.fb:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(123,30,43,.5),inset 0 1px 0 var(--edge)}
+.fb.on{background:linear-gradient(140deg,#962a3c,#6a1524);color:#fff;border-color:transparent}
+input,select,textarea{background:var(--gl2);border-color:var(--edge2);transition:border-color .25s,box-shadow .25s,background .25s}
+input:hover,select:hover,textarea:hover{border-color:rgba(123,30,43,.35)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--mar);box-shadow:0 0 0 4px rgba(123,30,43,.14)}
+.card,.kpi{position:relative;overflow:hidden;transition:transform .45s var(--ez),box-shadow .45s var(--ez)}
+.card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 26px 44px -18px rgba(90,19,32,.5),inset 0 1px 0 var(--edge)}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 20px 36px -18px rgba(90,19,32,.45),inset 0 1px 0 var(--edge)}
+.card::before,.kpi::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before,.kpi:hover::before{opacity:1}
+.box{transition:box-shadow .4s var(--ez)}
+tbody tr{transition:background .25s}
+tbody tr:hover{background:light-dark(rgba(123,30,43,.06),rgba(255,255,255,.05))}
+.bar i,.prog{background:light-dark(rgba(123,30,43,.08),rgba(255,255,255,.08));box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.bar i b,.prog b{box-shadow:inset 0 1px 0 rgba(255,255,255,.45);transition:width .8s var(--ez)}
+.pill,.chip{transition:transform .25s var(--ez)}.chip:hover,.pill:hover{transform:translateY(-1px)}
+.chip{background:var(--gl);border-color:var(--edge2)}
+.seg{background:var(--gl)}.seg button{background:transparent;transition:background .25s,color .25s}
+.seg button:hover:not(.on){background:light-dark(rgba(123,30,43,.08),rgba(255,255,255,.08))}
+.tl li::before{transition:transform .3s var(--ez)}.tl li:hover::before{transform:scale(1.25)}
+dialog{background:var(--gl2);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--edge);box-shadow:0 30px 80px -20px rgba(42,10,16,.6),inset 0 1px 0 var(--edge)}
+dialog[open]{animation:dlgIn .5s var(--ez)}
+dialog::backdrop{background:rgba(42,10,16,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .35s ease}
+.dh{background:linear-gradient(135deg,rgba(130,32,48,.96),rgba(90,19,34,.94))}
+.x{transition:transform .35s var(--ez),background .3s}.x:hover{transform:rotate(90deg);background:rgba(255,255,255,.12)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(24px) scale(.95)}}
+@keyframes fade{from{opacity:0}}
+#toast{background:rgba(30,122,60,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 34px -12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+#toast:not([hidden]){animation:toastIn .5s var(--ez)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,24px) scale(.95)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes grow{from{transform:scaleX(0)}}
+.enter>*,.enter .kpis>*,.enter .jobs>*,.enter .cols>*{animation:rise .65s var(--ez) both}
+.enter>*:nth-child(2){animation-delay:.05s}.enter>*:nth-child(3){animation-delay:.1s}.enter>*:nth-child(4){animation-delay:.15s}.enter>*:nth-child(5){animation-delay:.2s}.enter>*:nth-child(6){animation-delay:.25s}.enter>*:nth-child(n+7){animation-delay:.3s}
+.enter .kpis>*:nth-child(2),.enter .jobs>*:nth-child(2),.enter .cols>*:nth-child(2){animation-delay:.12s}
+.enter .kpis>*:nth-child(3),.enter .jobs>*:nth-child(3){animation-delay:.18s}.enter .kpis>*:nth-child(4),.enter .jobs>*:nth-child(4){animation-delay:.24s}
+.enter .kpis>*:nth-child(5),.enter .jobs>*:nth-child(5){animation-delay:.3s}.enter .kpis>*:nth-child(6),.enter .jobs>*:nth-child(6){animation-delay:.36s}
+.enter .kpis>*:nth-child(n+7),.enter .jobs>*:nth-child(n+7){animation-delay:.42s}
+.enter .bar i b,.enter .prog b{transform-origin:left;animation:grow 1.1s var(--ez) .3s both}
+#cDot,#cRing{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .3s,width .35s var(--ez),height .35s var(--ez),margin .35s var(--ez),background .35s,border-color .35s}
+#cDot{width:8px;height:8px;margin:-4px 0 0 -4px;background:#7b1e2b;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+#cRing{width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid rgba(123,30,43,.5);background:rgba(242,183,5,.06);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}
+#cRing.big{width:62px;height:62px;margin:-31px 0 0 -31px;border-color:rgba(242,183,5,.95);background:rgba(242,183,5,.14)}
+#cRing.down{width:28px;height:28px;margin:-14px 0 0 -14px;background:rgba(123,30,43,.18)}
+body.cur-on:not(.dlg-open) #cDot,body.cur-on:not(.dlg-open) #cRing{opacity:1}
+@media (pointer:coarse){#cDot,#cRing{display:none}}
+@media (prefers-reduced-motion:reduce){#cDot,#cRing,.liquid i{display:none}}
+</style>
+<div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="cDot" aria-hidden="true"></div><div id="cRing" aria-hidden="true"></div>
+<dialog id="dlg"><div id="dlgIn"></div></dialog>
+<div id="toast" hidden role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const today=()=>ds(new Date());
+const nowLocal=()=>{const d=new Date();return ds(d)+'T'+p2(d.getHours())+':'+p2(d.getMinutes())};
+const thisMonth=()=>today().slice(0,7);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD=d=>{if(!d)return '—';const [y,m,dd]=d.slice(0,10).split('-');return +dd+' '+MON[+m-1]+' '+y};
+const fmtDT=s=>s?fmtD(s)+(s.length>10?' · '+s.slice(11,16):''):'—';
+const dayN=(a,b)=>Math.round((new Date(b.slice(0,10)+'T00:00')-new Date(a.slice(0,10)+'T00:00'))/864e5);
+const clone=o=>JSON.parse(JSON.stringify(o??null));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const r2=x=>Math.round(x*100)/100;
+const slug=s=>String(s||'').toLowerCase().replace(/\s+/g,'-');
+const gearIco='<svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:var(--card)"/></svg>';
+
+const CATS=['High Skilled','Skilled','Semi Skilled','Unskilled'];
+const CATC={'High Skilled':'#7b1e2b','Skilled':'#1e7a3c','Semi Skilled':'#f2b705','Unskilled':'#8a7a7e'};
+const STAT=['Open','In Progress','On Hold','Completed','Closed'];
+const STATC={'Open':'#f2b705','In Progress':'#7b1e2b','On Hold':'#8a7a7e','Completed':'#1e7a3c','Closed':'#5aa874'};
+const STAGES=['Job opened','Isolation / work permit','Dismantling','Inspection & measurement','Repair / machining','Parts replacement','Reassembly','Alignment','Trial run','Handover to HPCL'];
+const WTYPES=['Pump overhaul','Mechanical seal replacement','Bearing replacement','Alignment','Coupling work','Rotary inspection','Gland packing','Impeller / wear ring work','Other'];
+const EQT=['Centrifugal pump','Reciprocating pump','Screw / gear pump','Compressor','Steam turbine','Fan / blower','Gearbox','Agitator / mixer','Other'];
+const TRADES=['Supervisor','Fitter','Machinist','Welder','Rigger','Helper','Electrician','Other'];
+const PRI=['Normal','Urgent','Emergency'];
+
+const DEFSET={company:'',brk:0.5,otx:2,in:'08:00',out:'16:30',v:2};
+const S={staff:{},jobs:{},att:{},users:{},set:{...DEFSET}};
+const fixSet=o=>o&&o.v>=2?{...DEFSET,...o}:{...DEFSET,company:(o&&o.company)||'',otx:(o&&o.otx)||2};
+let db=null,local=false,me=null,usersReady=false;const ready={staff:0,jobs:0,att:0};
+const isAdmin=()=>!!me&&me.role==='Admin';
+const LOGINS=false; /* set to true to switch admin/manager logins back on */
+const LK='rotary-tracker-v1';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)};
+const banner=m=>{const b=$('#banner');b.textContent=m;b.hidden=!m};
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LK)||'null');if(o){S.staff=o.staff||{};S.jobs=o.jobs||{};S.att=o.att||{};S.users=o.users||{};S.set=fixSet(o.set)}}catch(e){}}
+const qs={};
+function write(path,fn){if(local){saveLocal();return Promise.resolve()}
+  qs[path]=(qs[path]||Promise.resolve()).then(fn).catch(e=>toast('Could not save: '+(e&&(e.message||e.code)||'error')));return qs[path]}
+function put(c,id,obj){S[c][id]=obj;render();return write(c+'/'+id,()=>db.doc(c+'/'+id).set(obj))}
+function del(c,id){delete S[c][id];render();return write(c+'/'+id,()=>db.doc(c+'/'+id).delete())}
+function putSet(obj){S.set=obj;render();return write('settings/main',()=>db.doc('settings/main').set(obj))}
+
+/* ---------- helpers ---------- */
+const staffList=(all)=>Object.entries(S.staff).map(([id,s])=>({id,...s})).filter(s=>all||s.active!==false).sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||String(a.name).localeCompare(b.name));
+const sName=id=>S.staff[id]?.name||'(removed)';
+const tm=t=>{const [h,m]=String(t||'0:0').split(':');return (+h||0)*60+(+m||0)};
+function span(a,b){if(!a||!b)return 0;let h=(tm(b)-tm(a))/60;if(h<0)h+=24;if(h>5)h-=(+S.set.brk||0);return r2(Math.max(0,h))}
+const normH=()=>span(S.set.in,S.set.out)||8;
+/* overtime = time worked before the general shift starts or after it ends */
+function otCalc(a,b){if(!a||!b)return 0;const s=tm(S.set.in),e=tm(S.set.out),x=tm(a);let y=tm(b);if(y<x)y+=1440;const before=Math.max(0,Math.min(y,s)-x),after=Math.max(0,y-Math.max(x,e));return r2((before+after)/60)}
+const worked=r=>(r&&(r.s==='P'||r.s==='H'))?span(r.in,r.out):0;
+function otOf(r){if(!r||!(r.s==='P'||r.s==='H'))return 0;if(r.ot!==undefined&&r.ot!==null&&r.ot!=='')return +r.ot||0;return otCalc(r.in,r.out)}
+const hhmm=t=>{const [h,m]=String(t||'').split(':').map(Number);if(isNaN(h))return t||'';return (h%12||12)+':'+p2(m||0)+(h<12?' AM':' PM')};
+const attOf=(d)=>(S.att[d]&&S.att[d].r)||{};
+function monthStats(m){const st={};for(const [d,doc] of Object.entries(S.att)){if(!d.startsWith(m))continue;for(const [sid,r] of Object.entries(doc.r||{})){const o=st[sid]||(st[sid]={P:0,H:0,A:0,L:0,ot:0,otd:0,hrs:0});o[r.s]=(o[r.s]||0)+1;const ot=otOf(r);o.ot+=ot;if(ot>0)o.otd++;o.hrs+=worked(r)}}return st}
+const jobList=()=>Object.entries(S.jobs).map(([id,j])=>({id,...j})).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+const lastLog=j=>(j.log||[])[(j.log||[]).length-1];
+function pct(j){if(j.status==='Completed'||j.status==='Closed')return 100;let i=0;for(const l of j.log||[])i=Math.max(i,STAGES.indexOf(l.stage));return Math.round((i+1)/STAGES.length*100)}
+function curStage(j){const l=[...(j.log||[])].reverse().find(x=>x.stage);return l?l.stage:'—'}
+function jobWork(j){const w=j.work||[];const days=new Set(w.map(x=>x.date));let mh=0,ot=0;for(const x of w){const n=(x.workers||[]).length;mh+=(+x.hrs||0)*n;ot+=(+x.ot||0)*n}return {days:days.size,mh:r2(mh),ot:r2(ot)}}
+const pill=s=>`<span class="pill s-${slug(s)}">${esc(s)}</span>`;
+const chip=c=>`<span class="chip"><i style="background:${CATC[c]||'#999'}"></i>${esc(c)}</span>`;
+const bar=(l,v,max,col)=>`<div class="bar"><span>${esc(l)}</span><i><b style="width:${max?Math.round(v/max*100):0}%;background:${col}"></b></i><em>${esc(v)}</em></div>`;
+const opts=(arr,v)=>arr.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+
+/* ---------- render ---------- */
+let cur='dashboard',pend=false,jf='Active',jq='',sf='All',attDate=today(),attTab='day',attMonth=thisMonth(),otMonth=thisMonth();
+function render(){const a=document.activeElement;if(a&&$('#view').contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)){pend=true;return}
+  pend=false;$('#coName').textContent=S.set.company||'Pump overhaul & rotary maintenance';
+  if(!LOGINS&&!me)me={id:'',name:'',role:'Admin'};
+  document.body.classList.toggle('locked',!me);$('#who').hidden=!me;$('#whoName').hidden=!LOGINS;$('#outBtn').hidden=!LOGINS;
+  if(!me){gate();return}
+  $('#whoName').textContent=me.name+' · '+me.role;$('#setBtn').hidden=!isAdmin();
+  $$('#nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+cur));
+  (VIEWS[cur]||VIEWS.dashboard)();
+  if(!render.did&&(Object.keys(S.jobs).length||Object.keys(S.staff).length)){render.did=1;animIn()}}
+let gateMode='';
+function gate(){const users=Object.keys(S.users).length;
+  const mode=!usersReady?'wait':users?'login':'setup';
+  if(mode===gateMode&&$('#view .gate'))return;gateMode=mode;
+  if(mode==='wait'){V('<div class="gate"><h2>Loading…</h2><p class="note">Connecting to the workshop records.</p></div>');return}
+  if(mode==='login'){V(`<form class="gate" id="fLogin"><h2>Sign in</h2><p class="note">Admin and manager accounts are set up by the admin in Settings.</p><label>Username<input name="u" autocomplete="username" autocapitalize="none" required></label><label>Password<input name="p" type="password" autocomplete="current-password" required></label><p class="err" id="lgErr"></p><button class="btn">Sign in</button></form>`);return}
+  V(`<form class="gate" id="fSetup"><h2>Create the admin account</h2><p class="note">This is the first sign-in for this workshop. The admin can then add manager accounts from Settings.</p><label>Full name<input name="n" required></label><label>Username<input name="u" autocapitalize="none" required></label><label>Password (at least 6 characters)<input name="p" type="password" autocomplete="new-password" minlength="6" required></label><label>Repeat password<input name="p2" type="password" autocomplete="new-password" required></label><p class="err" id="lgErr"></p><button class="btn">Create admin and sign in</button></form>`)}
+async function hashPw(pw,salt){const t=salt+':'+pw;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
+const SK='rotary-tracker-me';
+function setMe(id){const u=S.users[id];if(!u){me=null;try{localStorage.removeItem(SK)}catch(e){}return}me={id,name:u.name,role:u.role};try{localStorage.setItem(SK,JSON.stringify({id,h:u.hash}))}catch(e){}}
+function restoreMe(){if(!LOGINS||!usersReady)return;let o=null;try{o=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+  if(me){const u=S.users[me.id];if(!u||(o&&o.id===me.id&&o.h!==u.hash)){setMe(null);return}me={id:me.id,name:u.name,role:u.role};return}
+  if(o&&S.users[o.id]&&S.users[o.id].hash===o.h)setMe(o.id)}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend)render()},0));
+const V=h=>{$('#view').innerHTML=h};
+
+/* ---------- filters ---------- */
+const FDEF={dash:{p:'month'},jobs:{p:'all',st:'Active',wt:'',eq:'',pr:'',sid:'',eng:'',q:'',v:'cards'},staff:{cat:'All',tr:'',act:'1',q:''},att:{cat:'',st:'',q:''},ot:{p:'month',cat:'',sid:''}};
+const F=clone(FDEF);
+const PRE=[['today','Today'],['yesterday','Yesterday'],['week','This week'],['month','This month'],['lastmonth','Last month'],['year','This year'],['all','All time'],['custom','Custom dates']];
+function range(f){const d=new Date(),t=ds(d);const sh=n=>{const x=new Date();x.setDate(x.getDate()+n);return ds(x)};
+  switch(f.p){case 'today':return [t,t];case 'yesterday':return [sh(-1),sh(-1)];case 'week':return [sh(-((d.getDay()+6)%7)),t];case 'month':return [t.slice(0,8)+'01',t];
+  case 'lastmonth':return [ds(new Date(d.getFullYear(),d.getMonth()-1,1)),ds(new Date(d.getFullYear(),d.getMonth(),0))];case 'year':return [d.getFullYear()+'-01-01',t];
+  case 'custom':return [f.from||'0000-01-01',f.to||'9999-12-31'];default:return ['0000-01-01','9999-12-31']}}
+const inR=(d,r)=>!!d&&String(d).slice(0,10)>=r[0]&&String(d).slice(0,10)<=r[1];
+function rLabel(f){const r=range(f);if(r[0]==='0000-01-01'&&r[1]==='9999-12-31')return 'All dates';if(r[0]===r[1])return fmtD(r[0]);return (r[0]==='0000-01-01'?'Up to':fmtD(r[0])+' –')+' '+(r[1]==='9999-12-31'?'onwards':fmtD(r[1]))}
+function periodCtl(k){const f=F[k];return `<label>Period<select data-flt="${k}.p">${PRE.map(([v,l])=>`<option value="${v}"${f.p===v?' selected':''}>${l}</option>`).join('')}</select></label>${f.p==='custom'?`<label>From<input type="date" data-flt="${k}.from" value="${esc(f.from||'')}"></label><label>To<input type="date" data-flt="${k}.to" value="${esc(f.to||'')}"></label>`:''}`}
+function sel(k,label,arr,all){const [a,b]=k.split('.');const v=F[a][b];return `<label>${label}<select data-flt="${k}"><option value="">${all||'All'}</option>${arr.map(x=>{const [val,l]=Array.isArray(x)?x:[x,x];return `<option value="${esc(val)}"${String(v)===String(val)?' selected':''}>${esc(l)}</option>`}).join('')}</select></label>`}
+function srch(k,ph){const [a,b]=k.split('.');return `<label>Search<input type="search" data-flt="${k}" data-live value="${esc(F[a][b]||'')}" placeholder="${esc(ph)}"></label>`}
+function fbar(key,inner,exp){return `<section class="fbar"><div class="fgrid">${inner}</div><div class="fact"><button class="btn o sm" data-a="freset" data-v="${key}">Reset filters</button>${exp?`<button class="btn sm xl" data-a="exp" data-v="${exp}" data-f="xlsx">Download Excel</button><button class="btn sm" data-a="exp" data-v="${exp}" data-f="pdf">Download PDF</button>`:''}</div></section>`}
+const fchips=(k,arr)=>{const [a,b]=k.split('.');return `<div class="filters" style="margin-bottom:10px">${arr.map(x=>`<button class="fb${x===F[a][b]?' on':''}" data-a="fset" data-k="${k}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`};
+function statsIn(r){const st={};for(const [d,doc] of Object.entries(S.att)){if(!inR(d,r))continue;for(const [sid,x] of Object.entries(doc.r||{})){const o=st[sid]||(st[sid]={P:0,H:0,A:0,L:0,ot:0,otd:0,hrs:0});o[x.s]=(o[x.s]||0)+1;const ot=otOf(x);o.ot+=ot;if(ot>0)o.otd++;o.hrs+=worked(x)}}return st}
+function filtJobs(){const f=F.jobs,r=range(f),q=(f.q||'').toLowerCase();return jobList().filter(j=>(f.st==='All'||(f.st==='Active'?['Open','In Progress','On Hold'].includes(j.status):j.status===f.st))&&(f.p==='all'||inR(j.createdAt,r))&&(!f.wt||j.workType===f.wt)&&(!f.eq||j.eqType===f.eq)&&(!f.pr||(j.priority||'Normal')===f.pr)&&(!f.sid||(j.workers||[]).includes(f.sid))&&(!f.eng||(j.eng||'')===f.eng)&&(!q||[j.no,j.tag,j.eqType,j.unit,j.workType,j.desc,j.wo,j.eng].join(' ').toLowerCase().includes(q)))}
+function filtStaff(){const f=F.staff,q=(f.q||'').toLowerCase();return staffList(true).filter(s=>(f.cat==='All'||s.cat===f.cat)&&(!f.tr||s.trade===f.tr)&&(f.act===''||(f.act==='1')===(s.active!==false))&&(!q||[s.name,s.emp,s.phone].join(' ').toLowerCase().includes(q)))}
+function filtAtt(rec){const f=F.att,q=(f.q||'').toLowerCase();return staffList().filter(s=>{if(f.cat&&s.cat!==f.cat)return false;if(q&&![s.name,s.emp].join(' ').toLowerCase().includes(q))return false;if(!rec||!f.st)return true;const x=rec[s.id];if(f.st==='N')return !x;if(f.st==='OT')return otOf(x)>0;return !!x&&x.s===f.st})}
+const ATTST=[['P','Present'],['H','Half day'],['A','Absent'],['L','Leave'],['N','Not marked'],['OT','With overtime']];
+function otData(){const f=F.ot,r=range(f);const ms=statsIn(r);const booked={};for(const j of jobList())for(const w of j.work||[])if(inR(w.date,r))for(const sid of w.workers||[])booked[sid]=(booked[sid]||0)+(+w.ot||0);
+  const staff=staffList(true).filter(s=>(ms[s.id]||s.active!==false)&&(!f.cat||s.cat===f.cat)&&(!f.sid||s.id===f.sid));
+  const rows=staff.map(s=>{const o=ms[s.id]||{ot:0,otd:0};return {s,ot:r2(o.ot),otd:o.otd,bk:r2(booked[s.id]||0)}});
+  const ids=new Set(staff.map(s=>s.id));const ents=[];for(const [d,doc] of Object.entries(S.att))if(inR(d,r))for(const [sid,x] of Object.entries(doc.r||{})){if(!ids.has(sid))continue;const ot=otOf(x);if(ot>0)ents.push({d,sid,r:x,ot})}
+  ents.sort((a,b)=>b.d.localeCompare(a.d));return {r,rows,ents}}
+const crewTxt=c=>[(c.add||[]).length?'Crew added: '+c.add.map(sName).join(', '):'',(c.rem||[]).length?'Crew released: '+c.rem.map(sName).join(', '):''].filter(Boolean).join('. ')||'Crew unchanged';
+const engList=()=>[...new Set(Object.values(S.jobs).map(j=>(j.eng||'').trim()).filter(Boolean))].sort();
+const tradeList=()=>[...new Set([...TRADES,...Object.values(S.staff).map(s=>s.trade).filter(Boolean)])];
+
+const VIEWS={
+dashboard(){
+  const f=F.dash,r=range(f),lbl=rLabel(f);
+  const jobs=jobList(),staff=staffList(),t=today(),att=attOf(t),ms=statsIn(r);
+  const cnt=s=>jobs.filter(j=>j.status===s).length;
+  const compP=jobs.filter(j=>inR(j.completedAt,r)).length,openP=jobs.filter(j=>inR(j.createdAt,r)).length;
+  const pres=staff.filter(s=>att[s.id]&&(att[s.id].s==='P'||att[s.id].s==='H')).length;
+  const otP=r2(Object.values(ms).reduce((a,o)=>a+o.ot,0));
+  const allReady=local||(ready.staff&&ready.jobs&&ready.att);
+  let h=`<div class="hd"><div><h2>Today at the workshop</h2><p>${fmtD(t)} · ${staff.length} staff on roll · ${jobs.length} job cards</p></div><div class="tools"><button class="btn" data-a="newJob">+ New job card</button><a class="btn o" href="#attendance" style="text-decoration:none;display:inline-flex;align-items:center">Mark attendance</a></div></div>`;
+  if(!staff.length&&!jobs.length){h+=`<section class="welcome"><div><h3>Set up your workshop</h3><ol><li>Add or import your staff under four skill categories.</li><li>Open a job card for each pump or rotary job and assign the crew.</li><li>Post status updates through the day: each one is stamped with date and time.</li><li>Mark attendance with in/out time; time outside the general shift is overtime.</li></ol>${isAdmin()?`<div class="tools"><button class="btn" data-a="newStaff">+ Add staff</button><button class="btn o" data-a="importStaff">Import staff</button><button class="btn y" data-a="sample" ${allReady?'':'disabled'}>Load sample data to try it</button></div><p class="note">Sample data can be removed any time from Settings.</p>`:''}</div><svg viewBox="0 0 300 200" aria-hidden="true"><g transform="translate(110 100) scale(1.3)"><use href="#gear" class="spin" fill="#7b1e2b" style="--hole:var(--card)"/></g><g transform="translate(222 62) scale(.75)"><use href="#gear" class="spin rev" fill="#f2b705" style="--hole:var(--card)"/></g><g transform="translate(225 160) scale(.6)"><use href="#gear" class="spin rev fast" fill="#1e7a3c" style="--hole:var(--card)"/></g></svg></section>`}
+  h+=fbar('dash',periodCtl('dash'),'dash');
+  h+=`<div class="kpis"><div class="kpi y"><b>${cnt('Open')}</b><span>Open jobs now</span></div><div class="kpi m"><b>${cnt('In Progress')}</b><span>In progress now</span></div><div class="kpi"><b>${cnt('On Hold')}</b><span>On hold now</span></div><div class="kpi"><b>${openP}</b><span>Opened · ${esc(lbl)}</span></div><div class="kpi g"><b>${compP}</b><span>Completed · ${esc(lbl)}</span></div><div class="kpi"><b>${pres}<small style="font-size:.5em">/${staff.length}</small></b><span>Present today</span></div><div class="kpi"><b>${otP}</b><span>OT hours · ${esc(lbl)}</span></div></div>`;
+  const mx=Math.max(1,...STAT.map(cnt));
+  const catRows=CATS.map(c=>{const ss=staff.filter(s=>s.cat===c);const p=ss.filter(s=>att[s.id]&&(att[s.id].s==='P'||att[s.id].s==='H')).length;return `<div class="bar"><span>${esc(c)}</span><i><b style="width:${ss.length?Math.round(p/ss.length*100):0}%;background:${CATC[c]}"></b></i><em>${p}/${ss.length}</em></div>`}).join('');
+  h+=`<div class="cols"><section class="box"><h3>${gearIco}Jobs by status</h3>${STAT.map(s=>bar(s,cnt(s),mx,STATC[s])).join('')}</section><section class="box"><h3>${gearIco}Attendance today by category</h3>${catRows}<p class="note">${Object.keys(att).length?'':'Attendance not marked yet for today.'}</p></section></div>`;
+  const act=jobs.filter(j=>j.status==='Open'||j.status==='In Progress'||j.status==='On Hold');
+  h+=`<section class="box" style="margin-top:16px"><h3>${gearIco}Active jobs</h3>${act.length?`<table class="stack"><thead><tr><th>Job card</th><th>Equipment</th><th>Work</th><th>Crew</th><th>Stage</th><th>Running</th><th>Status</th></tr></thead><tbody>${act.map(j=>`<tr data-a="openJob" data-id="${esc(j.id)}" style="cursor:pointer"><td><b>${esc(j.no)}</b></td><td>${esc(j.tag)}<small>${esc(j.eqType)}</small></td><td>${esc(j.workType)}</td><td>${(j.workers||[]).length}</td><td>${esc(curStage(j))}</td><td>${dayN(j.createdAt||today(),today())+1} d</td><td>${pill(j.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No active jobs.</p>'}</section>`;
+  const ups=[];for(const j of jobs)for(const l of j.log||[])if(inR(l.at,r))ups.push({...l,no:j.no,tag:j.tag,id:j.id});ups.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const otTop=Object.entries(ms).filter(([id,o])=>o.ot>0&&S.staff[id]).sort((a,b)=>b[1].ot-a[1].ot).slice(0,8);const omx=Math.max(1,...otTop.map(x=>x[1].ot));
+  h+=`<div class="cols"><section class="box"><h3>${gearIco}Job updates · ${esc(lbl)}</h3>${ups.length?`<ul class="tl">${ups.slice(0,8).map(u=>`<li class="${u.status==='Completed'?'c':''}"><b>${esc(u.no)} · ${esc(u.tag)} — ${esc(u.status)}${u.stage?' · '+esc(u.stage):''}</b><small>${fmtDT(u.at)}${u.by?' · by '+esc(u.by):''}</small>${u.note?`<p>${esc(u.note)}</p>`:''}</li>`).join('')}</ul>`:'<p class="empty">No updates in this period.</p>'}</section><section class="box"><h3>${gearIco}Overtime leaders · ${esc(lbl)}</h3>${otTop.length?otTop.map(([id,o])=>bar(sName(id),r2(o.ot),omx,'#f2b705')).join(''):'<p class="empty">No overtime in this period.</p>'}</section></div>`;
+  V(h)},
+
+jobs(){
+  const f=F.jobs,all=jobList(),js=filtJobs();
+  let h=`<div class="hd"><div><h2>Job cards</h2><p>Showing ${js.length} of ${all.length} · tap a job for status history and work log</p></div><div class="tools"><button class="btn" data-a="newJob">+ New job card</button></div></div>`;
+  h+=fchips('jobs.st',['Active','All',...STAT]);
+  h+=fbar('jobs',periodCtl('jobs')+sel('jobs.wt','Work type',WTYPES)+sel('jobs.eq','Equipment type',EQT)+sel('jobs.pr','Priority',PRI)+sel('jobs.eng','Job engineer',engList())+sel('jobs.sid','Crew member',staffList(true).map(s=>[s.id,s.name]))+srch('jobs.q','Tag, job no, unit, WO…'),'jobs');
+  h+=`<div class="filters" style="margin:0 0 12px"><button class="fb${f.v!=='table'?' on':''}" data-a="fset" data-k="jobs.v" data-v="cards">Cards</button><button class="fb${f.v==='table'?' on':''}" data-a="fset" data-k="jobs.v" data-v="table">Table</button></div>`;
+  if(!js.length)h+=`<p class="empty box">${all.length?'No job cards match these filters.':'No job cards yet.'}</p>`;
+  else if(f.v==='table')h+=`<div class="box" style="padding:6px 12px"><table class="stack"><thead><tr><th>Job card</th><th>Opened</th><th>Equipment</th><th>Work</th><th>Engineer</th><th>Crew</th><th>Stage</th><th>Last update</th><th>Status</th></tr></thead><tbody>${js.map(j=>{const l=lastLog(j);return `<tr data-a="openJob" data-id="${esc(j.id)}" style="cursor:pointer"><td><b>${esc(j.no)}</b>${j.priority&&j.priority!=='Normal'?`<small style="color:var(--mt)">${esc(j.priority)}</small>`:''}</td><td>${fmtD(j.createdAt)}</td><td>${esc(j.tag)}<small>${esc(j.eqType)}${j.unit?' · '+esc(j.unit):''}</small></td><td>${esc(j.workType)}</td><td>${esc(j.eng||'')}</td><td>${(j.workers||[]).length}</td><td>${esc(curStage(j))}</td><td>${l?fmtDT(l.at):''}</td><td>${pill(j.status)}</td></tr>`}).join('')}</tbody></table></div>`;
+  else h+=`<div class="jobs">${js.map(j=>{const l=lastLog(j);return `<button class="card st-${slug(j.status)}" data-a="openJob" data-id="${esc(j.id)}"><div class="r"><b>${esc(j.no)}</b>${pill(j.status)}</div><h4>${esc(j.tag||'—')}</h4><div class="w">${esc(j.workType)}</div><div class="meta"><span>${esc(j.eqType)}</span>${j.unit?`<span>${esc(j.unit)}</span>`:''}${j.eng?`<span>Engr: ${esc(j.eng)}</span>`:''}<span>${(j.workers||[]).length} crew</span>${j.priority&&j.priority!=='Normal'?`<span style="color:var(--mt);font-weight:700">${esc(j.priority)}</span>`:''}</div><div class="prog"><b style="width:${pct(j)}%"></b></div><div class="meta"><span>Opened ${fmtD(j.createdAt)}</span><span>Target ${fmtD(j.target)}</span></div>${l?`<div class="last"><b>${esc(l.stage||l.status)}</b> · ${fmtDT(l.at)}${l.note?`<br>${esc(l.note)}`:''}</div>`:''}</button>`}).join('')}</div>`;
+  V(h)},
+
+staff(){
+  const all=staffList(true),ms=monthStats(thisMonth()),ad=isAdmin(),ls=filtStaff();
+  const act={};for(const j of jobList())if(['Open','In Progress','On Hold'].includes(j.status))for(const w of j.workers||[])act[w]=(act[w]||0)+1;
+  let h=`<div class="hd"><div><h2>Staff</h2><p>Showing ${ls.length} of ${all.length} · present days and OT are for ${MON[new Date().getMonth()]}</p></div><div class="tools">${ad?'<button class="btn y" data-a="importStaff">Import staff</button><button class="btn" data-a="newStaff">+ Add staff</button>':''}</div></div>`;
+  h+=`<div class="kpis" style="margin-bottom:14px">${CATS.map(c=>`<div class="kpi" style="border-left:8px solid ${CATC[c]}"><b>${all.filter(s=>s.cat===c&&s.active!==false).length}</b><span>${c}</span></div>`).join('')}</div>`;
+  h+=fchips('staff.cat',['All',...CATS]);
+  h+=fbar('staff',sel('staff.tr','Trade',tradeList())+sel('staff.act','Status',[['1','Active'],['0','Inactive']],'Active and inactive')+srch('staff.q','Name, Emp ID, phone…'),'staff');
+  h+=ls.length?`<div class="box" style="padding:6px 12px"><table class="stack"><thead><tr><th>Emp ID</th><th>Name</th><th>Category</th><th>Trade</th><th>Phone</th><th class="num">Present</th><th class="num">OT hrs</th><th class="num">Active jobs</th>${ad?'<th></th>':''}</tr></thead><tbody>${ls.map(s=>{const o=ms[s.id]||{};return `<tr${s.active===false?' style="opacity:.55"':''}><td>${esc(s.emp)}</td><td><b>${esc(s.name)}</b>${s.active===false?'<small>Inactive</small>':''}</td><td>${chip(s.cat)}</td><td>${esc(s.trade)}</td><td>${esc(s.phone)}</td><td class="num">${(o.P||0)+(o.H||0)/2}</td><td class="num">${r2(o.ot||0)}</td><td class="num">${act[s.id]||0}</td>${ad?`<td><button class="btn o sm" data-a="editStaff" data-id="${esc(s.id)}">Edit</button></td>`:''}</tr>`}).join('')}</tbody></table></div>`:`<p class="empty box">${all.length?'No staff match these filters.':'No staff added yet.'}</p>`;
+  V(h)},
+
+attendance(){
+  let h=`<div class="hd"><div><h2>Attendance</h2><p>General shift ${hhmm(S.set.in)} – ${hhmm(S.set.out)} · ${esc(S.set.brk)} h break · any time worked outside the shift is overtime</p></div><div class="filters"><button class="fb${attTab==='day'?' on':''}" data-a="attTab" data-v="day">Daily register</button><button class="fb${attTab==='month'?' on':''}" data-a="attTab" data-v="month">Monthly sheet</button></div></div>`;
+  if(!staffList().length){V(h+'<p class="empty box">Add staff first to mark attendance.</p>');return}
+  if(attTab==='day'){const r=attOf(attDate);const staff=filtAtt(r);const c={P:0,H:0,A:0,L:0};const allS=staffList();for(const s of allS)if(r[s.id])c[r[s.id].s]++;
+    h+=`<div class="tools" style="margin-bottom:12px"><button class="btn o sm" data-a="dPrev" aria-label="Previous day">◀</button><input type="date" id="attDate" value="${attDate}" style="max-width:180px"><button class="btn o sm" data-a="dNext" aria-label="Next day">▶</button><button class="btn g" data-a="allP">Mark unmarked as present</button></div>`;
+    h+=fbar('att',sel('att.cat','Category',CATS)+sel('att.st','Status',ATTST)+srch('att.q','Name or Emp ID…'),'attday');
+    h+=`<div class="sum"><span class="chip"><i style="background:#1e7a3c"></i>Present ${c.P}</span><span class="chip"><i style="background:#f2b705"></i>Half day ${c.H}</span><span class="chip"><i style="background:#7b1e2b"></i>Absent ${c.A}</span><span class="chip"><i style="background:#8a7a7e"></i>Leave ${c.L}</span><span class="chip">Not marked ${allS.length-c.P-c.H-c.A-c.L}</span><span class="chip">Showing ${staff.length}</span></div>`;
+    h+=staff.length?`<div class="box" style="padding:6px 12px"><table class="att stack"><thead><tr><th>Staff</th><th>Status</th><th>In</th><th>Out</th><th class="num">Hours</th><th>OT hrs</th><th>Remark</th></tr></thead><tbody>${staff.map(s=>{const x=r[s.id];return `<tr data-sid="${esc(s.id)}"><td><b>${esc(s.name)}</b><small>${esc(s.cat)} · ${esc(s.trade)}</small></td><td><div class="seg">${[['P','P'],['H','½'],['A','A'],['L','L']].map(([k,l])=>`<button class="${k}${x&&x.s===k?' on':''}" data-a="attS" data-v="${k}" title="${{P:'Present',H:'Half day',A:'Absent',L:'Leave'}[k]}">${l}</button>`).join('')}</div></td><td><input type="time" data-f="in" value="${esc(x?x.in:'')}"></td><td><input type="time" data-f="out" value="${esc(x?x.out:'')}"></td><td class="num" data-h>${x?worked(x):''}</td><td><input type="number" step="0.25" min="0" data-f="ot" style="width:90px" value="${esc(x&&x.ot!=null?x.ot:'')}" placeholder="${x?otOf({...x,ot:null}):''}"></td><td><input data-f="note" value="${esc(x?x.note:'')}" placeholder="—"></td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty box">No staff match these filters.</p>';
+    h+=`<p class="note">OT is any time before ${hhmm(S.set.in)} or after ${hhmm(S.set.out)}. When a job's work log runs past the shift, that worker's out time here is extended automatically. Type a number in the OT box to override it; clear it to go back to automatic.</p>`;
+  }else{const [y,mm]=attMonth.split('-').map(Number);const nd=new Date(y,mm,0).getDate();const ms=monthStats(attMonth);const staff=filtAtt(null);
+    h+=`<div class="tools" style="margin-bottom:12px"><label style="max-width:220px">Month<input type="month" id="attMonth" value="${attMonth}"></label></div>`;
+    h+=fbar('att',sel('att.cat','Category',CATS)+srch('att.q','Name or Emp ID…'),'attmonth');
+    h+=staff.length?`<div class="box scroll" style="padding:8px"><table class="mgrid"><thead><tr><th>Staff</th>${Array.from({length:nd},(_,i)=>`<th>${i+1}</th>`).join('')}<th>P</th><th>½</th><th>A</th><th>L</th><th>OT</th></tr></thead><tbody>${staff.map(s=>{const o=ms[s.id]||{};return `<tr><td>${esc(s.name)}</td>${Array.from({length:nd},(_,i)=>{const r=attOf(attMonth+'-'+p2(i+1))[s.id];const ot=otOf(r);return `<td class="${r?r.s:''}${ot>0?' ot':''}" title="${r&&ot>0?'OT '+ot+' h':''}">${r?{P:'P',H:'½',A:'A',L:'L'}[r.s]:'·'}</td>`}).join('')}<td><b>${o.P||0}</b></td><td>${o.H||0}</td><td>${o.A||0}</td><td>${o.L||0}</td><td><b>${r2(o.ot||0)}</b></td></tr>`}).join('')}</tbody></table></div><p class="note">A yellow underline marks a day with overtime.</p>`:'<p class="empty box">No staff match these filters.</p>'}
+  V(h)},
+
+overtime(){
+  const f=F.ot,ad=isAdmin(),{rows,ents}=otData(),lbl=rLabel(f);
+  const tot=rows.reduce((a,r)=>({ot:a.ot+r.ot}),{ot:0});
+  const byCat=CATS.map(c=>[c,r2(rows.filter(r=>r.s.cat===c).reduce((a,r)=>a+r.ot,0))]);const cmx=Math.max(1,...byCat.map(x=>x[1]));
+  let h=`<div class="hd"><div><h2>Overtime</h2><p>Time worked before ${hhmm(S.set.in)} or after ${hhmm(S.set.out)}</p></div></div>`;
+  h+=fbar('ot',periodCtl('ot')+sel('ot.cat','Category',CATS)+sel('ot.sid','Staff',staffList(true).map(s=>[s.id,s.name])),'ot');
+  h+=`<div class="kpis"><div class="kpi y"><b>${r2(tot.ot)}</b><span>OT hours · ${esc(lbl)}</span></div><div class="kpi"><b>${rows.filter(r=>r.ot>0).length}</b><span>Staff with OT</span></div><div class="kpi"><b>${ents.length}</b><span>OT entries</span></div></div>
+  <div class="cols"><section class="box"><h3>${gearIco}OT hours by category</h3>${byCat.map(([c,v])=>bar(c,v,cmx,CATC[c])).join('')}</section><section class="box"><h3>${gearIco}Recent OT entries</h3>${ents.length?`<ul class="tl">${ents.slice(0,6).map(e=>`<li><b>${esc(sName(e.sid))} — ${e.ot} h</b><small>${fmtD(e.d)} · ${esc(e.r.in)}–${esc(e.r.out)}</small>${e.r.note?`<p>${esc(e.r.note)}</p>`:''}</li>`).join('')}</ul>`:'<p class="empty">No overtime in this period.</p>'}</section></div>
+  <section class="box" style="margin-top:16px;padding:6px 12px"><table class="stack"><thead><tr><th>Name</th><th>Category</th><th class="num">OT days</th><th class="num">OT hrs</th><th class="num">Booked to jobs</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.s.name)}</b><small>${esc(r.s.emp)}</small></td><td>${chip(r.s.cat)}</td><td class="num">${r.otd}</td><td class="num"><b>${r.ot}</b></td><td class="num">${r.bk}</td></tr>`).join('')}</tbody></table></section><p class="note">“OT hrs” comes from attendance and is what gets paid. “Booked to jobs” is the OT written into job work logs, so you can see which jobs the overtime went into.</p>`;
+  V(h)}
+};
+
+/* ---------- reports (Excel / PDF) ---------- */
+const attSub=(withSt)=>{const f=F.att;const p=[f.cat,withSt&&f.st&&(ATTST.find(x=>x[0]===f.st)||[])[1],f.q&&'Search: '+f.q].filter(Boolean);return p.length?' · '+p.join(' · '):''};
+const REP={
+ dash(){const f=F.dash,r=range(f),jobs=jobList(),ms=statsIn(r),staff=staffList(),att=attOf(today());const cnt=s=>jobs.filter(j=>j.status===s).length;
+  return {file:'Workshop-summary',title:'Workshop summary',sub:'Period: '+rLabel(f),orient:'p',tables:[
+   {name:'Summary',head:['Item','Value'],rows:[['Open jobs (now)',cnt('Open')],['In progress (now)',cnt('In Progress')],['On hold (now)',cnt('On Hold')],['Jobs opened in period',jobs.filter(j=>inR(j.createdAt,r)).length],['Jobs completed in period',jobs.filter(j=>inR(j.completedAt,r)).length],['Staff on roll',staff.length],['Present today',staff.filter(s=>att[s.id]&&(att[s.id].s==='P'||att[s.id].s==='H')).length],['OT hours in period',r2(Object.values(ms).reduce((a,o)=>a+o.ot,0))]]},
+   {name:'Active jobs',head:['Job card','Equipment','Type','Work','Crew','Stage','Days running','Status'],rows:jobs.filter(j=>['Open','In Progress','On Hold'].includes(j.status)).map(j=>[j.no,j.tag,j.eqType,j.workType,(j.workers||[]).length,curStage(j),dayN(j.createdAt||today(),today())+1,j.status])},
+   {name:'Overtime',head:['Name','Category','OT days','OT hours'],rows:Object.entries(ms).filter(([id,o])=>o.ot>0&&S.staff[id]).sort((a,b)=>b[1].ot-a[1].ot).map(([id,o])=>[sName(id),S.staff[id].cat,o.otd,r2(o.ot)])}]}},
+ jobs(){const f=F.jobs;const parts=[f.st==='All'?'All statuses':f.st==='Active'?'Active jobs':f.st,rLabel(f),f.wt,f.eq,f.pr,f.eng&&'Engineer: '+f.eng,f.sid&&'Crew: '+sName(f.sid),f.q&&'Search: '+f.q].filter(Boolean);
+  return {file:'Job-register',title:'Job card register',sub:parts.join(' · '),orient:'l',tables:[{name:'Jobs',pdfSkip:[3,7,15],head:['Job card','Opened','Tag','Equipment type','Unit','Work type','Priority','WO / permit','Job engineer','Crew','Stage','Status','Last update','Completed','Days','Work days','Man-hours','OT man-hrs'],
+   rows:filtJobs().map(j=>{const w=jobWork(j),l=lastLog(j);return [j.no,fmtDT(j.createdAt),j.tag||'',j.eqType||'',j.unit||'',j.workType||'',j.priority||'Normal',j.wo||'',j.eng||'',(j.workers||[]).map(sName).join(', '),curStage(j),j.status,l?fmtDT(l.at):'',j.completedAt?fmtDT(j.completedAt):'',(j.completedAt?dayN(j.createdAt,j.completedAt):dayN(j.createdAt||today(),today()))+1,w.days,w.mh,w.ot]})}]}},
+ job(id){const j=S.jobs[id];const w=jobWork(j);
+  return {file:j.no+'-'+(j.tag||'job'),title:'Job card '+j.no,sub:[j.tag,j.eqType,j.workType,'Status: '+j.status+' · '+curStage(j)].filter(Boolean).join(' · '),orient:'p',tables:[
+   {name:'Job details',head:['Field','Details'],rows:[['Job card no.',j.no],['Equipment tag',j.tag||''],['Equipment type',j.eqType||''],['Unit / location',j.unit||''],['Work type',j.workType||''],['Priority',j.priority||'Normal'],['HPCL WO / permit',j.wo||''],['Job engineer',j.eng||''],['Status',j.status+' · '+curStage(j)],['Opened',fmtDT(j.createdAt)],['Target',j.target?fmtD(j.target):''],['Completed',j.completedAt?fmtDT(j.completedAt):''],['Work time',(j.from||'')+' – '+(j.to||'')],['Estimated days',j.estDays||''],['Work days logged',w.days],['Man-hours',w.mh],['OT man-hours',w.ot],['Crew',(j.workers||[]).map(s=>sName(s)+' ('+(S.staff[s]?.cat||'')+')').join(', ')],['Description',j.desc||'']]},
+   {name:'Status history',head:['Date & time','Status','Stage','Remarks','By'],rows:(j.log||[]).map(l=>[fmtDT(l.at),l.status,l.stage||'',[l.note,l.crew&&crewTxt(l.crew)].filter(Boolean).join(' — '),l.by||''])},
+   {name:'Work log',head:['Date','From','To','Hours','OT hrs','Workers','Work done'],rows:(j.work||[]).slice().sort((a,b)=>String(a.date).localeCompare(b.date)).map(x=>[fmtD(x.date),x.from,x.to,x.hrs,x.ot,(x.workers||[]).map(sName).join(', '),x.note||''])}]}},
+ staff(){const ad=isAdmin(),ms=monthStats(thisMonth()),f=F.staff;
+  return {file:'Staff-list',title:'Staff list',sub:[f.cat==='All'?'All categories':f.cat,f.tr,f.act==='1'?'Active':f.act==='0'?'Inactive':'Active and inactive',f.q&&'Search: '+f.q].filter(Boolean).join(' · ')+' · present days and OT for '+MON[new Date().getMonth()]+' '+new Date().getFullYear(),orient:'l',tables:[{name:'Staff',head:['Emp ID','Name','Category','Trade','Phone','Joining date','Status','Present days','OT hrs'],
+   rows:filtStaff().map(s=>{const o=ms[s.id]||{};return [s.emp||'',s.name,s.cat,s.trade||'',s.phone||'',s.doj?fmtD(s.doj):'',s.active===false?'Inactive':'Active',(o.P||0)+(o.H||0)/2,r2(o.ot||0)]})}]}},
+ attday(){const rec=attOf(attDate);const L={P:'Present',H:'Half day',A:'Absent',L:'Leave'};
+  return {file:'Attendance-'+attDate,title:'Daily attendance register',sub:fmtD(attDate)+' · general shift '+hhmm(S.set.in)+' – '+hhmm(S.set.out)+attSub(true),orient:'p',tables:[{name:'Attendance',head:['Emp ID','Name','Category','Trade','Status','In','Out','Hours','OT hrs','Remark'],
+   rows:filtAtt(rec).map(s=>{const x=rec[s.id];const w=x?worked(x):0;return [s.emp||'',s.name,s.cat,s.trade||'',x?L[x.s]:'Not marked',w?x.in:'',w?x.out:'',x?w:'',x?otOf(x):'',x?x.note||'':'']})}]}},
+ attmonth(){const [y,mm]=attMonth.split('-').map(Number);const nd=new Date(y,mm,0).getDate();const ms=monthStats(attMonth);const C={P:'P',H:'½',A:'A',L:'L'};
+  return {file:'Attendance-'+attMonth,title:'Monthly attendance sheet',sub:MON[mm-1]+' '+y+attSub(false)+' · P present, ½ half day, A absent, L leave',orient:'l',small:true,tables:[{name:MON[mm-1]+' '+y,keepAll:true,head:['Name','Category',...Array.from({length:nd},(_,i)=>String(i+1)),'P','½','A','L','OT hrs'],
+   rows:filtAtt(null).map(s=>{const o=ms[s.id]||{};return [s.name,s.cat,...Array.from({length:nd},(_,i)=>{const r=attOf(attMonth+'-'+p2(i+1))[s.id];return r?C[r.s]:''}),o.P||0,o.H||0,o.A||0,o.L||0,r2(o.ot||0)]})}]}},
+ ot(){const ad=isAdmin(),f=F.ot,{rows,ents}=otData();const rs=rows.filter(x=>x.ot>0||x.bk>0);const tot=rs.reduce((a,x)=>({ot:a.ot+x.ot}),{ot:0});
+  return {file:'Overtime',title:'Overtime statement',sub:[rLabel(f),f.cat,f.sid&&sName(f.sid)].filter(Boolean).join(' · ')+' · OT = time outside '+hhmm(S.set.in)+' – '+hhmm(S.set.out),orient:'p',tables:[
+   {name:'OT summary',head:['Emp ID','Name','Category','OT days','OT hrs','Booked to jobs'],rows:rs.map(x=>[x.s.emp||'',x.s.name,x.s.cat,x.otd,x.ot,x.bk]),foot:['','Total','','',r2(tot.ot),'']},
+   {name:'OT entries',head:['Date','Name','Category','In','Out','OT hrs','Remark'],rows:ents.map(e=>[fmtD(e.d),sName(e.sid),S.staff[e.sid]?.cat||'',e.r.in,e.r.out,e.ot,e.r.note||''])}]}}
+};
+const LIB={xlsx:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',jspdf:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',at:'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'};
+const libP={};
+function lib(k){return libP[k]||(libP[k]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=LIB[k];s.onload=ok;s.onerror=()=>{delete libP[k];no(new Error('Could not load the '+(k==='xlsx'?'Excel':'PDF')+' maker. Check the internet connection and try again.'))};document.head.appendChild(s)}))}
+async function toXlsx(R){await lib('xlsx');const X=window.XLSX;const wb=X.utils.book_new();const used=new Set();
+  for(const t of R.tables){const n=Math.max(1,t.head.length);
+    const aoa=[[(S.set.company||'Rotary works')+' — '+R.title],[R.sub],['Generated '+fmtDT(nowLocal())],[],t.head,...t.rows];if(t.foot)aoa.push(t.foot);
+    const ws=X.utils.aoa_to_sheet(aoa);
+    ws['!cols']=t.head.map((h,i)=>({wch:Math.min(48,Math.max(String(h).length,...t.rows.slice(0,300).map(r=>String(r[i]??'').length))+2)}));
+    ws['!merges']=[0,1,2].map(r=>({s:{r,c:0},e:{r,c:n-1}}));
+    if(t.rows.length)ws['!autofilter']={ref:X.utils.encode_range({s:{r:4,c:0},e:{r:4+t.rows.length,c:n-1}})};
+    let nm=String(t.name).replace(/[\\\/?*\[\]:]/g,'').slice(0,31)||'Sheet';while(used.has(nm))nm=nm.slice(0,28)+'-'+used.size;used.add(nm);X.utils.book_append_sheet(wb,ws,nm)}
+  return new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const pdfTxt=s=>String(s??'').replace(/₹/g,'Rs ').replace(/[^\x00-\xFF–—‘’“”•…]/g,'');
+async function toPdf(R){await lib('jspdf');await lib('at');const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:R.orient==='l'?'landscape':'portrait',unit:'pt',format:'a4'});
+  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),co=pdfTxt(S.set.company||'Rotary works job tracker');
+  const head=()=>{doc.setFillColor(123,30,43);doc.rect(0,0,W,50,'F');doc.setFillColor(242,183,5);doc.rect(0,50,W,4,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(pdfTxt(R.title),28,23);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(co+' · HPCL Visakh Refinery',28,39);doc.text('Generated '+pdfTxt(fmtDT(nowLocal())),W-28,39,{align:'right'})};
+  head();doc.setTextColor(60,40,45);doc.setFontSize(9.5);const sl=doc.splitTextToSize(pdfTxt(R.sub),W-56);doc.text(sl,28,74);let y=74+sl.length*12+4;
+  for(const t of R.tables){const keep=t.head.map((h,i)=>i).filter(i=>!(t.pdfSkip||[]).includes(i)&&(t.keepAll||!t.rows.length||t.rows.some(r=>r[i]!==''&&r[i]!=null)));const pick=r=>keep.map(i=>pdfTxt(r[i]));
+    if(y>H-90){doc.addPage();head();y=74}
+    if(R.tables.length>1){doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(123,30,43);doc.text(pdfTxt(t.name),28,y+6);y+=14}
+    doc.autoTable({head:[pick(t.head)],body:t.rows.length?t.rows.map(pick):[[{content:'No records',colSpan:keep.length}]],foot:t.foot&&t.rows.length?[pick(t.foot)]:undefined,showFoot:'lastPage',startY:y,margin:{top:66,left:28,right:28,bottom:34},theme:'grid',
+      styles:{font:'helvetica',fontSize:R.small?6.5:(keep.length>10?7.5:9),cellPadding:R.small?2.5:4,lineColor:[236,220,223],lineWidth:.5,textColor:[34,19,26],overflow:'linebreak',halign:R.small?'center':'left'},
+      headStyles:{fillColor:[123,30,43],textColor:255,fontStyle:'bold'},footStyles:{fillColor:[242,183,5],textColor:[43,26,0],fontStyle:'bold'},alternateRowStyles:{fillColor:[251,246,246]},
+      columnStyles:R.small?{0:{halign:'left',cellWidth:90},1:{halign:'left',cellWidth:56}}:{},didDrawPage:()=>head()});
+    y=doc.lastAutoTable.finalY+24}
+  const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,100,105);doc.text('Page '+i+' of '+n,W-28,H-16,{align:'right'});doc.text(co,28,H-16)}
+  return doc.output('blob')}
+async function saveFile(name,blob){let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
+  if(dl){try{await dl.save({filename:name,data:blob});toast('Saved '+name)}catch(e){if(!e||e.code!=='declined')toast('Could not save the file'+(e&&e.code?' ('+e.code+')':''))}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Downloaded '+name)}
+async function exportRep(name,fmt,arg,btn){const R=REP[name](arg);const txt=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='Preparing…'}
+  try{const blob=fmt==='pdf'?await toPdf(R):await toXlsx(R);await saveFile(R.file.replace(/[^A-Za-z0-9._-]+/g,'-')+(/\d{4}-\d{2}/.test(R.file)?'':'_'+today())+'.'+fmt,blob)}
+  catch(e){toast(e&&e.message||'Export failed')}finally{if(btn){btn.disabled=false;btn.textContent=txt}}}
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg');
+function openD(title,sub,body){$('#dlgIn').innerHTML=`<div class="dh"><div><small>${sub||''}</small><h2>${title}</h2></div><button class="x" data-a="close" aria-label="Close">×</button></div><div class="db">${body}</div>`;if(!dlg.open){dlg.showModal();document.body.classList.add('dlg-open')}}
+const closeD=()=>dlg.open&&dlg.close();
+function workerPick(sel,name){const ss=staffList();if(!ss.length)return '<p class="note">No staff yet. Add staff first.</p>';return `<div class="ck">${CATS.map(c=>{const g=ss.filter(s=>s.cat===c);return g.length?`<h5>${c}</h5>`+g.map(s=>`<label><input type="checkbox" name="${name}" value="${esc(s.id)}"${sel.includes(s.id)?' checked':''}>${esc(s.name)} <small style="color:var(--mut)">${esc(s.trade)}</small></label>`).join(''):''}).join('')}</div>`}
+
+function jobForm(id){const j=id?S.jobs[id]:{};const ed=!!id;
+  openD(ed?'Edit job card':'New job card',ed?esc(j.no):'Opens with status “Open”',`<form id="fJob" data-id="${esc(id||'')}">
+  <div class="fg"><label>Equipment tag no.<input name="tag" required value="${esc(j.tag)}" placeholder="e.g. P-1101A"></label><label>Equipment type<select name="eqType">${opts(EQT,j.eqType)}</select></label><label>Unit / location<input name="unit" value="${esc(j.unit)}" placeholder="e.g. CDU-3"></label></div>
+  <div class="fg"><label>Work type<select name="workType">${opts(WTYPES,j.workType)}</select></label><label>Priority<select name="priority">${opts(PRI,j.priority)}</select></label><label>HPCL work order / permit no.<input name="wo" value="${esc(j.wo)}"></label></div>
+  <div class="fg"><label>Job engineer<input name="eng" list="engList" value="${esc(j.eng)}" placeholder="Engineer in charge of this job" autocomplete="off"></label><datalist id="engList">${engList().map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
+  <label>Work description<textarea name="desc" placeholder="Scope of work, observations, parts required">${esc(j.desc)}</textarea></label>
+  <div class="fg" style="margin-top:12px"><label>Job opened at<input type="datetime-local" name="createdAt" value="${esc(j.createdAt||nowLocal())}" required></label><label>Target completion<input type="date" name="target" value="${esc(j.target||'')}"></label><label>Estimated work days<input type="number" min="0" name="estDays" value="${esc(j.estDays||'')}"></label></div>
+  <div class="fg"><label>Work time from<input type="time" name="from" value="${esc(j.from||S.set.in)}"></label><label>Work time to<input type="time" name="to" value="${esc(j.to||S.set.out)}"></label></div>
+  <label style="margin-bottom:6px">Assign crew</label>${workerPick(j.workers||[],'w')}
+  <div class="row"><span>${ed&&isAdmin()?`<button type="button" class="btn o" data-a="delJob" data-id="${esc(id)}">Delete job</button>`:''}</span><button class="btn">${ed?'Save changes':'Open job card'}</button></div></form>`)}
+
+function jobDetail(id){const j=S.jobs[id];if(!j){closeD();return}const w=jobWork(j);
+  const done=j.completedAt?dayN(j.createdAt,j.completedAt)+1:null;
+  const log=[...(j.log||[])].reverse();
+  openD(`${esc(j.tag)} · ${esc(j.workType)}`,`${esc(j.no)} · ${esc(j.eqType)}${j.unit?' · '+esc(j.unit):''}${j.wo?' · WO '+esc(j.wo):''}${j.eng?' · Engr '+esc(j.eng):''}`,`
+  <div class="row" style="margin:0 0 12px;align-items:center"><span>${pill(j.status)} ${j.priority&&j.priority!=='Normal'?`<span class="pill s-in-progress">${esc(j.priority)}</span>`:''} <b style="margin-left:6px">${esc(curStage(j))}</b></span><span class="tools"><button class="btn sm" data-a="exp" data-v="job" data-f="pdf" data-id="${esc(id)}">Job card PDF</button><button class="btn sm xl" data-a="exp" data-v="job" data-f="xlsx" data-id="${esc(id)}">Excel</button><button class="btn o sm" data-a="copyJob" data-id="${esc(id)}">Copy text</button><button class="btn o sm" data-a="editJob" data-id="${esc(id)}">Edit</button></span></div>
+  <div class="info">${j.eng?`<div><span>Job engineer</span><b>${esc(j.eng)}</b></div>`:''}<div><span>Opened</span><b>${fmtDT(j.createdAt)}</b></div><div><span>${j.completedAt?'Completed':'Target'}</span><b>${j.completedAt?fmtDT(j.completedAt):fmtD(j.target)}</b></div><div><span>${done?'Took':'Running'}</span><b>${done||dayN(j.createdAt||today(),today())+1} days</b></div><div><span>Work days logged</span><b>${w.days}${j.estDays?' / '+esc(j.estDays)+' est.':''}</b></div><div><span>Man-hours</span><b>${w.mh}</b></div><div><span>OT man-hours</span><b>${w.ot}</b></div><div><span>Work time</span><b>${esc(j.from||'—')}–${esc(j.to||'—')}</b></div></div>
+  ${j.desc?`<p class="desc">${esc(j.desc)}</p>`:''}
+  <h3>Crew (${(j.workers||[]).length})</h3><div>${(j.workers||[]).map(s=>`<span class="chip"><i style="background:${CATC[S.staff[s]?.cat]||'#999'}"></i>${esc(sName(s))}</span>`).join('')||'<span class="note">No crew assigned.</span>'}</div>
+  ${j.status==='On Hold'?`<form id="fResume" data-id="${esc(id)}" class="box" style="margin-top:18px;border:2px solid var(--yel)"><h3 style="margin-top:0">This job is on hold — change crew or resume</h3><p class="note" style="margin-top:-4px">Tick the crew who will work when the job restarts. Crew who are not ticked are released.</p>${workerPick(j.workers||[],'rw')}<div class="fg" style="margin-top:12px"><label>Date &amp; time<input type="datetime-local" name="at" value="${nowLocal()}" required></label><label>Remarks<input name="note" placeholder="e.g. Spares received, work restarted"></label></div><div class="row"><button class="btn o" name="act" value="crew">Save crew only (stay on hold)</button><button class="btn g" name="act" value="resume">Resume job with this crew</button></div></form>`:''}
+  <h3>Post a status update</h3><form id="fStat" data-id="${esc(id)}"><div class="fg"><label>Status<select name="status">${opts(STAT,j.status)}</select></label><label>Stage<select name="stage">${opts(STAGES,curStage(j))}</select></label><label>Date &amp; time<input type="datetime-local" name="at" value="${nowLocal()}" required></label></div><label>What was done / remarks<textarea name="note" placeholder="e.g. Casing opened, impeller wear ring clearance 0.9 mm, needs replacement"></textarea></label><div class="row"><span></span><button class="btn">Post update</button></div></form>
+  <h3>Status history</h3>${log.length?`<ul class="tl">${log.map(l=>`<li class="${l.status==='Completed'||l.status==='Closed'?'c':''}"><b>${esc(l.status)}${l.stage?' · '+esc(l.stage):''}</b><small>${fmtDT(l.at)}${l.by?' · by '+esc(l.by):''}</small>${l.note?`<p>${esc(l.note)}</p>`:''}${l.crew?`<p class="note">${l.crew.add&&l.crew.add.length?'Crew added: '+l.crew.add.map(s=>esc(sName(s))).join(', ')+'. ':''}${l.crew.rem&&l.crew.rem.length?'Crew released: '+l.crew.rem.map(s=>esc(sName(s))).join(', ')+'.':''}${!(l.crew.add||[]).length&&!(l.crew.rem||[]).length?'Crew unchanged.':''}</p>`:''}</li>`).join('')}</ul>`:'<p class="note">No updates yet.</p>'}
+  <h3>Work log</h3>${(j.work||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Time</th><th class="num">Hrs</th><th class="num">OT</th><th>Workers</th><th>Work done</th><th></th></tr></thead><tbody>${(j.work||[]).map((x,i)=>({x,i})).sort((a,b)=>String(b.x.date).localeCompare(a.x.date)).map(({x,i})=>`<tr><td>${fmtD(x.date)}</td><td>${esc(x.from)}–${esc(x.to)}</td><td class="num">${esc(x.hrs)}</td><td class="num">${esc(x.ot)}</td><td>${(x.workers||[]).map(s=>esc(sName(s))).join(', ')}</td><td>${esc(x.note)}</td><td><button class="btn o sm" data-a="delWork" data-id="${esc(id)}" data-i="${i}" aria-label="Remove entry">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No work logged yet.</p>'}
+  <form id="fWork" data-id="${esc(id)}" class="box" style="margin-top:12px"><b>Log a day's work</b><div class="fg" style="margin-top:10px"><label>Date<input type="date" name="date" value="${today()}" required></label><label>From<input type="time" name="from" value="${esc(j.from||S.set.in)}" required></label><label>To<input type="time" name="to" value="${esc(j.to||S.set.out)}" required></label><label>OT hrs each (blank = time outside ${hhmm(S.set.in)}–${hhmm(S.set.out)})<input type="number" step="0.25" min="0" name="ot"></label></div>${workerPick(j.workers||[],'ww')}<label style="margin-top:10px">Work done<input name="note" placeholder="e.g. Bearing housing cleaned, new 6310 C3 bearings fitted"></label><div class="row"><span></span><button class="btn g">Add to work log</button></div></form>`)}
+
+function staffForm(id){const s=id?S.staff[id]:{};
+  openD(id?'Edit staff':'Add staff',id?esc(s.emp):'',`<form id="fStaff" data-id="${esc(id||'')}"><div class="fg"><label>Name<input name="name" required value="${esc(s.name)}"></label><label>Emp ID / gate pass no.<input name="emp" value="${esc(s.emp)}"></label></div><div class="fg"><label>Category<select name="cat">${opts(CATS,s.cat)}</select></label><label>Trade<select name="trade">${opts([...new Set([...TRADES,s.trade].filter(Boolean))],s.trade)}</select></label><label>Phone<input name="phone" inputmode="tel" value="${esc(s.phone)}"></label></div><div class="fg"><label>Date of joining<input type="date" name="doj" value="${esc(s.doj)}"></label><label>Status<select name="active"><option value="1"${s.active!==false?' selected':''}>Active</option><option value="0"${s.active===false?' selected':''}>Inactive</option></select></label></div><div class="row"><span>${id?`<button type="button" class="btn o" data-a="delStaff" data-id="${esc(id)}">Delete</button>`:''}</span><button class="btn">${id?'Save':'Add staff'}</button></div></form>`)}
+
+function settingsForm(){const s=S.set;const smp=Object.values(S.staff).some(x=>x.sample)||Object.values(S.jobs).some(x=>x.sample);
+  const us=Object.entries(S.users).sort((a,b)=>String(a[1].role).localeCompare(b[1].role)||String(a[1].name).localeCompare(b[1].name));
+  openD('Settings','Workshop · admin only',`<form id="fSet"><label>Company name<input name="company" value="${esc(s.company)}" placeholder="Your contract firm's name"></label><div class="fg" style="margin-top:12px"><label>General shift starts<input type="time" name="in" value="${esc(s.in)}"></label><label>General shift ends<input type="time" name="out" value="${esc(s.out)}"></label><label>Lunch break (hours)<input type="number" step="0.25" min="0" name="brk" value="${esc(s.brk)}"></label></div><p class="note">Any time worked before the shift starts or after it ends counts as overtime.</p><div class="row"><span>${smp?'<button type="button" class="btn o" data-a="clearSample">Remove sample data</button>':''}</span><button class="btn">Save settings</button></div></form>
+  ${LOGINS?`<h3>User logins</h3><p class="note" style="margin-top:-4px"><b>Admin</b>: everything, including settings, logins, staff import and deleting records. <b>Manager</b>: job cards, status updates, crew changes, work log and attendance.</p>
+  <table class="stack"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr></thead><tbody>${us.map(([id,u])=>`<tr><td><b>${esc(u.name)}</b>${id===me.id?'<small>You</small>':''}</td><td>${esc(u.user)}</td><td>${esc(u.role)}</td><td><button class="btn o sm" data-a="pwUser" data-id="${esc(id)}">Reset password</button> ${id!==me.id?`<button class="btn o sm" data-a="delUser" data-id="${esc(id)}">Remove</button>`:''}</td></tr>`).join('')}</tbody></table>
+  <form id="fUser" class="box" style="margin-top:12px"><b>Add a login</b><div class="fg" style="margin-top:10px"><label>Full name<input name="n" required></label><label>Username<input name="u" autocapitalize="none" required></label><label>Role<select name="r"><option>Manager</option><option>Admin</option></select></label><label>Password<input name="p" type="password" autocomplete="new-password" minlength="6" required></label></div><div class="row"><span class="note">Share the username and password with the person yourself.</span><button class="btn g">Add login</button></div></form>`:''}`)}
+
+function pwForm(id){const u=S.users[id];openD('Reset password',esc(u.name)+' · '+esc(u.role),`<form id="fPw" data-id="${esc(id)}"><label>New password (at least 6 characters)<input name="p" type="password" autocomplete="new-password" minlength="6" required></label><div class="row"><button type="button" class="btn o" data-a="settings">Back</button><button class="btn">Save password</button></div></form>`)}
+
+/* ---------- staff import ---------- */
+let imp=[];
+function importForm(){imp=[];openD('Import staff','Excel (.xlsx) or CSV file',`<p style="margin-top:0">The first row must hold the column names: <b>Emp ID, Name, Category, Trade, Phone, Joining date</b>. Only Name is required. Category can be High Skilled, Skilled, Semi Skilled or Unskilled. Staff whose Emp ID (or name) is already in the app are updated; everyone else is added.</p><div class="tools"><button class="btn o sm" data-a="copyTpl">Copy blank template for Excel</button></div><label style="margin-top:14px">Choose a file<input type="file" id="impFile" accept=".xlsx,.xls,.csv,.txt"></label><label style="margin-top:12px">…or paste rows copied from Excel<textarea id="impPaste" placeholder="Emp ID	Name	Category	Trade	Phone	Joining date"></textarea></label><div class="row"><span></span><button class="btn o" data-a="impParse">Preview pasted rows</button></div><div id="impPrev"></div>`)}
+function parseDelim(t){const d=t.includes('\t')?'\t':(t.split('\n')[0].split(';').length>t.split('\n')[0].split(',').length?';':',');const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===d){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}
+  row.push(f);rows.push(row);return rows.filter(r=>r.some(x=>String(x).trim()))}
+let xlsxP=null;
+function loadXlsx(){return lib('xlsx').then(()=>window.XLSX)}
+async function readImp(file){if(!file)return;const box=$('#impPrev');box.innerHTML='<p class="note">Reading file…</p>';
+  try{let rows;if(/\.xlsx?$/i.test(file.name)){const X=await loadXlsx();const wb=X.read(await file.arrayBuffer(),{cellDates:true});rows=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}else rows=parseDelim(await file.text());showImp(rows)}catch(e){box.innerHTML=`<p class="err">Could not read this file: ${esc(e.message||e)}</p>`}}
+const normCat=v=>{const s=String(v||'').toLowerCase().replace(/[^a-z]/g,'');if(!s)return '';if(s.startsWith('high')||s==='hs'||s==='highlyskilled')return 'High Skilled';if(s.startsWith('semi')||s==='ss')return 'Semi Skilled';if(s.startsWith('un')||s==='us')return 'Unskilled';if(s.startsWith('skill')||s==='sk')return 'Skilled';return ''};
+function normDate(v){if(!v)return '';if(v instanceof Date&&!isNaN(v))return ds(new Date(v.getTime()+43200000));if(typeof v==='number'){const d=new Date(Math.round((v-25569)*864e5));return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate())}
+  const s=String(v).trim();let m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);if(m)return m[1]+'-'+p2(m[2])+'-'+p2(m[3]);m=s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})$/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+p2(m[2])+'-'+p2(m[1])}return ''}
+function showImp(rows){const box=$('#impPrev');if(!rows||rows.length<2){box.innerHTML='<p class="err">No staff rows found. The first row should be column names.</p>';return}
+  const H=rows[0].map(h=>String(h).toLowerCase().trim());const col=(...ks)=>H.findIndex(h=>ks.some(k=>h.includes(k)));
+  let ci={emp:col('emp','gate','id','code','pass'),name:H.findIndex(h=>h.includes('name')&&!h.includes('user')),cat:col('categ','skill','grade'),trade:col('trade','design','job','role'),phone:col('phone','mobile','contact','cell'),doj:col('join','doj','date')};
+  if(ci.name<0){box.innerHTML='<p class="err">Could not find a “Name” column in the first row.</p>';return}
+  const byEmp={},byName={};for(const [id,s] of Object.entries(S.staff)){if(s.emp)byEmp[String(s.emp).trim().toLowerCase()]=id;byName[String(s.name).trim().toLowerCase()]=id}
+  const g=(r,k)=>ci[k]>=0?r[ci[k]]:'';
+  imp=rows.slice(1).map(r=>{const name=String(g(r,'name')||'').trim();if(!name)return null;const emp=String(g(r,'emp')||'').trim();const rc=g(r,'cat');const cat=normCat(rc);const tr=String(g(r,'trade')||'').trim();const trade=TRADES.find(t=>t.toLowerCase()===tr.toLowerCase())||tr;
+    const id=(emp&&byEmp[emp.toLowerCase()])||byName[name.toLowerCase()]||'';const warn=[];if(!cat)warn.push(rc?'Unknown category “'+rc+'” → Unskilled':'No category → Unskilled');
+    return {id,name,emp,cat:cat||'Unskilled',trade:trade||'Helper',phone:String(g(r,'phone')||'').trim(),doj:normDate(g(r,'doj')),warn}}).filter(Boolean);
+  if(!imp.length){box.innerHTML='<p class="err">No rows with a name were found.</p>';return}
+  const nw=imp.filter(x=>!x.id).length;
+  box.innerHTML=`<h3>Preview: ${imp.length} staff (${nw} new, ${imp.length-nw} updates)</h3><div class="scroll" style="max-height:320px;overflow:auto"><table class="stack"><thead><tr><th>Name</th><th>Emp ID</th><th>Category</th><th>Trade</th><th>Joined</th><th>Action</th></tr></thead><tbody>${imp.map(x=>`<tr><td><b>${esc(x.name)}</b>${x.warn.length?`<small style="color:var(--mt)">${esc(x.warn.join('; '))}</small>`:''}</td><td>${esc(x.emp)}</td><td>${chip(x.cat)}</td><td>${esc(x.trade)}</td><td>${x.doj?fmtD(x.doj):''}</td><td>${x.id?'Update':'<b style="color:var(--gt)">New</b>'}</td></tr>`).join('')}</tbody></table></div><div class="row"><span></span><button class="btn g" data-a="impGo">Import ${imp.length} staff</button></div>`}
+async function doImport(b){if(!imp.length)return;b.disabled=true;b.textContent='Importing…';let n=0;
+  for(const x of imp){const id=x.id||'s'+uid();const old=S.staff[id]?clone(S.staff[id]):{active:true};delete old.sample;const o={...old,name:x.name,cat:x.cat,trade:x.trade};delete o.wage;for(const k of ['emp','phone','doj'])if(x[k]!=='')o[k]=x[k];if(o.active===undefined)o.active=true;await put('staff',id,o);n++}
+  imp=[];closeD();toast(n+' staff imported')}
+
+/* ---------- attendance edits ---------- */
+function setAtt(sid,patch){const doc=clone(S.att[attDate])||{r:{}};doc.r=doc.r||{};const rec=doc.r[sid]||{s:'P',in:S.set.in,out:S.set.out,note:''};Object.assign(rec,patch);if(rec.ot===''||rec.ot===undefined)delete rec.ot;doc.r[sid]=rec;delete doc.sample;return put('att',attDate,doc)}
+
+/* ---------- sample ---------- */
+async function loadSample(){const b=$('[data-a=sample]');if(b)b.disabled=true;
+  const P=[['K. Srinivasa Rao','High Skilled','Supervisor',1150],['P. Ravi Kumar','High Skilled','Machinist',1100],['M. Appala Naidu','Skilled','Fitter',950],['G. Satish','Skilled','Fitter',950],['B. Venkatesh','Skilled','Welder',950],['Ch. Ramu','Semi Skilled','Rigger',820],['D. Naresh','Semi Skilled','Fitter',820],['S. Lakshmana','Unskilled','Helper',720],['K. Durga Prasad','Unskilled','Helper',720],['T. Suresh','Unskilled','Helper',720]];
+  const ids=[];for(let i=0;i<P.length;i++){const id='smp'+i;ids.push(id);await put('staff',id,{name:P[i][0],cat:P[i][1],trade:P[i][2],emp:'GP-'+(2101+i),phone:'',doj:'2024-04-01',active:true,sample:true})}
+  const d=n=>{const x=new Date();x.setDate(x.getDate()-n);return ds(x)};
+  const J=[
+   {no:'JC-0001',eng:'Sri. V. Prasad',tag:'P-1101A',eqType:'Centrifugal pump',unit:'CDU-3',workType:'Pump overhaul',priority:'Urgent',desc:'Crude charge pump: full overhaul. Replace wear rings, check shaft run-out, new mechanical seal.',workers:['smp0','smp1','smp2','smp5','smp7'],c:5,status:'In Progress',stages:[['Open','Job opened',5,'08:15','Job card opened against HPCL work order'],['In Progress','Isolation / work permit',5,'09:30','Cold work permit received, pump isolated and drained'],['In Progress','Dismantling',4,'16:40','Coupling removed, casing opened, rotor pulled out'],['In Progress','Inspection & measurement',3,'12:10','Wear ring clearance 0.9 mm (limit 0.6). Shaft run-out OK'],['In Progress','Repair / machining',1,'17:20','New wear rings machined and fitted']]},
+   {no:'JC-0002',eng:'Smt. K. Lavanya',tag:'P-2204B',eqType:'Centrifugal pump',unit:'FCCU',workType:'Mechanical seal replacement',priority:'Normal',desc:'Seal leakage reported. Replace cartridge seal.',workers:['smp3','smp6','smp8'],c:4,status:'Completed',stages:[['Open','Job opened',4,'08:30',''],['In Progress','Dismantling',4,'11:00','Seal leakage confirmed, old seal removed'],['In Progress','Reassembly',3,'15:30','New cartridge seal installed'],['In Progress','Alignment',2,'10:45','Laser alignment done, within 0.05 mm'],['Completed','Trial run',2,'15:10','4 h trial run OK, no leak, vibration normal. Handed over.']]},
+   {no:'JC-0003',eng:'Sri. V. Prasad',tag:'P-405',eqType:'Screw / gear pump',unit:'Lube block',workType:'Bearing replacement',priority:'Normal',desc:'High DE bearing temperature. Replace bearings.',workers:['smp4','smp9'],c:0,status:'Open',stages:[['Open','Job opened',0,'09:05','Awaiting work permit']]},
+   {no:'JC-0004',eng:'Sri. R. Mohan',tag:'K-301',eqType:'Fan / blower',unit:'Cooling tower',workType:'Alignment',priority:'Normal',desc:'Motor to gearbox realignment after foundation repair.',workers:['smp2','smp7'],c:3,status:'On Hold',stages:[['Open','Job opened',3,'08:40',''],['In Progress','Alignment',2,'14:00','Rough alignment done'],['On Hold','Alignment',2,'16:30','Waiting for civil team to cure grout']]}];
+  for(let i=0;i<J.length;i++){const x=J[i];const log=x.stages.map(s=>({status:s[0],stage:s[1],at:d(s[2])+'T'+s[3],note:s[4]}));const work=[];for(let k=x.c;k>=1;k--)work.push({date:d(k),from:'08:00',to:k%2?'18:30':'16:30',hrs:k%2?10:8,ot:k%2?2:0,workers:x.workers,note:''});
+    const j={no:x.no,eng:x.eng,tag:x.tag,eqType:x.eqType,unit:x.unit,workType:x.workType,priority:x.priority,desc:x.desc,workers:x.workers,createdAt:log[0].at,target:d(-3),estDays:x.c+2,from:'08:00',to:'16:30',status:x.status,log,work,sample:true};if(x.status==='Completed')j.completedAt=log[log.length-1].at;await put('jobs','smpj'+i,j)}
+  for(let n=6;n>=0;n--){const r={};ids.forEach((id,k)=>{const v=(k*7+n*3)%11;r[id]=v===0?{s:'A',in:'',out:'',note:''}:v===1?{s:'L',in:'',out:'',note:'Casual leave'}:v===2?{s:'H',in:'08:00',out:'12:30',note:''}:{s:'P',in:'08:00',out:(v%3===0&&n%2)?'18:30':'16:30',note:''}});await put('att',d(n),{r,sample:true})}
+  toast('Sample data loaded');}
+async function clearSample(){for(const [id,s] of Object.entries(S.staff))if(s.sample)await del('staff',id);for(const [id,j] of Object.entries(S.jobs))if(j.sample)await del('jobs',id);for(const [id,a] of Object.entries(S.att))if(a.sample)await del('att',id);toast('Sample data removed');closeD()}
+
+/* ---------- copy ---------- */
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copied. Paste into Excel or WhatsApp.')}catch(e){toast('Copy was blocked by the browser.')}}
+const tsv=rows=>rows.map(r=>r.map(c=>String(c??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+
+/* ---------- events ---------- */
+const armed={};
+const ACT={
+ settings:()=>{if(isAdmin())settingsForm()},close:()=>closeD(),
+ logout:()=>{setMe(null);closeD();gateMode='';render()},
+ importStaff:()=>{if(isAdmin())importForm()},impParse:()=>{const t=$('#impPaste').value;if(!t.trim()){toast('Paste rows first, or choose a file');return}showImp(parseDelim(t))},impGo:b=>doImport(b),
+ copyTpl:()=>copy(tsv([['Emp ID','Name','Category','Trade','Phone','Joining date'],['GP-2101','K. Srinivasa Rao','High Skilled','Supervisor','9876543210','01-04-2024']])),
+ pwUser:b=>pwForm(b.dataset.id),
+ delUser:b=>{const id=b.dataset.id;const u=S.users[id];if(u.role==='Admin'&&Object.values(S.users).filter(x=>x.role==='Admin').length<2){toast('Keep at least one admin');return}if(!armed[id]){armed[id]=1;b.textContent='Tap again to remove';setTimeout(()=>delete armed[id],4000);return}del('users',id);settingsForm();toast('Login removed')},newJob:()=>jobForm(),editJob:b=>jobForm(b.dataset.id),openJob:b=>jobDetail(b.dataset.id),
+ newStaff:()=>staffForm(),editStaff:b=>staffForm(b.dataset.id),sample:()=>loadSample(),clearSample:()=>clearSample(),
+ fset:b=>{const [a,k]=b.dataset.k.split('.');F[a][k]=b.dataset.v;render()},freset:b=>{const k=b.dataset.v,v=F.jobs.v;F[k]=clone(FDEF[k]);if(k==='jobs')F.jobs.v=v;render()},
+ exp:b=>exportRep(b.dataset.v,b.dataset.f,b.dataset.id,b),attTab:b=>{attTab=b.dataset.v;render()},
+ dPrev:()=>{const d=new Date(attDate+'T00:00');d.setDate(d.getDate()-1);attDate=ds(d);render()},
+ dNext:()=>{const d=new Date(attDate+'T00:00');d.setDate(d.getDate()+1);attDate=ds(d);render()},
+ attS:b=>{setAtt(b.closest('tr').dataset.sid,{s:b.dataset.v})},
+ allP:()=>{const doc=clone(S.att[attDate])||{r:{}};doc.r=doc.r||{};let n=0;for(const s of staffList())if(!doc.r[s.id]){doc.r[s.id]={s:'P',in:S.set.in,out:S.set.out,note:''};n++}delete doc.sample;if(n){put('att',attDate,doc);toast(n+' marked present')}else toast('Everyone is already marked')},
+ delJob:b=>{const id=b.dataset.id;if(!armed[id]){armed[id]=1;b.textContent='Tap again to delete';setTimeout(()=>delete armed[id],4000);return}del('jobs',id);closeD();toast('Job card deleted')},
+ delStaff:b=>{const id=b.dataset.id;if(!armed[id]){armed[id]=1;b.textContent='Tap again to delete';setTimeout(()=>delete armed[id],4000);return}del('staff',id);closeD();toast('Staff removed')},
+ delWork:b=>{const id=b.dataset.id;const k='w'+id+b.dataset.i;if(!armed[k]){armed[k]=1;b.textContent='Sure?';setTimeout(()=>delete armed[k],4000);return}const j=clone(S.jobs[id]);j.work.splice(+b.dataset.i,1);put('jobs',id,j);jobDetail(id)},
+ copyJob:b=>{const j=S.jobs[b.dataset.id];const w=jobWork(j);copy([`JOB CARD ${j.no} — ${j.tag} (${j.eqType})`,`Unit: ${j.unit||'-'}  WO: ${j.wo||'-'}  Engineer: ${j.eng||'-'}`,`Work: ${j.workType}  Priority: ${j.priority||'Normal'}`,`Status: ${j.status} · ${curStage(j)}`,`Opened: ${fmtDT(j.createdAt)}${j.completedAt?'  Completed: '+fmtDT(j.completedAt):''}`,`Crew: ${(j.workers||[]).map(sName).join(', ')}`,`Work days: ${w.days}  Man-hours: ${w.mh}  OT man-hours: ${w.ot}`,'',j.desc||'','','Status history:',...(j.log||[]).map(l=>`- ${fmtDT(l.at)}: ${l.status}${l.stage?' / '+l.stage:''}${l.note?' — '+l.note:''}`)].join('\n'))},
+ copyStaff:()=>{const ms=monthStats(thisMonth());const ad=isAdmin();copy(tsv([['Emp ID','Name','Category','Trade','Phone','Joining date','Active','Present days (month)','OT hrs (month)'],...staffList(true).map(s=>{const o=ms[s.id]||{};return [s.emp,s.name,s.cat,s.trade,s.phone,s.doj,s.active===false?'No':'Yes',(o.P||0)+(o.H||0)/2,r2(o.ot||0)]})]))},
+ copyMonth:()=>{const [y,mm]=attMonth.split('-').map(Number);const nd=new Date(y,mm,0).getDate();const ms=monthStats(attMonth);copy(tsv([['Name','Category',...Array.from({length:nd},(_,i)=>i+1),'P','Half','A','L','OT hrs'],...staffList().map(s=>{const o=ms[s.id]||{};return [s.name,s.cat,...Array.from({length:nd},(_,i)=>{const r=attOf(attMonth+'-'+p2(i+1))[s.id];return r?{P:'P',H:'½',A:'A',L:'L'}[r.s]:''}),o.P||0,o.H||0,o.A||0,o.L||0,r2(o.ot||0)]})]))},
+ copyOT:()=>{const ms=monthStats(otMonth);const ad=isAdmin();copy(tsv([['Emp ID','Name','Category','OT days','OT hrs'],...staffList(true).filter(s=>ms[s.id]&&ms[s.id].ot>0).map(s=>{const o=ms[s.id];return [s.emp,s.name,s.cat,o.otd,r2(o.ot)]})]))}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(f){e.preventDefault();f(b,e)}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
+dlg.addEventListener('change',e=>{if(e.target.id==='impFile')readImp(e.target.files[0])});
+
+$('#view').addEventListener('input',e=>{const t=e.target;if(!t.dataset.flt||t.dataset.live===undefined)return;const k=t.dataset.flt;const [a,b]=k.split('.');F[a][b]=t.value;clearTimeout(ACT.qt);ACT.qt=setTimeout(()=>{const p=t.selectionStart;pend=false;VIEWS[cur]();const n=document.querySelector('[data-flt="'+k+'"]');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}},300)});
+$('#view').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.flt){if(t.dataset.live!==undefined)return;const [a,b]=t.dataset.flt.split('.');F[a][b]=t.value;t.blur();render();return}
+  if(t.id==='attDate'&&t.value){attDate=t.value;t.blur();render();return}
+  if(t.id==='attMonth'&&t.value){attMonth=t.value;t.blur();render();return}
+  if(t.id==='otMonth'&&t.value){otMonth=t.value;t.blur();render();return}
+  const f=t.dataset.f;if(!f)return;const tr=t.closest('tr');const sid=tr.dataset.sid;
+  const patch={[f]:f==='ot'?(t.value===''?'':+t.value):t.value};
+  if(!attOf(attDate)[sid]&&f!=='note')patch.s='P';
+  setAtt(sid,patch);const r=attOf(attDate)[sid];tr.querySelector('[data-h]').textContent=worked(r);const o=tr.querySelector('[data-f=ot]');o.placeholder=otOf({...r,ot:null});
+  tr.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.v===r.s))});
+
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const fd=new FormData(f);const g=k=>(fd.get(k)||'').toString().trim();
+  const by=me?me.name:'';
+  if(f.id==='fLogin'){const un=g('u').toLowerCase();const ent=Object.entries(S.users).find(([,u])=>String(u.user).toLowerCase()===un);
+    if(ent&&await hashPw(fd.get('p'),ent[1].salt)===ent[1].hash){setMe(ent[0]);gateMode='';render();toast('Welcome, '+ent[1].name)}else $('#lgErr').textContent='Wrong username or password.';return}
+  if(f.id==='fSetup'){if(Object.keys(S.users).length){gateMode='';render();return}if(fd.get('p')!==fd.get('p2')){$('#lgErr').textContent='The two passwords do not match.';return}
+    const id='u'+uid(),salt=uid();await put('users',id,{name:g('n'),user:g('u').toLowerCase(),role:'Admin',salt,hash:await hashPw(fd.get('p'),salt)});setMe(id);gateMode='';render();toast('Admin account created');return}
+  if(!me)return;
+  if(f.id==='fUser'){if(!isAdmin())return;const un=g('u').toLowerCase();if(Object.values(S.users).some(u=>String(u.user).toLowerCase()===un)){toast('That username is already taken');return}
+    const id='u'+uid(),salt=uid();await put('users',id,{name:g('n'),user:un,role:g('r')==='Admin'?'Admin':'Manager',salt,hash:await hashPw(fd.get('p'),salt)});settingsForm();toast('Login added for '+g('n'));return}
+  if(f.id==='fPw'){if(!isAdmin()&&f.dataset.id!==me.id)return;const id=f.dataset.id;const u=clone(S.users[id]);u.salt=uid();u.hash=await hashPw(fd.get('p'),u.salt);await put('users',id,u);if(id===me.id)setMe(id);settingsForm();toast('Password changed');return}
+  if(f.id==='fResume'){const id=f.dataset.id;const j=clone(S.jobs[id]);const nw=fd.getAll('rw');const act=(e.submitter&&e.submitter.value)||'resume';
+    if(!nw.length){toast('Tick at least one crew member');return}
+    const old=j.workers||[];const add=nw.filter(x=>!old.includes(x)),rem=old.filter(x=>!nw.includes(x));
+    if(act==='crew'&&!add.length&&!rem.length){toast('Crew is unchanged');return}
+    j.workers=nw;j.log=j.log||[];j.log.push({status:act==='resume'?'In Progress':'On Hold',stage:curStage(j)==='—'?'Job opened':curStage(j),at:g('at'),note:g('note')||(act==='resume'?'Job resumed':'Crew changed while on hold'),by,crew:{add,rem}});
+    j.log.sort((a,b)=>String(a.at).localeCompare(String(b.at)));if(act==='resume')j.status='In Progress';
+    put('jobs',id,j);toast(act==='resume'?'Job resumed with '+nw.length+' crew':'Crew updated');jobDetail(id);return}
+  if(f.id==='fJob'){const id=f.dataset.id||'j'+uid();const old=S.jobs[id]?clone(S.jobs[id]):null;
+    const j=old||{status:'Open',log:[],work:[]};
+    Object.assign(j,{tag:g('tag'),eqType:g('eqType'),unit:g('unit'),workType:g('workType'),priority:g('priority'),wo:g('wo'),eng:g('eng'),desc:g('desc'),createdAt:g('createdAt'),target:g('target'),estDays:g('estDays'),from:g('from'),to:g('to'),workers:fd.getAll('w')});
+    if(!old){const n=Object.values(S.jobs).reduce((m,x)=>Math.max(m,+(String(x.no||'').split('-').pop())||0),0)+1;j.no='JC-'+p2(n).padStart(4,'0');j.log=[{status:'Open',stage:'Job opened',at:j.createdAt,note:'Job card opened',by}]}
+    else if(j.log[0]&&j.log[0].stage==='Job opened')j.log[0].at=j.createdAt;
+    put('jobs',id,j);toast(old?'Job card saved':'Job card '+j.no+' opened');jobDetail(id);return}
+  if(f.id==='fStat'){const id=f.dataset.id;const j=clone(S.jobs[id]);const st=g('status'),at=g('at');j.log=j.log||[];j.log.push({status:st,stage:g('stage'),at,note:g('note'),by});j.log.sort((a,b)=>String(a.at).localeCompare(String(b.at)));j.status=st;
+    if(st==='Completed'||(st==='Closed'&&!j.completedAt))j.completedAt=at;else if(st!=='Closed')delete j.completedAt;
+    put('jobs',id,j);toast('Status updated: '+st);jobDetail(id);return}
+  if(f.id==='fWork'){const id=f.dataset.id;const j=clone(S.jobs[id]);const ws=fd.getAll('ww');if(!ws.length){toast('Pick at least one worker');return}
+    const hrs=span(g('from'),g('to'));const ot=g('ot')!==''?+g('ot'):otCalc(g('from'),g('to'));const date=g('date');
+    j.work=j.work||[];j.work.push({date,from:g('from'),to:g('to'),hrs,ot,workers:ws,note:g('note'),by});put('jobs',id,j);
+    /* carry the job's hours into attendance so overtime is paid */
+    const doc=clone(S.att[date])||{r:{}};doc.r=doc.r||{};let ch=0;
+    const fM=tm(g('from')),tM=tm(g('to'))<fM?tm(g('to'))+1440:tm(g('to'));
+    for(const sid of ws){let r=doc.r[sid];if(r&&(r.s==='A'||r.s==='L'))continue;
+      if(!r){r=doc.r[sid]={s:'P',in:S.set.in,out:S.set.out,note:''};ch++}
+      const iM=r.in?tm(r.in):Infinity;let oM=r.out?tm(r.out):-1;if(r.out&&r.in&&oM<iM)oM+=1440;
+      if(fM<iM){r.in=g('from');ch++}if(tM>oM){r.out=g('to');ch++}}
+    if(ch){delete doc.sample;put('att',date,doc)}
+    toast(ch?'Work logged · attendance updated':'Work logged');jobDetail(id);return}
+  if(f.id==='fStaff'){const id=f.dataset.id||'s'+uid();const old=S.staff[id]?clone(S.staff[id]):{};delete old.sample;delete old.wage;
+    put('staff',id,{...old,name:g('name'),emp:g('emp'),cat:g('cat'),trade:g('trade'),phone:g('phone'),doj:g('doj'),active:g('active')==='1'});closeD();toast('Staff saved');return}
+  if(f.id==='fSet'&&isAdmin()){putSet({company:g('company'),in:g('in')||'08:00',out:g('out')||'16:30',brk:+g('brk')||0,v:2});closeD();toast('Settings saved')}
+});
+
+function animIn(){const v=$('#view');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');clearTimeout(animIn.t);animIn.t=setTimeout(()=>v.classList.remove('enter'),1500)}
+function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'dashboard';pend=false;render();animIn();window.scrollTo({top:0,behavior:'smooth'})}
+/* motion: cursor follower, spotlight, header parallax, button ripple */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+if(FINE&&!RM){const d=$('#cDot'),r=$('#cRing'),top=$('.top');let x=-99,y=-99,rx=-99,ry=-99,on=false;
+  const loop=()=>{rx+=(x-rx)*.16;ry+=(y-ry)*.16;d.style.transform=`translate(${x}px,${y}px)`;r.style.transform=`translate(${rx}px,${ry}px)`;if(on)requestAnimationFrame(loop)};
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!on){on=true;rx=x;ry=y;document.body.classList.add('cur-on');requestAnimationFrame(loop)}
+    const t=e.target.closest?e.target:null;if(!t)return;r.classList.toggle('big',!!t.closest('a,button,[data-a],select,label,.card,input[type=checkbox]'));
+    const c=t.closest('.card,.kpi');if(c){const b=c.getBoundingClientRect();c.style.setProperty('--mx',(x-b.left)+'px');c.style.setProperty('--my',(y-b.top)+'px')}
+    const hb=top.getBoundingClientRect();if(y<hb.bottom){top.style.setProperty('--px',((x/innerWidth)-.5).toFixed(3));top.style.setProperty('--py',(((y-hb.top)/hb.height)-.5).toFixed(3))}},{passive:true});
+  document.addEventListener('mouseout',e=>{if(!e.relatedTarget){on=false;document.body.classList.remove('cur-on')}});
+  addEventListener('pointerdown',()=>r.classList.add('down'));addEventListener('pointerup',()=>r.classList.remove('down'))}
+if(!RM)document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn,.fb,.set');if(!b||b.disabled)return;const k=b.getBoundingClientRect(),z=Math.max(k.width,k.height)*2.2;const s=document.createElement('span');s.className='rip';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-k.left-z/2}px;top:${e.clientY-k.top-z/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(s);setTimeout(()=>s.remove(),700)});
+dlg.addEventListener('close',()=>document.body.classList.remove('dlg-open'));
+window.addEventListener('hashchange',route);
+
+/* ---------- data ---------- */
+async function init(){route();
+  const timer=setTimeout(()=>banner('Still connecting to the saved records… you can keep working; changes will sync.'),10000);
+  let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){}
+  if(!d){clearTimeout(timer);local=true;loadLocal();usersReady=true;restoreMe();banner('Offline mode: records are kept in this browser only. Open the app from its Claude link to share records across phones.');render();return}
+  db=d;
+  db.collection('users').onSnapshot(s=>{const o={};s.docs.forEach(x=>o[x.id]=x.data());S.users=o;if(!s.metadata.fromCache||s.size)usersReady=true;restoreMe();render()},e=>{usersReady=true;banner('Could not reach the login list ('+(e&&e.code)+'). Reopen the page to try again.');render()});
+  const sub=c=>db.collection(c).onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(timer);banner('')}const o={};s.docs.forEach(x=>o[x.id]=x.data());S[c]=o;ready[c]=1;render()},e=>{clearTimeout(timer);ready[c]=1;banner('Could not reach saved records ('+(e&&e.code)+'). Reopen the page to try again.')});
+  sub('staff');sub('jobs');sub('att');
+  db.doc('settings/main').onSnapshot(s=>{if(s.exists)S.set=fixSet(s.data());render()},()=>{});
+}
+init();
+}
+</script>
+</body>
+</html>
