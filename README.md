@@ -25,3 +25,7 @@ All records can be kept in a Google Sheet so every phone and computer shares the
 To connect every device automatically, put the URL in `SHEET_URL_DEFAULT` near the top of the script in `index.html`.
 
 Anyone with the web app URL can read and change the data, so share it only with your team.
+
+## Releases
+
+The version shows next to the title. For every release, raise `APP_VERSION` near the top of the script in `index.html` and set the same number in `version.json`. Open copies of the app check `version.json` every two minutes and show a "New version available" notice with a Reload button.
