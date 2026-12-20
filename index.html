@@ -67,7 +67,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1>Rotary works job tracker <span class="ver" id="ver" title="App version">v1.7.1</span></h1>
+      <h1>Rotary works job tracker <span class="ver" id="ver" title="App version">v1.7.2</span></h1>
       <p><span class="co" id="coName">Pump overhaul &amp; rotary maintenance</span> · HPCL Visakh Refinery</p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set" data-a="settings" id="setBtn"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg>Settings</button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -281,7 +281,7 @@ dialog::backdrop{background:rgba(42,10,16,.38);-webkit-backdrop-filter:blur(6px)
 
 <script>
 {
-const APP_VERSION='1.7.1'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.7.2'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -349,14 +349,25 @@ async function pull(first){if(!useSheet()||syncBusy||outbox.length)return;
   try{const r=await fetch(sheetUrl+(sheetUrl.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(!j.ok)throw new Error(j.error||'refused');if(syncBusy||outbox.length)return;
     const empty=!Object.keys(j.staff||{}).length&&!Object.keys(j.jobs||{}).length&&!Object.keys(j.att||{}).length;
     if(empty&&(Object.keys(S.staff).length||Object.keys(S.jobs).length||Object.keys(S.att).length)){syncState='empty';syncUI();return}
-    S.staff=j.staff||{};S.jobs=j.jobs||{};S.att=j.att||{};if(j.set)S.set=fixSet(j.set);saveLocal();syncState='ok';lastSync=nowLocal();render()}
+    let first=false;try{first=localStorage.getItem('rotary-tracker-synced')!=='1'}catch(_){}
+    /* first connection of this device: keep records that exist only here and add them to the sheet */
+    const keep={staff:{},jobs:{},att:{}};
+    if(first){const used=new Set(Object.values(j.jobs||{}).map(x=>x.no));let n=Math.max(0,...[...used].map(x=>+String(x).split('-').pop()||0));
+      for(const [id,o] of Object.entries(S.staff))if(!(j.staff||{})[id])keep.staff[id]=o;
+      for(const [id,o] of Object.entries(S.jobs))if(!(j.jobs||{})[id]){const c=clone(o);if(used.has(c.no)){n++;c.no='JC-'+String(n).padStart(4,'0')}used.add(c.no);keep.jobs[id]=c}
+      for(const [d,doc] of Object.entries(S.att)){const rr=((j.att||{})[d]||{}).r||{};const add={};for(const [sid,x] of Object.entries(doc.r||{}))if(!rr[sid])add[sid]=x;if(Object.keys(add).length)keep.att[d]={r:{...rr,...add}}}}
+    S.staff={...(j.staff||{}),...keep.staff};S.jobs={...(j.jobs||{}),...keep.jobs};S.att={...(j.att||{}),...keep.att};if(j.set)S.set=fixSet(j.set);saveLocal();
+    try{localStorage.setItem('rotary-tracker-synced','1')}catch(_){}
+    let up=0;for(const c of ['staff','jobs','att'])for(const [id,o] of Object.entries(keep[c])){enqueue({t:'put',c,id,d:o,v:sView(c,id,o)});up++}
+    if(up)toast(up+' records from this device were added to the Google Sheet');
+    syncState='ok';lastSync=nowLocal();render()}
   catch(e){syncState='err';if(first)toast('Could not reach the Google Sheet. Showing the copy saved on this device.')}
   syncUI()}
 function pushAll(){if(!useSheet()){toast('Add the Google Sheet link first');return}
   for(const [id,o] of Object.entries(S.staff))enqueue({t:'put',c:'staff',id,d:o,v:sView('staff',id,o)});
   for(const [id,o] of Object.entries(S.jobs))enqueue({t:'put',c:'jobs',id,d:o,v:sView('jobs',id,o)});
   for(const [id,o] of Object.entries(S.att))enqueue({t:'put',c:'att',id,d:o,v:sView('att',id,o)});
-  enqueue({t:'put',c:'set',id:'app',d:S.set});syncState='ok';toast('Uploading '+outbox.length+' records to the Google Sheet…');flush()}
+  try{localStorage.setItem('rotary-tracker-synced','1')}catch(_){}enqueue({t:'put',c:'set',id:'app',d:S.set});syncState='ok';toast('Uploading '+outbox.length+' records to the Google Sheet…');flush()}
 function syncUI(){const el=$('#sync');if(!el)return;if(!useSheet()){el.hidden=true;return}el.hidden=false;
   const t=syncState==='err'?'Sheet offline · '+outbox.length+' waiting, will retry':syncState==='empty'?'Google Sheet is empty · upload from Settings':(syncState==='saving'||outbox.length)?'Saving to Google Sheet…':'Google Sheet · saved'+(lastSync?' '+lastSync.slice(11,16):'');
   el.textContent=t;el.className='sync s-'+(syncState==='err'||syncState==='empty'?'bad':outbox.length?'busy':'ok');

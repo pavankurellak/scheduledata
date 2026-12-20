@@ -1,4 +1,4 @@
 {
-  "version": "1.7.1",
-  "notes": "Every device now saves to and loads from the shared Google Sheet automatically."
+  "version": "1.7.2",
+  "notes": "Records saved only on a device are now added to the shared Google Sheet the first time it connects."
 }
