@@ -1,4 +1,4 @@
 {
-  "version": "1.6.0",
-  "notes": "Version number and update notice added; cursor dot and ring removed."
+  "version": "1.7.0",
+  "notes": "OT rule settings (OT counted from 4:00 PM when work goes past the shift) and Add staff / Change staff buttons on open job cards."
 }
