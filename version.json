@@ -1,4 +1,4 @@
 {
-  "version": "1.7.0",
-  "notes": "OT rule settings (OT counted from 4:00 PM when work goes past the shift) and Add staff / Change staff buttons on open job cards."
+  "version": "1.7.1",
+  "notes": "Every device now saves to and loads from the shared Google Sheet automatically."
 }

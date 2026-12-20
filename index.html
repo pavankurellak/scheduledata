@@ -67,7 +67,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1>Rotary works job tracker <span class="ver" id="ver" title="App version">v1.7.0</span></h1>
+      <h1>Rotary works job tracker <span class="ver" id="ver" title="App version">v1.7.1</span></h1>
       <p><span class="co" id="coName">Pump overhaul &amp; rotary maintenance</span> · HPCL Visakh Refinery</p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set" data-a="settings" id="setBtn"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg>Settings</button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -281,7 +281,7 @@ dialog::backdrop{background:rgba(42,10,16,.38);-webkit-backdrop-filter:blur(6px)
 
 <script>
 {
-const APP_VERSION='1.7.0'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.7.1'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -325,7 +325,7 @@ function write(path,fn){if(local){saveLocal();return Promise.resolve()}
   qs[path]=(qs[path]||Promise.resolve()).then(fn).catch(e=>toast('Could not save: '+(e&&(e.message||e.code)||'error')));return qs[path]}
 
 /* ---------- Google Sheet storage (used outside Claude, e.g. on GitHub Pages) ---------- */
-const SHEET_URL_DEFAULT=''; /* paste the Apps Script web app URL here so every device connects automatically */
+const SHEET_URL_DEFAULT='https://script.google.com/macros/s/AKfycbww9fPscFwdiu39BfZdRpmXfgu5kztVkwxVo07m5lgkVVLNttCLsGGVOEawECTX1awW/exec'; /* paste the Apps Script web app URL here so every device connects automatically */
 const SUK='rotary-tracker-sheet-url',OBK='rotary-tracker-outbox';
 let sheetUrl=SHEET_URL_DEFAULT;try{sheetUrl=localStorage.getItem(SUK)||SHEET_URL_DEFAULT}catch(e){}
 let outbox=[];try{outbox=JSON.parse(localStorage.getItem(OBK)||'[]')}catch(e){}
