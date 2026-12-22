@@ -1,4 +1,4 @@
 {
-  "version": "1.8.0",
-  "notes": "New Themes tab with 7 themes and light/dark mode, your company name in the header, and on/off switches for New job card fields."
+  "version": "1.8.1",
+  "notes": "Smoother page opening (Staff flicker fixed), sortable columns, search-as-you-type boxes and a sample Excel download for staff import."
 }

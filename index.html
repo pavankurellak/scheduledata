@@ -67,7 +67,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.8.0</span></h1>
+      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.8.1</span></h1>
       <p id="coSub">Pump overhaul &amp; rotary maintenance · HPCL Visakh Refinery</p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set mode" data-a="modeToggle" id="modeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="set" data-a="settings" id="setBtn"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg>Settings</button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -263,7 +263,7 @@ dialog::backdrop{background:rgba(42,10,16,.38);-webkit-backdrop-filter:blur(6px)
 #toast{background:rgba(30,122,60,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 34px -12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3)}
 #toast:not([hidden]){animation:toastIn .5s var(--ez)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,24px) scale(.95)}}
-@keyframes rise{from{opacity:0;transform:translateY(20px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}}
 .enter>*,.enter .kpis>*,.enter .jobs>*,.enter .cols>*{animation:rise .65s var(--ez) both}
 .enter>*:nth-child(2){animation-delay:.05s}.enter>*:nth-child(3){animation-delay:.1s}.enter>*:nth-child(4){animation-delay:.15s}.enter>*:nth-child(5){animation-delay:.2s}.enter>*:nth-child(6){animation-delay:.25s}.enter>*:nth-child(n+7){animation-delay:.3s}
@@ -276,14 +276,14 @@ dialog::backdrop{background:rgba(42,10,16,.38);-webkit-backdrop-filter:blur(6px)
 </style>
 <style id="skins">
 /* ===== Theme system: shared variables (Liquid glass is the default) ===== */
-:root{--bg0:light-dark(#f8eff2,#0f0609);--hdr:linear-gradient(135deg,rgba(123,30,43,.96),rgba(88,19,34,.92) 55%,rgba(130,34,50,.9));--hdr-ink:#fff;--hdr-sub:#f3dfe2;--nav:rgba(66,13,24,.74);--fh:"Saira Condensed",Barlow,sans-serif;--fb:Barlow,system-ui,sans-serif;--r:14px;--rb:9px;--rf:99px;--blur:22px;--blobs:block;--gear1:#8f2a38;--gear2:#f2b705;--gear3:#fff;--gear4:#1e7a3c;--gearhole:#7b1e2b}
+:root{--bg0:light-dark(#f8eff2,#0f0609);--hdr:linear-gradient(135deg,rgba(123,30,43,.96),rgba(88,19,34,.92) 55%,rgba(130,34,50,.9));--hdr-ink:#fff;--hdr-sub:#f3dfe2;--nav:rgba(66,13,24,.74);--fh:"Saira Condensed",Barlow,sans-serif;--fb:Barlow,system-ui,sans-serif;--r:14px;--rb:9px;--rf:99px;--blur:22px;--bdf:blur(22px) saturate(175%);--blobs:block;--gear1:#8f2a38;--gear2:#f2b705;--gear3:#fff;--gear4:#1e7a3c;--gearhole:#7b1e2b}
 body{background:var(--bg0);font-family:var(--fb)}
 h1,h2,h3,.kpi b,.card h4,.info b,#upd b,nav a,.welcome h3,.tcard b{font-family:var(--fh)}
 .top{background:var(--hdr);color:var(--hdr-ink)}.top p{color:var(--hdr-sub)}
 .dh{background:var(--hdr);color:var(--hdr-ink)}.dh small{color:var(--hdr-sub)}
 nav{background:var(--nav)}
 .box,.kpi,.card,.fbar,.welcome,.gate,.info div,.ck,#banner,dialog,#upd{border-radius:var(--r)}
-.box,.kpi,.card,.fbar,.welcome,.gate,.info div,.ck,#banner{-webkit-backdrop-filter:blur(var(--blur)) saturate(175%);backdrop-filter:blur(var(--blur)) saturate(175%)}
+.box,.kpi,.card,.fbar,.welcome,.gate,.info div,.ck,#banner{-webkit-backdrop-filter:var(--bdf);backdrop-filter:var(--bdf)}
 .btn,input,select,textarea,.seg{border-radius:var(--rb)}.fb,.pill,.chip{border-radius:var(--rf)}
 .kpi.m{background:linear-gradient(140deg,color-mix(in srgb,var(--mar) 80%,#fff),var(--mar))}
 .kpi.y{background:linear-gradient(140deg,color-mix(in srgb,var(--yel) 70%,#fff),var(--yel))}
@@ -296,6 +296,21 @@ nav{background:var(--nav)}
 .top .co{color:var(--yel)}
 .mode{min-width:44px;padding:10px 12px}.mode svg{width:20px;height:20px}
 
+.cbx{position:relative;margin-top:4px}.cbx input{padding-right:40px;margin-top:0}
+.cbi{position:absolute;right:12px;top:22px;transform:translateY(-50%);width:18px;height:18px;color:var(--mut);pointer-events:none}
+.cbl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--edge2);border-radius:12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);max-height:300px;overflow:auto;animation:fade .18s ease}
+.cbl li{padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--ink);font-weight:500;font-size:16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cbl li b{color:var(--mt);font-weight:800}.cbl li small{color:var(--mut);font-size:13px}
+.cbl li.act,.cbl li:hover{background:color-mix(in srgb,var(--mar) 12%,transparent)}
+.cbl li.add{border-top:1px solid var(--line);margin-top:4px;padding-top:12px;color:var(--mt);font-weight:700;align-items:center}
+.cbl li.add::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mar);color:#fff;font-weight:800;flex:none}
+[data-skin=hazard] .cbl li.add::before{color:light-dark(#fff,#111)}
+input[type=search]::-webkit-search-cancel-button{margin-right:26px}
+th[data-sort]{cursor:pointer;user-select:none;white-space:nowrap}
+th[data-sort]::after{content:"↕";margin-left:6px;opacity:.35;font-size:12px}
+th[data-sort]:hover{color:var(--mt)}
+th[data-dir=asc]::after{content:"▲";opacity:.9;color:var(--mt)}th[data-dir=desc]::after{content:"▼";opacity:.9;color:var(--mt)}
+th[data-dir=asc],th[data-dir=desc]{color:var(--mt)}
 /* switches */
 .sws{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 24px;margin:6px 0 4px}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
@@ -326,7 +341,7 @@ nav{background:var(--nav)}
  --bg0:light-dark(#ece1cc,#14100b);--bg:light-dark(#fbf6ec,#1d1710);--card:light-dark(#f7efe0,#251c13);--ink:light-dark(#2a1d0f,#f1e4cc);--mut:light-dark(#6e5a40,#c5b08c);--line:light-dark(#dcc9a6,#4a3a26);
  --gl:light-dark(rgba(255,249,236,.86),rgba(42,31,20,.86));--gl2:light-dark(#fffaf0,#261c12);--edge:light-dark(rgba(255,255,255,.7),rgba(255,220,160,.12));--edge2:light-dark(rgba(120,80,30,.25),rgba(255,220,160,.16));
  --hdr:radial-gradient(circle at 14px 14px,rgba(255,215,140,.45) 2px,transparent 3px) 0 0/28px 28px,linear-gradient(135deg,#3b2a1a,#5c3e22 55%,#2b1d11);--hdr-sub:#e8d3ad;--nav:#24180e;
- --fh:"Cinzel",Georgia,serif;--r:10px;--blobs:none;--blur:4px;--gear1:#b5863f;--gear2:#e0a83e;--gear3:#d4cbb8;--gear4:#8a5a2b;--gearhole:#3b2a1a}
+ --fh:"Cinzel",Georgia,serif;--r:10px;--blobs:none;--blur:4px;--bdf:none;--gear1:#b5863f;--gear2:#e0a83e;--gear3:#d4cbb8;--gear4:#8a5a2b;--gearhole:#3b2a1a}
 [data-skin=gear] body{background-image:radial-gradient(circle at 50% 50%,light-dark(rgba(154,106,42,.08),rgba(224,168,62,.05)) 0 18px,transparent 19px);background-size:64px 64px}
 [data-skin=gear] .box,[data-skin=gear] .kpi,[data-skin=gear] .card{border:1px solid var(--edge2);box-shadow:0 10px 26px -14px rgba(60,35,10,.45),inset 0 0 0 1px var(--edge)}
 [data-skin=gear] nav a.on{background:rgba(224,168,62,.22);color:#f1d08a}
@@ -336,7 +351,7 @@ nav{background:var(--nav)}
  --bg0:light-dark(#e6eef8,#0b2a52);--bg:light-dark(#f4f8fd,#0e3160);--card:light-dark(#fff,#103a70);--ink:light-dark(#0b2240,#eaf3ff);--mut:light-dark(#4a6488,#a9c4e8);--line:light-dark(#c4d5ec,rgba(255,255,255,.22));
  --gl:light-dark(rgba(255,255,255,.9),rgba(16,58,112,.86));--gl2:light-dark(#fff,#0f3567);--edge:transparent;--edge2:light-dark(rgba(31,95,174,.35),rgba(207,227,255,.35));
  --hdr:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/24px 24px,#0f3d73;--hdr-sub:#cfe3ff;--nav:#0b2f5a;
- --fh:"Share Tech Mono",ui-monospace,monospace;--r:4px;--rb:4px;--rf:4px;--blobs:none;--blur:0px;--gear1:transparent;--gear2:transparent;--gear3:transparent;--gear4:transparent;--gearhole:transparent}
+ --fh:"Share Tech Mono",ui-monospace,monospace;--r:4px;--rb:4px;--rf:4px;--blobs:none;--blur:0px;--bdf:none;--gear1:transparent;--gear2:transparent;--gear3:transparent;--gear4:transparent;--gearhole:transparent}
 [data-skin=blueprint] body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;--grid:light-dark(rgba(31,95,174,.12),rgba(255,255,255,.07))}
 [data-skin=blueprint] .gears use{stroke:#cfe3ff;stroke-width:2.5}
 [data-skin=blueprint] .box,[data-skin=blueprint] .kpi,[data-skin=blueprint] .fbar,[data-skin=blueprint] .info div{border:1px dashed var(--edge2);box-shadow:none}
@@ -350,7 +365,7 @@ nav{background:var(--nav)}
  --bg0:light-dark(#dee2e6,#121417);--bg:light-dark(#f8f9fa,#1b1e22);--card:light-dark(#f1f3f5,#23272c);--ink:light-dark(#1b1f23,#e9ecef);--mut:light-dark(#5c636a,#adb5bd);--line:light-dark(#ced4da,#3a4048);
  --gl:light-dark(#f1f3f5,#23272c);--gl2:light-dark(#f8f9fa,#1f2327);--edge:light-dark(#fff,rgba(255,255,255,.06));--edge2:light-dark(#adb5bd,#3a4048);
  --hdr:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),linear-gradient(180deg,#6c757d,#343a40 70%,#2b3035);--hdr-sub:#dee2e6;--nav:#212529;
- --fh:"Oswald",Barlow,sans-serif;--r:6px;--rb:4px;--rf:4px;--blobs:none;--blur:0px;--gear1:#868e96;--gear2:#e8590c;--gear3:#ced4da;--gear4:#495057;--gearhole:#343a40}
+ --fh:"Oswald",Barlow,sans-serif;--r:6px;--rb:4px;--rf:4px;--blobs:none;--blur:0px;--bdf:none;--gear1:#868e96;--gear2:#e8590c;--gear3:#ced4da;--gear4:#495057;--gearhole:#343a40}
 [data-skin=steel] .box,[data-skin=steel] .kpi:not(.m):not(.y):not(.g),[data-skin=steel] .card,[data-skin=steel] .fbar{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);border:1px solid var(--edge2);box-shadow:0 4px 14px -8px rgba(0,0,0,.35),inset 0 1px 0 var(--edge)}
 [data-skin=steel] .card{border-top:5px solid var(--mar)}
 [data-skin=steel] .kpi.m,[data-skin=steel] .kpi.y,[data-skin=steel] .kpi.g{border:1px solid var(--edge2)}
@@ -361,7 +376,7 @@ nav{background:var(--nav)}
 [data-skin=hazard]{--mar:light-dark(#111,#ffd000);--mar2:#000;--yel:#ffd000;--grn:#2f9e44;--mt:light-dark(#111,#ffd000);--gt:light-dark(#2b8a3e,#69db7c);
  --bg0:light-dark(#f3f0e6,#0f0f10);--bg:light-dark(#fff,#18181a);--card:light-dark(#fffdf3,#1f1f22);--ink:light-dark(#111,#f5f5f5);--mut:light-dark(#555,#b5b5b5);--line:light-dark(#e3dcc2,#3a3a3d);
  --gl:light-dark(#fffdf3,#1f1f22);--gl2:light-dark(#fff,#1c1c1f);--edge:light-dark(#fff,rgba(255,255,255,.06));--edge2:light-dark(rgba(0,0,0,.14),rgba(255,208,0,.2));
- --hdr:#ffd000;--hdr-ink:#111;--hdr-sub:#3a3000;--nav:#111;--fh:"Oswald",Barlow,sans-serif;--r:4px;--rb:3px;--rf:3px;--blobs:none;--blur:0px;--gear1:#111;--gear2:#2b2b2b;--gear3:#fff;--gear4:#555;--gearhole:#ffd000}
+ --hdr:#ffd000;--hdr-ink:#111;--hdr-sub:#3a3000;--nav:#111;--fh:"Oswald",Barlow,sans-serif;--r:4px;--rb:3px;--rf:3px;--blobs:none;--blur:0px;--bdf:none;--gear1:#111;--gear2:#2b2b2b;--gear3:#fff;--gear4:#555;--gearhole:#ffd000}
 [data-skin=hazard] .top .co{color:#111}
 [data-skin=hazard] .who span{color:#111;background:rgba(0,0,0,.08)}[data-skin=hazard] .set{background:#111;color:#ffd000}[data-skin=hazard] .set.out{background:transparent;color:#111;border-color:#111}
 [data-skin=hazard] .btn:not(.o):not(.g):not(.xl):not(.y),[data-skin=hazard] .fb.on,[data-skin=hazard] .kpi.m b,[data-skin=hazard] .kpi.m span,[data-skin=hazard] .pill.s-in-progress,[data-skin=hazard] .seg.big button.on{color:light-dark(#fff,#111)}
@@ -377,9 +392,9 @@ nav{background:var(--nav)}
  --gl:light-dark(#ece9d8,#2b2e35);--gl2:light-dark(#ece9d8,#2b2e35);--edge:transparent;--edge2:light-dark(#0831d9,#3a5cb8);
  --xpbar:linear-gradient(180deg,#0997ff 0%,#0053ee 8%,#0050ee 40%,#0066ff 88%,#0066ff 93%,#005bff 95%,#003dd7 96%,#003dd7 100%);
  --hdr:var(--xpbar);--hdr-sub:#dbe8ff;--nav:linear-gradient(180deg,#3168d5 0%,#4993e6 8%,#2a69d9 40%,#245ddb 88%,#1941a5 100%);
- --fh:Tahoma,"Trebuchet MS",Verdana,sans-serif;--fb:Tahoma,Verdana,"Segoe UI",sans-serif;--r:8px 8px 3px 3px;--rb:3px;--rf:3px;--blobs:none;--blur:0px;--gear1:#5d9cec;--gear2:#f6b026;--gear3:#fff;--gear4:#3c9b2a;--gearhole:#0053ee}
-[data-skin=xp] body{background:linear-gradient(180deg,#4f8fdc 0%,#9fcdf3 42%,#7cbf4a 43%,#3f8f22 100%) fixed}
-[data-skin=xp][data-mode=dark] body{background:linear-gradient(180deg,#0b1730 0%,#1b3358 42%,#183a16 43%,#0b2109 100%) fixed}
+ --fh:Tahoma,"Trebuchet MS",Verdana,sans-serif;--fb:Tahoma,Verdana,"Segoe UI",sans-serif;--r:8px 8px 3px 3px;--rb:3px;--rf:3px;--blobs:none;--blur:0px;--bdf:none;--gear1:#5d9cec;--gear2:#f6b026;--gear3:#fff;--gear4:#3c9b2a;--gearhole:#0053ee}
+[data-skin=xp] body{background:#3a6ea5}[data-skin=xp] .liquid{display:block;background:linear-gradient(180deg,#4f8fdc 0%,#9fcdf3 42%,#7cbf4a 43%,#3f8f22 100%)}[data-skin=xp] .liquid i{display:none}
+[data-skin=xp][data-mode=dark] .liquid{background:linear-gradient(180deg,#0b1730 0%,#1b3358 42%,#183a16 43%,#0b2109 100%)}
 [data-skin=xp] .top h1{font-style:italic;text-shadow:1px 1px 0 #0f1089}
 [data-skin=xp] .box,[data-skin=xp] .welcome,[data-skin=xp] .gate,[data-skin=xp] .fbar{position:relative;border:3px solid var(--edge2);padding-top:36px;box-shadow:3px 3px 8px rgba(0,0,0,.35);overflow:hidden}
 [data-skin=xp] .box::before,[data-skin=xp] .welcome::before,[data-skin=xp] .gate::before,[data-skin=xp] .fbar::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:var(--xpbar)}
@@ -404,7 +419,7 @@ nav{background:var(--nav)}
  --bg0:light-dark(#c8c8c8,#0c0c0c);--bg:light-dark(#fff,#000);--card:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mut:light-dark(#3a3a3a,#c4c4c4);--line:light-dark(#000,#fff);
  --gl:light-dark(#fff,#000);--gl2:light-dark(#fff,#000);--edge:transparent;--edge2:light-dark(#000,#fff);
  --hdr:light-dark(#fff,#000);--hdr-ink:light-dark(#000,#fff);--hdr-sub:light-dark(#000,#fff);--nav:light-dark(#fff,#000);
- --fh:"Pixelify Sans",Chicago,Geneva,monospace;--fb:Geneva,"Helvetica Neue",Verdana,sans-serif;--r:0px;--rb:7px;--rf:7px;--blobs:none;--blur:0px;--gear1:light-dark(#fff,#000);--gear2:light-dark(#fff,#000);--gear3:light-dark(#fff,#000);--gear4:light-dark(#fff,#000);--gearhole:light-dark(#000,#fff)}
+ --fh:"Pixelify Sans",Chicago,Geneva,monospace;--fb:Geneva,"Helvetica Neue",Verdana,sans-serif;--r:0px;--rb:7px;--rf:7px;--blobs:none;--blur:0px;--bdf:none;--gear1:light-dark(#fff,#000);--gear2:light-dark(#fff,#000);--gear3:light-dark(#fff,#000);--gear4:light-dark(#fff,#000);--gearhole:light-dark(#000,#fff)}
 [data-skin=mac] body{background-image:repeating-conic-gradient(var(--dith) 0 25%,transparent 0 50%);background-size:4px 4px;--dith:light-dark(rgba(0,0,0,.2),rgba(255,255,255,.1))}
 [data-skin=mac] .top{background:repeating-linear-gradient(180deg,var(--ink) 0 1px,var(--bg) 1px 4px);border-bottom:2px solid var(--ink)}
 [data-skin=mac] .top .in>div:first-child{background:var(--bg);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:10px 16px}
@@ -438,7 +453,7 @@ nav{background:var(--nav)}
 
 <script>
 {
-const APP_VERSION='1.8.0'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.8.1'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -570,7 +585,7 @@ function render(){const a=document.activeElement;if(a&&$('#view').contains(a)&&/
   if(!me){gate();return}
   $('#whoName').textContent=me.name+' · '+me.role;$('#setBtn').hidden=!isAdmin();
   $$('#nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+cur));
-  (VIEWS[cur]||VIEWS.dashboard)();
+  buildCombos();(VIEWS[cur]||VIEWS.dashboard)();
   if(!render.did&&(Object.keys(S.jobs).length||Object.keys(S.staff).length)){render.did=1;animIn()}}
 let gateMode='';
 function gate(){const users=Object.keys(S.users).length;
@@ -586,7 +601,7 @@ function restoreMe(){if(!LOGINS||!usersReady)return;let o=null;try{o=JSON.parse(
   if(me){const u=S.users[me.id];if(!u||(o&&o.id===me.id&&o.h!==u.hash)){setMe(null);return}me={id:me.id,name:u.name,role:u.role};return}
   if(o&&S.users[o.id]&&S.users[o.id].hash===o.h)setMe(o.id)}
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pend)render()},0));
-const V=h=>{$('#view').innerHTML=h};
+const V=h=>{$('#view').innerHTML=h;applySorts($('#view'))};
 
 /* ---------- filters ---------- */
 const FDEF={dash:{p:'month'},jobs:{p:'all',st:'Active',wt:'',eq:'',pr:'',sid:'',eng:'',q:'',v:'cards'},staff:{cat:'All',tr:'',act:'1',q:''},att:{cat:'',st:'',q:''},ot:{p:'month',cat:'',sid:''}};
@@ -600,7 +615,7 @@ const inR=(d,r)=>!!d&&String(d).slice(0,10)>=r[0]&&String(d).slice(0,10)<=r[1];
 function rLabel(f){const r=range(f);if(r[0]==='0000-01-01'&&r[1]==='9999-12-31')return 'All dates';if(r[0]===r[1])return fmtD(r[0]);return (r[0]==='0000-01-01'?'Up to':fmtD(r[0])+' –')+' '+(r[1]==='9999-12-31'?'onwards':fmtD(r[1]))}
 function periodCtl(k){const f=F[k];return `<label>Period<select data-flt="${k}.p">${PRE.map(([v,l])=>`<option value="${v}"${f.p===v?' selected':''}>${l}</option>`).join('')}</select></label>${f.p==='custom'?`<label>From<input type="date" data-flt="${k}.from" value="${esc(f.from||'')}"></label><label>To<input type="date" data-flt="${k}.to" value="${esc(f.to||'')}"></label>`:''}`}
 function sel(k,label,arr,all){const [a,b]=k.split('.');const v=F[a][b];return `<label>${label}<select data-flt="${k}"><option value="">${all||'All'}</option>${arr.map(x=>{const [val,l]=Array.isArray(x)?x:[x,x];return `<option value="${esc(val)}"${String(v)===String(val)?' selected':''}>${esc(l)}</option>`}).join('')}</select></label>`}
-function srch(k,ph){const [a,b]=k.split('.');return `<label>Search<input type="search" data-flt="${k}" data-live value="${esc(F[a][b]||'')}" placeholder="${esc(ph)}"></label>`}
+function srch(k,ph,ck){const [a,b]=k.split('.');return `<label>Search<div class="cbx"><input type="search" data-flt="${k}" data-live value="${esc(F[a][b]||'')}" placeholder="${esc(ph)}" autocomplete="off"${ck?` data-combo="${ck}" role="combobox" aria-autocomplete="list" aria-expanded="false"`:''}>${ICON_SEARCH}<ul class="cbl" role="listbox" hidden></ul></div></label>`}
 function fbar(key,inner,exp){return `<section class="fbar"><div class="fgrid">${inner}</div><div class="fact"><button class="btn o sm" data-a="freset" data-v="${key}">Reset filters</button>${exp?`<button class="btn sm xl" data-a="exp" data-v="${exp}" data-f="xlsx">Download Excel</button><button class="btn sm" data-a="exp" data-v="${exp}" data-f="pdf">Download PDF</button>`:''}</div></section>`}
 const fchips=(k,arr)=>{const [a,b]=k.split('.');return `<div class="filters" style="margin-bottom:10px">${arr.map(x=>`<button class="fb${x===F[a][b]?' on':''}" data-a="fset" data-k="${k}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`};
 function statsIn(r){const st={};for(const [d,doc] of Object.entries(S.att)){if(!inR(d,r))continue;for(const [sid,x] of Object.entries(doc.r||{})){const o=st[sid]||(st[sid]={P:0,H:0,A:0,L:0,ot:0,otd:0,hrs:0});o[x.s]=(o[x.s]||0)+1;const ot=otOf(x);o.ot+=ot;if(ot>0)o.otd++;o.hrs+=worked(x)}}return st}
@@ -634,7 +649,7 @@ dashboard(){
   const catRows=CATS.map(c=>{const ss=staff.filter(s=>s.cat===c);const p=ss.filter(s=>att[s.id]&&(att[s.id].s==='P'||att[s.id].s==='H')).length;return `<div class="bar"><span>${esc(c)}</span><i><b style="width:${ss.length?Math.round(p/ss.length*100):0}%;background:${CATC[c]}"></b></i><em>${p}/${ss.length}</em></div>`}).join('');
   h+=`<div class="cols"><section class="box"><h3>${gearIco}Jobs by status</h3>${STAT.map(s=>bar(s,cnt(s),mx,STATC[s])).join('')}</section><section class="box"><h3>${gearIco}Attendance today by category</h3>${catRows}<p class="note">${Object.keys(att).length?'':'Attendance not marked yet for today.'}</p></section></div>`;
   const act=jobs.filter(j=>j.status==='Open'||j.status==='In Progress'||j.status==='On Hold');
-  h+=`<section class="box" style="margin-top:16px"><h3>${gearIco}Active jobs</h3>${act.length?`<table class="stack"><thead><tr><th>Job card</th><th>Equipment</th><th>Work</th><th>Crew</th><th>Stage</th><th>Running</th><th>Status</th></tr></thead><tbody>${act.map(j=>`<tr data-a="openJob" data-id="${esc(j.id)}" style="cursor:pointer"><td><b>${esc(j.no)}</b></td><td>${esc(j.tag)}<small>${esc(j.eqType)}</small></td><td>${esc(j.workType)}</td><td>${(j.workers||[]).length}</td><td>${esc(curStage(j))}</td><td>${dayN(j.createdAt||today(),today())+1} d</td><td>${pill(j.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No active jobs.</p>'}</section>`;
+  h+=`<section class="box" style="margin-top:16px"><h3>${gearIco}Active jobs</h3>${act.length?`<table class="stack sortable" id="t-act"><thead><tr><th>Job card</th><th>Equipment</th><th>Work</th><th>Crew</th><th>Stage</th><th>Running</th><th>Status</th></tr></thead><tbody>${act.map(j=>`<tr data-a="openJob" data-id="${esc(j.id)}" style="cursor:pointer"><td><b>${esc(j.no)}</b></td><td>${esc(j.tag)}<small>${esc(j.eqType)}</small></td><td>${esc(j.workType)}</td><td>${(j.workers||[]).length}</td><td>${esc(curStage(j))}</td><td>${dayN(j.createdAt||today(),today())+1} d</td><td>${pill(j.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No active jobs.</p>'}</section>`;
   const ups=[];for(const j of jobs)for(const l of j.log||[])if(inR(l.at,r))ups.push({...l,no:j.no,tag:j.tag,id:j.id});ups.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   const otTop=Object.entries(ms).filter(([id,o])=>o.ot>0&&S.staff[id]).sort((a,b)=>b[1].ot-a[1].ot).slice(0,8);const omx=Math.max(1,...otTop.map(x=>x[1].ot));
   h+=`<div class="cols"><section class="box"><h3>${gearIco}Job updates · ${esc(lbl)}</h3>${ups.length?`<ul class="tl">${ups.slice(0,8).map(u=>`<li class="${u.status==='Completed'?'c':''}"><b>${esc(u.no)} · ${esc(u.tag)} — ${esc(u.status)}${u.stage?' · '+esc(u.stage):''}</b><small>${fmtDT(u.at)}${u.by?' · by '+esc(u.by):''}</small>${u.note?`<p>${esc(u.note)}</p>`:''}</li>`).join('')}</ul>`:'<p class="empty">No updates in this period.</p>'}</section><section class="box"><h3>${gearIco}Overtime leaders · ${esc(lbl)}</h3>${otTop.length?otTop.map(([id,o])=>bar(sName(id),r2(o.ot),omx,'#f2b705')).join(''):'<p class="empty">No overtime in this period.</p>'}</section></div>`;
@@ -644,10 +659,10 @@ jobs(){
   const f=F.jobs,all=jobList(),js=filtJobs();
   let h=`<div class="hd"><div><h2>Job cards</h2><p>Showing ${js.length} of ${all.length} · tap a job for status history and work log</p></div><div class="tools"><button class="btn" data-a="newJob">+ New job card</button></div></div>`;
   h+=fchips('jobs.st',['Active','All',...STAT]);
-  h+=fbar('jobs',periodCtl('jobs')+sel('jobs.wt','Work type',WTYPES)+sel('jobs.eq','Equipment type',EQT)+sel('jobs.pr','Priority',PRI)+sel('jobs.eng','Job engineer',engList())+sel('jobs.sid','Crew member',staffList(true).map(s=>[s.id,s.name]))+srch('jobs.q','Tag, job no, unit, WO…'),'jobs');
+  h+=fbar('jobs',periodCtl('jobs')+sel('jobs.wt','Work type',WTYPES)+sel('jobs.eq','Equipment type',EQT)+sel('jobs.pr','Priority',PRI)+sel('jobs.eng','Job engineer',engList())+sel('jobs.sid','Crew member',staffList(true).map(s=>[s.id,s.name]))+srch('jobs.q','Tag, job no, engineer, unit…','jq'),'jobs');
   h+=`<div class="filters" style="margin:0 0 12px"><button class="fb${f.v!=='table'?' on':''}" data-a="fset" data-k="jobs.v" data-v="cards">Cards</button><button class="fb${f.v==='table'?' on':''}" data-a="fset" data-k="jobs.v" data-v="table">Table</button></div>`;
   if(!js.length)h+=`<p class="empty box">${all.length?'No job cards match these filters.':'No job cards yet.'}</p>`;
-  else if(f.v==='table')h+=`<div class="box" style="padding:6px 12px"><table class="stack"><thead><tr><th>Job card</th><th>Opened</th><th>Equipment</th><th>Work</th><th>Engineer</th><th>Crew</th><th>Stage</th><th>Last update</th><th>Status</th></tr></thead><tbody>${js.map(j=>{const l=lastLog(j);return `<tr data-a="openJob" data-id="${esc(j.id)}" style="cursor:pointer"><td><b>${esc(j.no)}</b>${j.priority&&j.priority!=='Normal'?`<small style="color:var(--mt)">${esc(j.priority)}</small>`:''}</td><td>${fmtD(j.createdAt)}</td><td>${esc(j.tag)}<small>${esc(j.eqType)}${j.unit?' · '+esc(j.unit):''}</small></td><td>${esc(j.workType)}</td><td>${esc(j.eng||'')}</td><td>${(j.workers||[]).length}</td><td>${esc(curStage(j))}</td><td>${l?fmtDT(l.at):''}</td><td>${pill(j.status)}</td></tr>`}).join('')}</tbody></table></div>`;
+  else if(f.v==='table')h+=`<div class="box" style="padding:6px 12px"><table class="stack sortable" id="t-jobs"><thead><tr><th>Job card</th><th>Opened</th><th>Equipment</th><th>Work</th><th>Engineer</th><th>Crew</th><th>Stage</th><th>Last update</th><th>Status</th></tr></thead><tbody>${js.map(j=>{const l=lastLog(j);return `<tr data-a="openJob" data-id="${esc(j.id)}" style="cursor:pointer"><td><b>${esc(j.no)}</b>${j.priority&&j.priority!=='Normal'?`<small style="color:var(--mt)">${esc(j.priority)}</small>`:''}</td><td data-v="${esc(j.createdAt||'')}">${fmtD(j.createdAt)}</td><td>${esc(j.tag)}<small>${esc(j.eqType)}${j.unit?' · '+esc(j.unit):''}</small></td><td>${esc(j.workType)}</td><td>${esc(j.eng||'')}</td><td>${(j.workers||[]).length}</td><td>${esc(curStage(j))}</td><td>${l?fmtDT(l.at):''}</td><td>${pill(j.status)}</td></tr>`}).join('')}</tbody></table></div>`;
   else h+=`<div class="jobs">${js.map(j=>{const l=lastLog(j);return `<button class="card st-${slug(j.status)}" data-a="openJob" data-id="${esc(j.id)}"><div class="r"><b>${esc(j.no)}</b>${pill(j.status)}</div><h4>${esc(j.tag||'—')}</h4><div class="w">${esc(j.workType)}</div><div class="meta"><span>${esc(j.eqType)}</span>${j.unit?`<span>${esc(j.unit)}</span>`:''}${j.eng?`<span>Engr: ${esc(j.eng)}</span>`:''}<span>${(j.workers||[]).length} crew</span>${j.priority&&j.priority!=='Normal'?`<span style="color:var(--mt);font-weight:700">${esc(j.priority)}</span>`:''}</div><div class="prog"><b style="width:${pct(j)}%"></b></div><div class="meta"><span>Opened ${fmtD(j.createdAt)}</span><span>Target ${fmtD(j.target)}</span></div>${l?`<div class="last"><b>${esc(l.stage||l.status)}</b> · ${fmtDT(l.at)}${l.note?`<br>${esc(l.note)}`:''}</div>`:''}</button>`}).join('')}</div>`;
   V(h)},
 
@@ -657,8 +672,8 @@ staff(){
   let h=`<div class="hd"><div><h2>Staff</h2><p>Showing ${ls.length} of ${all.length} · present days and OT are for ${MON[new Date().getMonth()]}</p></div><div class="tools">${ad?'<button class="btn y" data-a="importStaff">Import staff</button><button class="btn" data-a="newStaff">+ Add staff</button>':''}</div></div>`;
   h+=`<div class="kpis" style="margin-bottom:14px">${CATS.map(c=>`<div class="kpi" style="border-left:8px solid ${CATC[c]}"><b>${all.filter(s=>s.cat===c&&s.active!==false).length}</b><span>${c}</span></div>`).join('')}</div>`;
   h+=fchips('staff.cat',['All',...CATS]);
-  h+=fbar('staff',sel('staff.tr','Trade',tradeList())+sel('staff.act','Status',[['1','Active'],['0','Inactive']],'Active and inactive')+srch('staff.q','Name, Emp ID, phone…'),'staff');
-  h+=ls.length?`<div class="box" style="padding:6px 12px"><table class="stack"><thead><tr><th>Emp ID</th><th>Name</th><th>Category</th><th>Trade</th><th>Phone</th><th class="num">Present</th><th class="num">OT hrs</th><th class="num">Active jobs</th>${ad?'<th></th>':''}</tr></thead><tbody>${ls.map(s=>{const o=ms[s.id]||{};return `<tr${s.active===false?' style="opacity:.55"':''}><td>${esc(s.emp)}</td><td><b>${esc(s.name)}</b>${s.active===false?'<small>Inactive</small>':''}</td><td>${chip(s.cat)}</td><td>${esc(s.trade)}</td><td>${esc(s.phone)}</td><td class="num">${(o.P||0)+(o.H||0)/2}</td><td class="num">${r2(o.ot||0)}</td><td class="num">${act[s.id]||0}</td>${ad?`<td><button class="btn o sm" data-a="editStaff" data-id="${esc(s.id)}">Edit</button></td>`:''}</tr>`}).join('')}</tbody></table></div>`:`<p class="empty box">${all.length?'No staff match these filters.':'No staff added yet.'}</p>`;
+  h+=fbar('staff',sel('staff.tr','Trade',tradeList())+sel('staff.act','Status',[['1','Active'],['0','Inactive']],'Active and inactive')+srch('staff.q','Name, Emp ID, phone…','sq'),'staff');
+  h+=ls.length?`<div class="box" style="padding:6px 12px"><table class="stack sortable" id="t-staff"><thead><tr><th>Emp ID</th><th>Name</th><th>Category</th><th>Trade</th><th>Phone</th><th class="num">Present</th><th class="num">OT hrs</th><th class="num">Active jobs</th>${ad?'<th></th>':''}</tr></thead><tbody>${ls.map(s=>{const o=ms[s.id]||{};return `<tr${s.active===false?' style="opacity:.55"':''}><td>${esc(s.emp)}</td><td><b>${esc(s.name)}</b>${s.active===false?'<small>Inactive</small>':''}</td><td>${chip(s.cat)}</td><td>${esc(s.trade)}</td><td>${esc(s.phone)}</td><td class="num">${(o.P||0)+(o.H||0)/2}</td><td class="num">${r2(o.ot||0)}</td><td class="num">${act[s.id]||0}</td>${ad?`<td><button class="btn o sm" data-a="editStaff" data-id="${esc(s.id)}">Edit</button></td>`:''}</tr>`}).join('')}</tbody></table></div>`:`<p class="empty box">${all.length?'No staff match these filters.':'No staff added yet.'}</p>`;
   V(h)},
 
 attendance(){
@@ -666,14 +681,14 @@ attendance(){
   if(!staffList().length){V(h+'<p class="empty box">Add staff first to mark attendance.</p>');return}
   if(attTab==='day'){const r=attOf(attDate);const staff=filtAtt(r);const c={P:0,H:0,A:0,L:0};const allS=staffList();for(const s of allS)if(r[s.id])c[r[s.id].s]++;
     h+=`<div class="tools" style="margin-bottom:12px"><button class="btn o sm" data-a="dPrev" aria-label="Previous day">◀</button><input type="date" id="attDate" value="${attDate}" style="max-width:180px"><button class="btn o sm" data-a="dNext" aria-label="Next day">▶</button><button class="btn g" data-a="allP">Mark unmarked as present</button></div>`;
-    h+=fbar('att',sel('att.cat','Category',CATS)+sel('att.st','Status',ATTST)+srch('att.q','Name or Emp ID…'),'attday');
+    h+=fbar('att',sel('att.cat','Category',CATS)+sel('att.st','Status',ATTST)+srch('att.q','Name or Emp ID…','aq'),'attday');
     h+=`<div class="sum"><span class="chip"><i style="background:#1e7a3c"></i>Present ${c.P}</span><span class="chip"><i style="background:#f2b705"></i>Half day ${c.H}</span><span class="chip"><i style="background:#7b1e2b"></i>Absent ${c.A}</span><span class="chip"><i style="background:#8a7a7e"></i>Leave ${c.L}</span><span class="chip">Not marked ${allS.length-c.P-c.H-c.A-c.L}</span><span class="chip">Showing ${staff.length}</span></div>`;
-    h+=staff.length?`<div class="box" style="padding:6px 12px"><table class="att stack"><thead><tr><th>Staff</th><th>Status</th><th>In</th><th>Out</th><th class="num">Hours</th><th>OT hrs</th><th>Remark</th></tr></thead><tbody>${staff.map(s=>{const x=r[s.id];return `<tr data-sid="${esc(s.id)}"><td><b>${esc(s.name)}</b><small>${esc(s.cat)} · ${esc(s.trade)}</small></td><td><div class="seg">${[['P','P'],['H','½'],['A','A'],['L','L']].map(([k,l])=>`<button class="${k}${x&&x.s===k?' on':''}" data-a="attS" data-v="${k}" title="${{P:'Present',H:'Half day',A:'Absent',L:'Leave'}[k]}">${l}</button>`).join('')}</div></td><td><input type="time" data-f="in" value="${esc(x?x.in:'')}"></td><td><input type="time" data-f="out" value="${esc(x?x.out:'')}"></td><td class="num" data-h>${x?worked(x):''}</td><td><input type="number" step="0.25" min="0" data-f="ot" style="width:90px" value="${esc(x&&x.ot!=null?x.ot:'')}" placeholder="${x?otOf({...x,ot:null}):''}"></td><td><input data-f="note" value="${esc(x?x.note:'')}" placeholder="—"></td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty box">No staff match these filters.</p>';
+    h+=staff.length?`<div class="box" style="padding:6px 12px"><table class="att stack sortable" id="t-att"><thead><tr><th>Staff</th><th>Status</th><th>In</th><th>Out</th><th class="num">Hours</th><th>OT hrs</th><th>Remark</th></tr></thead><tbody>${staff.map(s=>{const x=r[s.id];return `<tr data-sid="${esc(s.id)}"><td><b>${esc(s.name)}</b><small>${esc(s.cat)} · ${esc(s.trade)}</small></td><td><div class="seg">${[['P','P'],['H','½'],['A','A'],['L','L']].map(([k,l])=>`<button class="${k}${x&&x.s===k?' on':''}" data-a="attS" data-v="${k}" title="${{P:'Present',H:'Half day',A:'Absent',L:'Leave'}[k]}">${l}</button>`).join('')}</div></td><td><input type="time" data-f="in" value="${esc(x?x.in:'')}"></td><td><input type="time" data-f="out" value="${esc(x?x.out:'')}"></td><td class="num" data-h>${x?worked(x):''}</td><td><input type="number" step="0.25" min="0" data-f="ot" style="width:90px" value="${esc(x&&x.ot!=null?x.ot:'')}" placeholder="${x?otOf({...x,ot:null}):''}"></td><td><input data-f="note" value="${esc(x?x.note:'')}" placeholder="—"></td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty box">No staff match these filters.</p>';
     h+=`<p class="note">${esc(otRule())}. When a job's work log runs past the shift, that worker's out time here is extended automatically. Type a number in the OT box to override it; clear it to go back to automatic.</p>`;
   }else{const [y,mm]=attMonth.split('-').map(Number);const nd=new Date(y,mm,0).getDate();const ms=monthStats(attMonth);const staff=filtAtt(null);
     h+=`<div class="tools" style="margin-bottom:12px"><label style="max-width:220px">Month<input type="month" id="attMonth" value="${attMonth}"></label></div>`;
-    h+=fbar('att',sel('att.cat','Category',CATS)+srch('att.q','Name or Emp ID…'),'attmonth');
-    h+=staff.length?`<div class="box scroll" style="padding:8px"><table class="mgrid"><thead><tr><th>Staff</th>${Array.from({length:nd},(_,i)=>`<th>${i+1}</th>`).join('')}<th>P</th><th>½</th><th>A</th><th>L</th><th>OT</th></tr></thead><tbody>${staff.map(s=>{const o=ms[s.id]||{};return `<tr><td>${esc(s.name)}</td>${Array.from({length:nd},(_,i)=>{const r=attOf(attMonth+'-'+p2(i+1))[s.id];const ot=otOf(r);return `<td class="${r?r.s:''}${ot>0?' ot':''}" title="${r&&ot>0?'OT '+ot+' h':''}">${r?{P:'P',H:'½',A:'A',L:'L'}[r.s]:'·'}</td>`}).join('')}<td><b>${o.P||0}</b></td><td>${o.H||0}</td><td>${o.A||0}</td><td>${o.L||0}</td><td><b>${r2(o.ot||0)}</b></td></tr>`}).join('')}</tbody></table></div><p class="note">A yellow underline marks a day with overtime.</p>`:'<p class="empty box">No staff match these filters.</p>'}
+    h+=fbar('att',sel('att.cat','Category',CATS)+srch('att.q','Name or Emp ID…','aq'),'attmonth');
+    h+=staff.length?`<div class="box scroll" style="padding:8px"><table class="mgrid sortable" id="t-month"><thead><tr><th>Staff</th>${Array.from({length:nd},(_,i)=>`<th data-nosort>${i+1}</th>`).join('')}<th>P</th><th>½</th><th>A</th><th>L</th><th>OT</th></tr></thead><tbody>${staff.map(s=>{const o=ms[s.id]||{};return `<tr><td>${esc(s.name)}</td>${Array.from({length:nd},(_,i)=>{const r=attOf(attMonth+'-'+p2(i+1))[s.id];const ot=otOf(r);return `<td class="${r?r.s:''}${ot>0?' ot':''}" title="${r&&ot>0?'OT '+ot+' h':''}">${r?{P:'P',H:'½',A:'A',L:'L'}[r.s]:'·'}</td>`}).join('')}<td><b>${o.P||0}</b></td><td>${o.H||0}</td><td>${o.A||0}</td><td>${o.L||0}</td><td><b>${r2(o.ot||0)}</b></td></tr>`}).join('')}</tbody></table></div><p class="note">A yellow underline marks a day with overtime.</p>`:'<p class="empty box">No staff match these filters.</p>'}
   V(h)},
 
 overtime(){
@@ -684,7 +699,7 @@ overtime(){
   h+=fbar('ot',periodCtl('ot')+sel('ot.cat','Category',CATS)+sel('ot.sid','Staff',staffList(true).map(s=>[s.id,s.name])),'ot');
   h+=`<div class="kpis"><div class="kpi y"><b>${r2(tot.ot)}</b><span>OT hours · ${esc(lbl)}</span></div><div class="kpi"><b>${rows.filter(r=>r.ot>0).length}</b><span>Staff with OT</span></div><div class="kpi"><b>${ents.length}</b><span>OT entries</span></div></div>
   <div class="cols"><section class="box"><h3>${gearIco}OT hours by category</h3>${byCat.map(([c,v])=>bar(c,v,cmx,CATC[c])).join('')}</section><section class="box"><h3>${gearIco}Recent OT entries</h3>${ents.length?`<ul class="tl">${ents.slice(0,6).map(e=>`<li><b>${esc(sName(e.sid))} — ${e.ot} h</b><small>${fmtD(e.d)} · ${esc(e.r.in)}–${esc(e.r.out)}</small>${e.r.note?`<p>${esc(e.r.note)}</p>`:''}</li>`).join('')}</ul>`:'<p class="empty">No overtime in this period.</p>'}</section></div>
-  <section class="box" style="margin-top:16px;padding:6px 12px"><table class="stack"><thead><tr><th>Name</th><th>Category</th><th class="num">OT days</th><th class="num">OT hrs</th><th class="num">Booked to jobs</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.s.name)}</b><small>${esc(r.s.emp)}</small></td><td>${chip(r.s.cat)}</td><td class="num">${r.otd}</td><td class="num"><b>${r.ot}</b></td><td class="num">${r.bk}</td></tr>`).join('')}</tbody></table></section><p class="note">“OT hrs” comes from attendance and is what gets paid. “Booked to jobs” is the OT written into job work logs, so you can see which jobs the overtime went into.</p>`;
+  <section class="box" style="margin-top:16px;padding:6px 12px"><table class="stack sortable" id="t-ot"><thead><tr><th>Name</th><th>Category</th><th class="num">OT days</th><th class="num">OT hrs</th><th class="num">Booked to jobs</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.s.name)}</b><small>${esc(r.s.emp)}</small></td><td>${chip(r.s.cat)}</td><td class="num">${r.otd}</td><td class="num"><b>${r.ot}</b></td><td class="num">${r.bk}</td></tr>`).join('')}</tbody></table></section><p class="note">“OT hrs” comes from attendance and is what gets paid. “Booked to jobs” is the OT written into job work logs, so you can see which jobs the overtime went into.</p>`;
   V(h)}
 };
 
@@ -703,8 +718,10 @@ const FONTS={gear:'Cinzel:wght@600;700',blueprint:'Share+Tech+Mono',steel:'Oswal
 let MODE='auto';try{MODE=localStorage.getItem('rotary-mode')||'auto'}catch(e){}
 const skinOf=()=>{const t=S.set.theme||{};return SKINIDS.includes(t.skin)?t.skin:'glass'};
 function fontFor(sk){if(!FONTS[sk]||document.getElementById('font-'+sk))return;const l=document.createElement('link');l.id='font-'+sk;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FONTS[sk]+'&display=swap';document.head.appendChild(l)}
+let themeSig='';
 function applyTheme(){const r=document.documentElement,sk=skinOf(),t=S.set.theme||{},c=t.custom||{};
-  r.dataset.skin=sk;fontFor(sk);
+  const sig=JSON.stringify([sk,c,MODE,r.dataset.theme,S.set.company,S.set.tagline]);if(sig===themeSig)return;themeSig=sig;
+  if(r.dataset.skin!==sk)r.dataset.skin=sk;fontFor(sk);
   const sys=r.dataset.theme==='dark'||r.dataset.theme==='light'?r.dataset.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   const m=MODE==='auto'?sys:MODE;r.dataset.mode=m;r.style.colorScheme=m;
   const setv=(k,v)=>v?r.style.setProperty(k,v):r.style.removeProperty(k);
@@ -713,7 +730,7 @@ function applyTheme(){const r=document.documentElement,sk=skinOf(),t=S.set.theme
   const title=S.set.company||'Rotary works job tracker';$('#coTitle').textContent=title;document.title=title;
   $('#coSub').textContent=S.set.tagline!=null&&S.set.tagline!==''?S.set.tagline:'Pump overhaul & rotary maintenance · HPCL Visakh Refinery';
   const mb=$('#modeBtn');if(mb){mb.title=m==='dark'?'Switch to light':'Switch to dark';mb.setAttribute('aria-label',mb.title)}}
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(MODE==='auto')applyTheme()})}catch(e){}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{themeSig='';if(MODE==='auto')applyTheme()})}catch(e){}
 function setMode(m){MODE=m;try{localStorage.setItem('rotary-mode',m)}catch(e){}applyTheme();if(cur==='themes')render()}
 function saveTheme(patch){const t={...(S.set.theme||{}),...patch};putSet({...S.set,theme:t})}
 const pvHTML=p=>`<div class="tprev" style="background:${p.b}" aria-hidden="true"><div class="h" style="background:${p.h};color:${p.hi};font-family:${p.f}">Rotary works</div><div class="n" style="background:${p.n}"></div><div class="b"><div class="c" style="background:${p.c};border:${p.cb||'0'}"><div class="l" style="background:${p.ci};width:70%"></div><div class="l" style="background:${p.ci};width:45%"></div><div class="k" style="background:${p.k};border:${p.kb||'0'}"></div></div><div class="c" style="background:${p.c};border:${p.cb||'0'}"><div class="l" style="background:${p.ci};width:55%"></div><div class="l" style="background:${p.ci};width:80%"></div></div></div></div>`;
@@ -730,6 +747,71 @@ VIEWS.themes=function(){const sk=skinOf(),c=(S.set.theme||{}).custom||{},cs=getC
   V(h)};
 const JF=[['tag','Equipment tag no.'],['eqType','Equipment type'],['unit','Unit / location'],['workType','Work type'],['priority','Priority'],['wo','HPCL work order / permit no.'],['eng','Job engineer'],['desc','Work description'],['createdAt','Job opened at (date & time)'],['target','Target completion'],['estDays','Estimated work days'],['time','Work time (from – to)'],['workers','Assign crew']];
 const jfOn=k=>!(S.set.jf&&S.set.jf[k]===false);
+
+
+/* ---------- search-as-you-type boxes ---------- */
+const COMBOS={};
+const ICON_SEARCH='<svg class="cbi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function uniq(vals){const m=new Map();for(const v of vals){const k=String(v||'').trim();if(k)m.set(k.toLowerCase(),(m.get(k.toLowerCase())||[k,0]).map((x,i)=>i?x+1:x))}return [...m.values()]}
+function combo(name,val,key,ph,req){return `<div class="cbx"><input name="${name}" value="${esc(val||'')}" placeholder="${esc(ph||'')}" autocomplete="off" spellcheck="false" data-combo="${key}" role="combobox" aria-autocomplete="list" aria-expanded="false"${req?' required':''}>${ICON_SEARCH}<ul class="cbl" role="listbox" hidden></ul></div>`}
+function hl(v,q){const s=String(v);if(!q)return esc(s);const i=s.toLowerCase().indexOf(q);if(i<0)return esc(s);return esc(s.slice(0,i))+'<b>'+esc(s.slice(i,i+q.length))+'</b>'+esc(s.slice(i+q.length))}
+function cbShow(inp,all){const list=COMBOS[inp.dataset.combo]||[];const raw=all?'':inp.value.trim(),q=raw.toLowerCase();const ul=inp.parentNode.querySelector('.cbl');if(!ul)return;
+  const m=list.filter(x=>!q||String(x.v).toLowerCase().includes(q)||(x.k&&String(x.k).toLowerCase().includes(q))).slice(0,all?40:8);
+  const exact=list.some(x=>String(x.v).toLowerCase()===q);const free=inp.dataset.free!=='0';
+  let h=m.map(x=>`<li role="option" data-v="${esc(x.v)}"><span>${hl(x.v,q)}</span>${x.m?`<small>${esc(x.m)}</small>`:''}</li>`).join('');
+  if(raw&&!exact&&free&&!inp.hasAttribute('data-flt'))h+=`<li class="add" role="option" data-v="${esc(raw)}">Add “${esc(raw)}”</li>`;
+  ul.innerHTML=h;ul.hidden=!h;inp.setAttribute('aria-expanded',String(!!h))}
+function cbPick(inp,v){inp.value=v;const ul=inp.parentNode.querySelector('.cbl');if(ul){ul.hidden=true;ul.innerHTML=''}inp.setAttribute('aria-expanded','false');inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))}
+document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset&&t.dataset.combo!==undefined)cbShow(t,!t.hasAttribute('data-flt')&&!!t.value)});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.combo!==undefined&&!t.dataset.picking)cbShow(t);
+  if(t.matches&&t.matches('[data-cks]')){const q=t.value.trim().toLowerCase(),w=t.closest('.ckw');if(!w)return;
+    w.querySelectorAll('.ck label').forEach(l=>{l.hidden=!!q&&!l.textContent.toLowerCase().includes(q)});
+    w.querySelectorAll('.ck h5').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&n.tagName==='LABEL'){if(!n.hidden)any=true;n=n.nextElementSibling}h.hidden=!any})}});
+document.addEventListener('keydown',e=>{const t=e.target;
+  if(t.matches&&t.matches('[data-cks]')&&e.key==='Enter'){e.preventDefault();return}
+  if(!t.dataset||t.dataset.combo===undefined)return;const ul=t.parentNode.querySelector('.cbl');if(!ul||ul.hidden){if(e.key==='ArrowDown'){cbShow(t);e.preventDefault()}return}
+  const li=[...ul.children];let i=li.findIndex(x=>x.classList.contains('act'));
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();i=e.key==='ArrowDown'?Math.min(li.length-1,i+1):Math.max(0,i-1);li.forEach((x,j)=>x.classList.toggle('act',j===i));li[i]&&li[i].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&i>=0){e.preventDefault();t.dataset.picking='1';cbPick(t,li[i].dataset.v);delete t.dataset.picking}
+  else if(e.key==='Escape'){ul.hidden=true;e.stopPropagation();e.preventDefault()}});
+document.addEventListener('mousedown',e=>{const li=e.target.closest&&e.target.closest('.cbl li');if(!li)return;e.preventDefault();const inp=li.closest('.cbx').querySelector('input');inp.dataset.picking='1';cbPick(inp,li.dataset.v);delete inp.dataset.picking});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.combo!==undefined)setTimeout(()=>{const ul=t.parentNode&&t.parentNode.querySelector('.cbl');if(ul&&document.activeElement!==t){ul.hidden=true;t.setAttribute('aria-expanded','false')}},120)});
+function buildCombos(){const J=Object.values(S.jobs),ST=staffList(true);
+  COMBOS.tag=uniq(J.map(j=>j.tag)).map(([v,n])=>{const j=J.find(x=>(x.tag||'').trim().toLowerCase()===v.toLowerCase());return {v,m:[j&&j.eqType,j&&j.unit,n>1?n+' jobs':''].filter(Boolean).join(' · ')}});
+  COMBOS.unit=uniq(J.map(j=>j.unit)).map(([v,n])=>({v,m:n+(n>1?' jobs':' job')}));
+  COMBOS.eng=uniq(J.map(j=>j.eng)).map(([v,n])=>({v,m:n+(n>1?' jobs':' job')}));
+  COMBOS.eqType=uniq([...EQT,...J.map(j=>j.eqType)]).map(([v])=>({v}));
+  COMBOS.workType=uniq([...WTYPES,...J.map(j=>j.workType)]).map(([v])=>({v}));
+  COMBOS.trade=tradeList().map(v=>({v}));
+  COMBOS.jq=[...J.map(j=>({v:j.tag||j.no,m:[j.no,j.workType,j.status].filter(Boolean).join(' · '),k:j.no})),...COMBOS.eng.map(x=>({v:x.v,m:'Job engineer'})),...COMBOS.unit.map(x=>({v:x.v,m:'Unit'}))];
+  COMBOS.sq=ST.map(s=>({v:s.name,m:[s.emp,s.cat].filter(Boolean).join(' · '),k:s.emp}));
+  COMBOS.aq=COMBOS.sq}
+
+/* ---------- sortable tables ---------- */
+const SORTS={};
+function sortVal(td){if(!td)return '';const i=td.querySelector('input:not([type=checkbox])');if(i)return i.value||i.placeholder||'';const on=td.querySelector('.seg .on');if(on)return on.title||on.textContent;const s=td.querySelector('select');if(s)return s.value;return td.dataset.v!==undefined?td.dataset.v:td.textContent.trim()}
+function sortKey(s){s=String(s);const t=s.replace(/[₹,\s]/g,'');if(t!==''&&!isNaN(+t))return {n:+t};if(/\d{4}/.test(s)){const d=Date.parse(s.replace('·',''));if(!isNaN(d))return {n:d}}return {s:s.toLowerCase()}}
+function sortTable(t){const st=SORTS[t.id];t.querySelectorAll('thead th[data-sort]').forEach(th=>{th.dataset.dir=st&&st.c===th.cellIndex?st.d:'';th.setAttribute('aria-sort',th.dataset.dir==='asc'?'ascending':th.dataset.dir==='desc'?'descending':'none')});
+  if(!st||!t.tBodies[0])return;const tb=t.tBodies[0];const rows=[...tb.rows];
+  rows.sort((a,b)=>{const x=sortVal(a.cells[st.c]),y=sortVal(b.cells[st.c]);if(x===''&&y!=='')return 1;if(y===''&&x!=='')return -1;const p=sortKey(x),q=sortKey(y);
+    const r=p.n!=null&&q.n!=null?p.n-q.n:String(p.s??p.n).localeCompare(String(q.s??q.n),undefined,{numeric:true});return st.d==='asc'?r:-r});
+  rows.forEach(r=>tb.appendChild(r))}
+function applySorts(root){(root||document).querySelectorAll('table.sortable').forEach(t=>{t.querySelectorAll('thead th').forEach(th=>{if(th.textContent.trim()&&!th.hasAttribute('data-nosort')&&!th.hasAttribute('data-sort')){th.dataset.sort='';th.tabIndex=0}});sortTable(t)})}
+function sortClick(th){const t=th.closest('table');const c=th.cellIndex,st=SORTS[t.id];
+  if(st&&st.c===c&&st.d==='desc'){delete SORTS[t.id];if(t.closest('#view'))render();else sortTable(t);return}
+  SORTS[t.id]={c,d:st&&st.c===c?'desc':'asc'};sortTable(t)}
+document.addEventListener('click',e=>{const th=e.target.closest&&e.target.closest('th[data-sort]');if(th){e.stopPropagation();sortClick(th)}},true);
+document.addEventListener('keydown',e=>{const th=e.target.closest&&e.target.closest('th[data-sort]');if(th&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sortClick(th)}});
+
+/* ---------- sample staff Excel ---------- */
+async function sampleStaffXlsx(btn){const txt=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='Preparing…'}
+  try{await lib('xlsx');const X=window.XLSX;const wb=X.utils.book_new();
+    const rows=[['Emp ID','Name','Category','Trade','Phone','Joining date'],['GP-2101','K. Srinivasa Rao','High Skilled','Supervisor','9876543210','01-04-2024'],['GP-2102','P. Ravi Kumar','Skilled','Machinist','9876543211','15-06-2024'],['GP-2103','Ch. Ramu','Semi Skilled','Rigger','9876543212','01-08-2024'],['GP-2104','S. Lakshmana','Unskilled','Helper','9876543213','10-09-2024']];
+    const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:10},{wch:24},{wch:14},{wch:14},{wch:14},{wch:14}];ws['!autofilter']={ref:'A1:F5'};X.utils.book_append_sheet(wb,ws,'Staff');
+    const help=[['How to fill this sheet'],[''],['Keep the first row (column names) as it is.'],['Replace the example rows with your staff, one person per row.'],['Only Name is required. Leave any other cell empty if you do not have it.'],['Joining date: day-month-year, e.g. 01-04-2024.'],[''],['Category must be one of:'],...CATS.map(c=>['  '+c]),[''],['Trade can be any of these, or your own:'],...TRADES.map(t=>['  '+t])];
+    const hs=X.utils.aoa_to_sheet(help);hs['!cols']=[{wch:70}];X.utils.book_append_sheet(wb,hs,'How to fill');
+    await saveFile('Staff-import-sample.xlsx',new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
+  catch(e){toast(e&&e.message||'Could not make the file')}finally{if(btn){btn.disabled=false;btn.textContent=txt}}}
 
 /* ---------- reports (Excel / PDF) ---------- */
 const attSub=(withSt)=>{const f=F.att;const p=[f.cat,withSt&&f.st&&(ATTST.find(x=>x[0]===f.st)||[])[1],f.q&&'Search: '+f.q].filter(Boolean);return p.length?' · '+p.join(' · '):''};
@@ -800,13 +882,13 @@ async function exportRep(name,fmt,arg,btn){const R=REP[name](arg);const txt=btn&
 const dlg=$('#dlg');
 function openD(title,sub,body){$('#dlgIn').innerHTML=`<div class="dh"><div><small>${sub||''}</small><h2>${title}</h2></div><button class="x" data-a="close" aria-label="Close">×</button></div><div class="db">${body}</div>`;if(!dlg.open){dlg.showModal();document.body.classList.add('dlg-open')}}
 const closeD=()=>dlg.open&&dlg.close();
-function workerPick(sel,name,excl){const ss=staffList().filter(s=>!(excl||[]).includes(s.id));if(!ss.length)return '<p class="note">'+(excl&&excl.length?'Everyone is already on this job.':'No staff yet. Add staff first.')+'</p>';return `<div class="ck">${CATS.map(c=>{const g=ss.filter(s=>s.cat===c);return g.length?`<h5>${c}</h5>`+g.map(s=>`<label><input type="checkbox" name="${name}" value="${esc(s.id)}"${sel.includes(s.id)?' checked':''}>${esc(s.name)} <small style="color:var(--mut)">${esc(s.trade)}</small></label>`).join(''):''}).join('')}</div>`}
+function workerPick(sel,name,excl){const ss=staffList().filter(s=>!(excl||[]).includes(s.id));if(!ss.length)return '<p class="note">'+(excl&&excl.length?'Everyone is already on this job.':'No staff yet. Add staff first.')+'</p>';return `<div class="ckw"><div class="cbx" style="margin-bottom:8px"><input type="search" data-cks placeholder="Search staff by name or trade…" autocomplete="off" aria-label="Search staff">${ICON_SEARCH}</div><div class="ck">${CATS.map(c=>{const g=ss.filter(s=>s.cat===c);return g.length?`<h5>${c}</h5>`+g.map(s=>`<label><input type="checkbox" name="${name}" value="${esc(s.id)}"${sel.includes(s.id)?' checked':''}>${esc(s.name)} <small style="color:var(--mut)">${esc(s.trade)}</small></label>`).join(''):''}).join('')}</div></div>`}
 
-function jobForm(id){const j=id?S.jobs[id]:{};const ed=!!id;const on=jfOn;const row=a=>{const x=a.filter(Boolean);return x.length?`<div class="fg">${x.join('')}</div>`:''};
+function jobForm(id){buildCombos();const j=id?S.jobs[id]:{};const ed=!!id;const on=jfOn;const row=a=>{const x=a.filter(Boolean);return x.length?`<div class="fg">${x.join('')}</div>`:''};
   openD(ed?'Edit job card':'New job card',ed?esc(j.no):'Opens with status “Open”',`<form id="fJob" data-id="${esc(id||'')}">
-  ${row([on('tag')&&`<label>Equipment tag no.<input name="tag" required value="${esc(j.tag)}" placeholder="e.g. P-1101A"></label>`,on('eqType')&&`<label>Equipment type<select name="eqType">${opts(EQT,j.eqType)}</select></label>`,on('unit')&&`<label>Unit / location<input name="unit" value="${esc(j.unit)}" placeholder="e.g. CDU-3"></label>`])}
-  ${row([on('workType')&&`<label>Work type<select name="workType">${opts(WTYPES,j.workType)}</select></label>`,on('priority')&&`<label>Priority<select name="priority">${opts(PRI,j.priority)}</select></label>`,on('wo')&&`<label>HPCL work order / permit no.<input name="wo" value="${esc(j.wo)}"></label>`])}
-  ${on('eng')?`<div class="fg"><label>Job engineer<input name="eng" list="engList" value="${esc(j.eng)}" placeholder="Engineer in charge of this job" autocomplete="off"></label><datalist id="engList">${engList().map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>`:''}
+  ${row([on('tag')&&`<label>Equipment tag no.${combo('tag',j.tag,'tag','e.g. P-1101A',true)}</label>`,on('eqType')&&`<label>Equipment type${combo('eqType',j.eqType||(ed?'':EQT[0]),'eqType','Search or add a type')}</label>`,on('unit')&&`<label>Unit / location${combo('unit',j.unit,'unit','e.g. CDU-3')}</label>`])}
+  ${row([on('workType')&&`<label>Work type${combo('workType',j.workType||(ed?'':WTYPES[0]),'workType','Search or add work type')}</label>`,on('priority')&&`<label>Priority<select name="priority">${opts(PRI,j.priority)}</select></label>`,on('wo')&&`<label>HPCL work order / permit no.<input name="wo" value="${esc(j.wo)}"></label>`])}
+  ${on('eng')?`<div class="fg"><label>Job engineer${combo('eng',j.eng,'eng','Search or add an engineer')}</label></div>`:''}
   ${on('desc')?`<label style="margin-bottom:12px">Work description<textarea name="desc" placeholder="Scope of work, observations, parts required">${esc(j.desc)}</textarea></label>`:''}
   ${row([on('createdAt')&&`<label>Job opened at<input type="datetime-local" name="createdAt" value="${esc(j.createdAt||nowLocal())}" required></label>`,on('target')&&`<label>Target completion<input type="date" name="target" value="${esc(j.target||'')}"></label>`,on('estDays')&&`<label>Estimated work days<input type="number" min="0" name="estDays" value="${esc(j.estDays||'')}"></label>`])}
   ${on('time')?`<div class="fg"><label>Work time from<input type="time" name="from" value="${esc(j.from||S.set.in)}"></label><label>Work time to<input type="time" name="to" value="${esc(j.to||S.set.out)}"></label></div>`:''}
@@ -828,8 +910,8 @@ function jobDetail(id){const j=S.jobs[id];if(!j){closeD();return}const w=jobWork
   <h3>Work log</h3>${(j.work||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Time</th><th class="num">Hrs</th><th class="num">OT</th><th>Workers</th><th>Work done</th><th></th></tr></thead><tbody>${(j.work||[]).map((x,i)=>({x,i})).sort((a,b)=>String(b.x.date).localeCompare(a.x.date)).map(({x,i})=>`<tr><td>${fmtD(x.date)}</td><td>${esc(x.from)}–${esc(x.to)}</td><td class="num">${esc(x.hrs)}</td><td class="num">${esc(x.ot)}</td><td>${(x.workers||[]).map(s=>esc(sName(s))).join(', ')}</td><td>${esc(x.note)}</td><td><button class="btn o sm" data-a="delWork" data-id="${esc(id)}" data-i="${i}" aria-label="Remove entry">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No work logged yet.</p>'}
   <form id="fWork" data-id="${esc(id)}" class="box" style="margin-top:12px"><b>Log a day's work</b><div class="fg" style="margin-top:10px"><label>Date<input type="date" name="date" value="${today()}" required></label><label>From<input type="time" name="from" value="${esc(j.from||S.set.in)}" required></label><label>To<input type="time" name="to" value="${esc(j.to||S.set.out)}" required></label><label>OT hrs each (blank = automatic, by the OT rule)<input type="number" step="0.25" min="0" name="ot"></label></div>${workerPick(j.workers||[],'ww')}<label style="margin-top:10px">Work done<input name="note" placeholder="e.g. Bearing housing cleaned, new 6310 C3 bearings fitted"></label><div class="row"><span></span><button class="btn g">Add to work log</button></div></form>`)}
 
-function staffForm(id){const s=id?S.staff[id]:{};
-  openD(id?'Edit staff':'Add staff',id?esc(s.emp):'',`<form id="fStaff" data-id="${esc(id||'')}"><div class="fg"><label>Name<input name="name" required value="${esc(s.name)}"></label><label>Emp ID / gate pass no.<input name="emp" value="${esc(s.emp)}"></label></div><div class="fg"><label>Category<select name="cat">${opts(CATS,s.cat)}</select></label><label>Trade<select name="trade">${opts([...new Set([...TRADES,s.trade].filter(Boolean))],s.trade)}</select></label><label>Phone<input name="phone" inputmode="tel" value="${esc(s.phone)}"></label></div><div class="fg"><label>Date of joining<input type="date" name="doj" value="${esc(s.doj)}"></label><label>Status<select name="active"><option value="1"${s.active!==false?' selected':''}>Active</option><option value="0"${s.active===false?' selected':''}>Inactive</option></select></label></div><div class="row"><span>${id?`<button type="button" class="btn o" data-a="delStaff" data-id="${esc(id)}">Delete</button>`:''}</span><button class="btn">${id?'Save':'Add staff'}</button></div></form>`)}
+function staffForm(id){buildCombos();const s=id?S.staff[id]:{};
+  openD(id?'Edit staff':'Add staff',id?esc(s.emp):'',`<form id="fStaff" data-id="${esc(id||'')}"><div class="fg"><label>Name<input name="name" required value="${esc(s.name)}"></label><label>Emp ID / gate pass no.<input name="emp" value="${esc(s.emp)}"></label></div><div class="fg"><label>Category<select name="cat">${opts(CATS,s.cat)}</select></label><label>Trade${combo('trade',s.trade||(id?'':'Fitter'),'trade','Search or add a trade')}</label><label>Phone<input name="phone" inputmode="tel" value="${esc(s.phone)}"></label></div><div class="fg"><label>Date of joining<input type="date" name="doj" value="${esc(s.doj)}"></label><label>Status<select name="active"><option value="1"${s.active!==false?' selected':''}>Active</option><option value="0"${s.active===false?' selected':''}>Inactive</option></select></label></div><div class="row"><span>${id?`<button type="button" class="btn o" data-a="delStaff" data-id="${esc(id)}">Delete</button>`:''}</span><button class="btn">${id?'Save':'Add staff'}</button></div></form>`)}
 
 function settingsForm(){const s=S.set;const smp=Object.values(S.staff).some(x=>x.sample)||Object.values(S.jobs).some(x=>x.sample);
   const us=Object.entries(S.users).sort((a,b)=>String(a[1].role).localeCompare(b[1].role)||String(a[1].name).localeCompare(b[1].name));
@@ -843,7 +925,7 @@ function pwForm(id){const u=S.users[id];openD('Reset password',esc(u.name)+' · 
 
 /* ---------- staff import ---------- */
 let imp=[];
-function importForm(){imp=[];openD('Import staff','Excel (.xlsx) or CSV file',`<p style="margin-top:0">The first row must hold the column names: <b>Emp ID, Name, Category, Trade, Phone, Joining date</b>. Only Name is required. Category can be High Skilled, Skilled, Semi Skilled or Unskilled. Staff whose Emp ID (or name) is already in the app are updated; everyone else is added.</p><div class="tools"><button class="btn o sm" data-a="copyTpl">Copy blank template for Excel</button></div><label style="margin-top:14px">Choose a file<input type="file" id="impFile" accept=".xlsx,.xls,.csv,.txt"></label><label style="margin-top:12px">…or paste rows copied from Excel<textarea id="impPaste" placeholder="Emp ID	Name	Category	Trade	Phone	Joining date"></textarea></label><div class="row"><span></span><button class="btn o" data-a="impParse">Preview pasted rows</button></div><div id="impPrev"></div>`)}
+function importForm(){imp=[];openD('Import staff','Excel (.xlsx) or CSV file',`<p style="margin-top:0">The first row must hold the column names: <b>Emp ID, Name, Category, Trade, Phone, Joining date</b>. Only Name is required. Category can be High Skilled, Skilled, Semi Skilled or Unskilled. Staff whose Emp ID (or name) is already in the app are updated; everyone else is added.</p><div class="tools"><button class="btn sm xl" data-a="sampleXlsx">Download sample Excel sheet</button><button class="btn o sm" data-a="copyTpl">Copy blank template</button></div><label style="margin-top:14px">Choose a file<input type="file" id="impFile" accept=".xlsx,.xls,.csv,.txt"></label><label style="margin-top:12px">…or paste rows copied from Excel<textarea id="impPaste" placeholder="Emp ID	Name	Category	Trade	Phone	Joining date"></textarea></label><div class="row"><span></span><button class="btn o" data-a="impParse">Preview pasted rows</button></div><div id="impPrev"></div>`)}
 function parseDelim(t){const d=t.includes('\t')?'\t':(t.split('\n')[0].split(';').length>t.split('\n')[0].split(',').length?';':',');const rows=[];let row=[],f='',q=false;
   for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===d){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}
   row.push(f);rows.push(row);return rows.filter(r=>r.some(x=>String(x).trim()))}
@@ -865,7 +947,7 @@ function showImp(rows){const box=$('#impPrev');if(!rows||rows.length<2){box.inne
     return {id,name,emp,cat:cat||'Unskilled',trade:trade||'Helper',phone:String(g(r,'phone')||'').trim(),doj:normDate(g(r,'doj')),warn}}).filter(Boolean);
   if(!imp.length){box.innerHTML='<p class="err">No rows with a name were found.</p>';return}
   const nw=imp.filter(x=>!x.id).length;
-  box.innerHTML=`<h3>Preview: ${imp.length} staff (${nw} new, ${imp.length-nw} updates)</h3><div class="scroll" style="max-height:320px;overflow:auto"><table class="stack"><thead><tr><th>Name</th><th>Emp ID</th><th>Category</th><th>Trade</th><th>Joined</th><th>Action</th></tr></thead><tbody>${imp.map(x=>`<tr><td><b>${esc(x.name)}</b>${x.warn.length?`<small style="color:var(--mt)">${esc(x.warn.join('; '))}</small>`:''}</td><td>${esc(x.emp)}</td><td>${chip(x.cat)}</td><td>${esc(x.trade)}</td><td>${x.doj?fmtD(x.doj):''}</td><td>${x.id?'Update':'<b style="color:var(--gt)">New</b>'}</td></tr>`).join('')}</tbody></table></div><div class="row"><span></span><button class="btn g" data-a="impGo">Import ${imp.length} staff</button></div>`}
+  box.innerHTML=`<h3>Preview: ${imp.length} staff (${nw} new, ${imp.length-nw} updates)</h3><div class="scroll" style="max-height:320px;overflow:auto"><table class="stack sortable" id="t-imp"><thead><tr><th>Name</th><th>Emp ID</th><th>Category</th><th>Trade</th><th>Joined</th><th>Action</th></tr></thead><tbody>${imp.map(x=>`<tr><td><b>${esc(x.name)}</b>${x.warn.length?`<small style="color:var(--mt)">${esc(x.warn.join('; '))}</small>`:''}</td><td>${esc(x.emp)}</td><td>${chip(x.cat)}</td><td>${esc(x.trade)}</td><td>${x.doj?fmtD(x.doj):''}</td><td>${x.id?'Update':'<b style="color:var(--gt)">New</b>'}</td></tr>`).join('')}</tbody></table></div><div class="row"><span></span><button class="btn g" data-a="impGo">Import ${imp.length} staff</button></div>`;applySorts(box)}
 async function doImport(b){if(!imp.length)return;b.disabled=true;b.textContent='Importing…';let n=0;
   for(const x of imp){const id=x.id||'s'+uid();const old=S.staff[id]?clone(S.staff[id]):{active:true};delete old.sample;const o={...old,name:x.name,cat:x.cat,trade:x.trade};delete o.wage;for(const k of ['emp','phone','doj'])if(x[k]!=='')o[k]=x[k];if(o.active===undefined)o.active=true;await put('staff',id,o);n++}
   imp=[];closeD();toast(n+' staff imported')}
@@ -912,6 +994,7 @@ const ACT={
    box.scrollIntoView({behavior:'smooth',block:'nearest'})},
  setSkin:b=>{saveTheme({skin:b.dataset.v});toast(SKINS.find(x=>x.id===b.dataset.v).name+' theme on')},setMode:b=>setMode(b.dataset.v),
  modeToggle:()=>setMode(document.documentElement.dataset.mode==='dark'?'light':'dark'),resetColors:()=>{saveTheme({custom:{}});toast('Using the theme colours')},
+ sampleXlsx:b=>sampleStaffXlsx(b),
  exp:b=>exportRep(b.dataset.v,b.dataset.f,b.dataset.id,b),attTab:b=>{attTab=b.dataset.v;render()},
  dPrev:()=>{const d=new Date(attDate+'T00:00');d.setDate(d.getDate()-1);attDate=ds(d);render()},
  dNext:()=>{const d=new Date(attDate+'T00:00');d.setDate(d.getDate()+1);attDate=ds(d);render()},
@@ -1005,7 +1088,7 @@ async function checkVersion(){if(location.protocol==='file:')return;
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
     if(j&&j.version&&vNewer(j.version,APP_VERSION)&&j.version!==updSeen){updSeen=j.version;$('#updP').textContent='Version '+j.version+' is ready (you have '+APP_VERSION+').'+(j.notes?' '+j.notes:'')+' Reload to get the latest changes.';$('#upd').hidden=false}}catch(e){}}
 setTimeout(checkVersion,4000);setInterval(()=>{if(!document.hidden)checkVersion()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});
-function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'dashboard';pend=false;render();animIn();window.scrollTo({top:0,behavior:'smooth'})}
+function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'dashboard';pend=false;const ae=document.activeElement;if(ae&&$('#view').contains(ae))ae.blur();render();animIn();window.scrollTo(0,0)}
 /* motion: card spotlight, header parallax, button ripple */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
 if(FINE&&!RM){const top=$('.top');
