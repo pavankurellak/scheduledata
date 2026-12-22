@@ -1,4 +1,4 @@
 {
-  "version": "1.9.2",
-  "notes": "The heading font now changes only your company name, and you can pick colours for the name and the line under it."
+  "version": "1.9.3",
+  "notes": "Phone layout fixes: header buttons no longer cover your company name, cleaner bottom menu in every theme, better text sizes."
 }
