@@ -70,7 +70,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.9.1</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
+      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.9.2</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
       <p id="coSub">Pump overhaul &amp; rotary maintenance · HPCL Visakh Refinery</p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set mode" data-a="modeToggle" id="modeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="set" data-a="settings" id="setBtn" aria-label="Settings"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg><span class="lbl">Settings</span></button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -317,6 +317,10 @@ th[data-sort]::after{content:"↕";margin-left:6px;opacity:.35;font-size:12px}
 th[data-sort]:hover{color:var(--mt)}
 th[data-dir=asc]::after{content:"▲";opacity:.9;color:var(--mt)}th[data-dir=desc]::after{content:"▼";opacity:.9;color:var(--mt)}
 th[data-dir=asc],th[data-dir=desc]{color:var(--mt)}
+#coTitle,#spName{font-family:var(--fco,var(--fh))}
+#coTitle{color:var(--coc,inherit)}
+#coSub{color:var(--cos,var(--hdr-sub))}
+.hcol{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0 4px}.hcol label{display:flex;align-items:center;gap:10px;color:var(--ink)}.hcol input[type=color]{width:52px;height:40px;padding:2px;min-height:0;cursor:pointer}
 /* switches */
 .sws{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 24px;margin:6px 0 4px}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
@@ -574,7 +578,7 @@ nav a{flex:none}
 
 <script>
 {
-const APP_VERSION='1.9.1'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.9.2'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -843,6 +847,7 @@ const SKINS=[
  {id:'mac',name:'Classic Macintosh',desc:'Black and white, pinstriped title bars and square windows.',pv:{h:'repeating-linear-gradient(180deg,#000 0 1px,#fff 1px 4px)',hi:'#000',n:'#fff',b:'repeating-conic-gradient(rgba(0,0,0,.25) 0 25%,transparent 0 50%) 0 0/4px 4px,#ddd',c:'#fff',ci:'#000',k:'#fff',f:'"Pixelify Sans",monospace',cb:'1px solid #000',kb:'1px solid #000'}}];
 const SKINIDS=SKINS.map(x=>x.id);
 const FONTLIST=[['','Theme default'],['Barlow','Barlow','Barlow:wght@400;500;600;700'],['Inter','Inter','Inter:wght@400;500;600;700;800'],['Roboto','Roboto','Roboto:wght@400;500;700'],['Poppins','Poppins','Poppins:wght@400;500;600;700'],['Montserrat','Montserrat','Montserrat:wght@500;600;700;800'],['Lato','Lato','Lato:wght@400;700'],['Open Sans','Open Sans','Open+Sans:wght@400;600;700'],['Noto Sans','Noto Sans','Noto+Sans:wght@400;600;700'],['Noto Sans Telugu','Noto Sans Telugu','Noto+Sans+Telugu:wght@400;600;700'],['Saira Condensed','Saira Condensed','Saira+Condensed:wght@600;700;800'],['Oswald','Oswald','Oswald:wght@500;600;700'],['Roboto Slab','Roboto Slab','Roboto+Slab:wght@500;700'],['Merriweather','Merriweather','Merriweather:wght@400;700'],['Playfair Display','Playfair Display','Playfair+Display:wght@600;700'],['Cinzel','Cinzel','Cinzel:wght@600;700'],['Share Tech Mono','Share Tech Mono','Share+Tech+Mono'],['JetBrains Mono','JetBrains Mono','JetBrains+Mono:wght@400;600;700'],['Pixelify Sans','Pixelify Sans','Pixelify+Sans:wght@500;700'],['Great Vibes','Great Vibes (script)','Great+Vibes'],['Pinyon Script','Pinyon Script (script)','Pinyon+Script'],['Alex Brush','Alex Brush (script)','Alex+Brush'],['Allura','Allura (script)','Allura'],['Italianno','Italianno (script)','Italianno'],['Ballantines Script EF Bold','Ballantines Script EF Bold (only where installed)'],['system-ui','System font'],['Tahoma','Tahoma (Windows)'],['Georgia','Georgia'],['__c','Other font installed on this device…']];
+const hexOf=(v,sel)=>{if(/^#[0-9a-f]{6}$/i.test(v||''))return v;try{const c=getComputedStyle(document.querySelector(sel)).color.match(/\d+/g).slice(0,3).map(Number);return '#'+c.map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return '#ffffff'}};
 const isCus=v=>!!v&&!FONTLIST.some(x=>x[0]===v);
 const fontOpts=v=>FONTLIST.map(([k,l])=>`<option value="${esc(k)}"${(isCus(v)?k==='__c':(v||'')===k)?' selected':''}>${esc(l)}</option>`).join('');
 function loadFont(name){const f=FONTLIST.find(x=>x[0]===name);if(!f||!f[2])return;const id='gf-'+name.replace(/\W/g,'');if(document.getElementById(id))return;const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f[2]+'&display=swap';document.head.appendChild(l)}
@@ -853,17 +858,17 @@ const skinOf=()=>{const t=S.set.theme||{};return SKINIDS.includes(t.skin)?t.skin
 function fontFor(sk){if(!FONTS[sk]||document.getElementById('font-'+sk))return;const l=document.createElement('link');l.id='font-'+sk;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FONTS[sk]+'&display=swap';document.head.appendChild(l)}
 let themeSig='';
 function applyTheme(){const r=document.documentElement,sk=skinOf(),t=S.set.theme||{},c=t.custom||{};
-  const sig=JSON.stringify([sk,c,t.fh,t.fb,MODE,r.dataset.theme,S.set.company,S.set.tagline]);if(sig===themeSig)return;themeSig=sig;
+  const sig=JSON.stringify([sk,c,t.fh,t.fb,t.tc,t.ts,MODE,r.dataset.theme,S.set.company,S.set.tagline]);if(sig===themeSig)return;themeSig=sig;
   if(r.dataset.skin!==sk)r.dataset.skin=sk;fontFor(sk);
   const sys=r.dataset.theme==='dark'||r.dataset.theme==='light'?r.dataset.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   const m=MODE==='auto'?sys:MODE;r.dataset.mode=m;r.style.colorScheme=m;
   const setv=(k,v)=>v?r.style.setProperty(k,v):r.style.removeProperty(k);
   setv('--mar',c.p);setv('--mar2',c.p&&'color-mix(in srgb,'+c.p+' 70%,#000)');setv('--mt',c.p&&'light-dark(color-mix(in srgb,'+c.p+' 85%,#000),color-mix(in srgb,'+c.p+' 50%,#fff))');
-  if(t.fh)loadFont(t.fh);if(t.fb)loadFont(t.fb);setv('--fh',t.fh&&fontStack(t.fh));setv('--fb',t.fb&&fontStack(t.fb));
+  if(t.fh)loadFont(t.fh);if(t.fb)loadFont(t.fb);setv('--fco',t.fh&&fontStack(t.fh));r.style.removeProperty('--fh');setv('--coc',t.tc);setv('--cos',t.ts);setv('--fb',t.fb&&fontStack(t.fb));
   setv('--yel',c.a);setv('--grn',c.g);setv('--gt',c.g&&'light-dark(color-mix(in srgb,'+c.g+' 85%,#000),color-mix(in srgb,'+c.g+' 50%,#fff))');
   const title=S.set.company||'Rotary works job tracker';$('#coTitle').textContent=title;document.title=title;
   $('#coSub').textContent=S.set.tagline!=null&&S.set.tagline!==''?S.set.tagline:'Pump overhaul & rotary maintenance · HPCL Visakh Refinery';
-  try{const vars={};for(const k of ['--mar','--mar2','--mt','--yel','--grn','--gt','--fh','--fb']){const v=r.style.getPropertyValue(k);if(v)vars[k]=v}localStorage.setItem('rotary-theme-cache',JSON.stringify({skin:sk,mode:m,vars,company:title}))}catch(e){}
+  try{const vars={};for(const k of ['--mar','--mar2','--mt','--yel','--grn','--gt','--fco','--fb','--coc','--cos']){const v=r.style.getPropertyValue(k);if(v)vars[k]=v}localStorage.setItem('rotary-theme-cache',JSON.stringify({skin:sk,mode:m,vars,company:title}))}catch(e){}
   const mb=$('#modeBtn');if(mb){mb.title=m==='dark'?'Switch to light':'Switch to dark';mb.setAttribute('aria-label',mb.title)}}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{themeSig='';if(MODE==='auto')applyTheme()})}catch(e){}
 function setMode(m){MODE=m;try{localStorage.setItem('rotary-mode',m)}catch(e){}applyTheme();if(cur==='themes')render()}
@@ -877,10 +882,14 @@ VIEWS.themes=function(){const sk=skinOf(),c=(S.set.theme||{}).custom||{},cs=getC
   <div class="cols"><section class="box"><h3>${gearIco}Your colours</h3><p class="note" style="margin-top:-4px">Change the main colours on top of any theme. Leave them alone to use the theme's own colours.</p>
    <form id="fColors"><div class="pick"><label><input type="color" name="p" value="${val('p','#7b1e2b')}">Main colour</label><label><input type="color" name="a" value="${val('a','#f2b705')}">Highlight</label><label><input type="color" name="g" value="${val('g','#1e7a3c')}">Done / success</label></div>
    <div class="row"><button type="button" class="btn o sm" data-a="resetColors">Use theme colours</button><button class="btn sm">Save colours</button></div></form>${c.p||c.a||c.g?'<p class="note">Your own colours are on.</p>':''}</section>
-  <section class="box"><h3>${gearIco}Header</h3><form id="fHead"><label>Company name (shown as the app's title)<input name="company" value="${esc(S.set.company||'')}" placeholder="Your company name"></label><label style="margin-top:10px">Line under the name<input name="tagline" value="${esc(S.set.tagline!=null?S.set.tagline:'Pump overhaul & rotary maintenance · HPCL Visakh Refinery')}"></label><div class="row"><span></span><button class="btn sm">Save header</button></div></form></section></div>
-  <section class="box" style="margin-top:16px"><h3>${gearIco}Fonts</h3><p class="note" style="margin-top:-4px">Pick fonts that work with any theme. “Theme default” uses the theme's own font. A font installed on a computer (not one from the list) shows only on devices where it is installed; others fall back to a standard font.</p>
-   <form id="fFonts"><div class="fg"><div><label>Headings and titles<select name="fh">${fontOpts((S.set.theme||{}).fh)}</select></label><label class="fcus"${isCus((S.set.theme||{}).fh)?'':' hidden'}>Exact font name<input name="fhc" value="${esc(isCus((S.set.theme||{}).fh)?(S.set.theme||{}).fh:'')}" placeholder="e.g. Ballantines Script EF Bold"></label></div><div><label>Body text, tables and forms<select name="fb">${fontOpts((S.set.theme||{}).fb)}</select></label><label class="fcus"${isCus((S.set.theme||{}).fb)?'':' hidden'}>Exact font name<input name="fbc" value="${esc(isCus((S.set.theme||{}).fb)?(S.set.theme||{}).fb:'')}" placeholder="e.g. Ballantines Script EF Bold"></label></div></div>
-   <div class="fontprev" id="fontPrev"><b>Job card JC-0012 · P-1101A</b><span>Pump overhaul in CDU-3 · 8:00 AM – 4:30 PM · OT 4 hrs · 0123456789</span></div>
+  <section class="box"><h3>${gearIco}Header</h3><form id="fHead"><label>Company name (shown as the app's title)<input name="company" value="${esc(S.set.company||'')}" placeholder="Your company name"></label><label style="margin-top:10px">Line under the name<input name="tagline" value="${esc(S.set.tagline!=null?S.set.tagline:'Pump overhaul & rotary maintenance · HPCL Visakh Refinery')}"></label>
+   <label class="sw" style="margin-top:8px">Use my own colours for the header text<input type="checkbox" name="hc"${(S.set.theme||{}).tc?' checked':''}></label>
+   <div class="hcol"><label><input type="color" name="tc" value="${esc(hexOf((S.set.theme||{}).tc,'#coTitle'))}">Company name colour</label><label><input type="color" name="ts" value="${esc(hexOf((S.set.theme||{}).ts,'#coSub'))}">Line under the name colour</label></div>
+   <p class="note">Switch off to go back to the theme's colours.</p>
+   <div class="row"><span></span><button class="btn sm">Save header</button></div></form></section></div>
+  <section class="box" style="margin-top:16px"><h3>${gearIco}Fonts</h3><p class="note" style="margin-top:-4px">The first font changes only your company name at the top (and on the opening screen). The second changes body text, tables and forms. “Theme default” uses the theme's own font. A font installed on a computer (not one from the list) shows only on devices where it is installed; others fall back to a standard font.</p>
+   <form id="fFonts"><div class="fg"><div><label>Company name at the top<select name="fh">${fontOpts((S.set.theme||{}).fh)}</select></label><label class="fcus"${isCus((S.set.theme||{}).fh)?'':' hidden'}>Exact font name<input name="fhc" value="${esc(isCus((S.set.theme||{}).fh)?(S.set.theme||{}).fh:'')}" placeholder="e.g. Ballantines Script EF Bold"></label></div><div><label>Body text, tables and forms<select name="fb">${fontOpts((S.set.theme||{}).fb)}</select></label><label class="fcus"${isCus((S.set.theme||{}).fb)?'':' hidden'}>Exact font name<input name="fbc" value="${esc(isCus((S.set.theme||{}).fb)?(S.set.theme||{}).fb:'')}" placeholder="e.g. Ballantines Script EF Bold"></label></div></div>
+   <div class="fontprev" id="fontPrev"><b>${esc(S.set.company||'Rotary works job tracker')}</b><span>Pump overhaul in CDU-3 · 8:00 AM – 4:30 PM · OT 4 hrs · 0123456789</span></div>
    <div class="row"><button type="button" class="btn o sm" data-a="resetFonts">Use theme fonts</button><button class="btn sm">Save fonts</button></div></form></section>
   <p class="note">The theme, your colours and the header are shared by every device using the app. Light or dark is chosen on each device.</p>`;
   V(h)};
@@ -1158,6 +1167,7 @@ const ACT={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(f){e.preventDefault();f(b,e)}});
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
 dlg.addEventListener('change',e=>{if(e.target.id==='impFile')readImp(e.target.files[0])});
+$('#view').addEventListener('input',e=>{const f=e.target.closest('#fHead');if(!f||!['tc','ts','hc'].includes(e.target.name))return;const r=document.documentElement;if(f.hc.checked){r.style.setProperty('--coc',f.tc.value);r.style.setProperty('--cos',f.ts.value)}else{r.style.removeProperty('--coc');r.style.removeProperty('--cos')}themeSig=''});
 $('#view').addEventListener('change',e=>{const f=e.target.closest('#fFonts');if(!f)return;e.stopPropagation();const p=$('#fontPrev');f.querySelectorAll('.fcus').forEach(l=>{const sel=l.previousElementSibling.querySelector('select');l.hidden=sel.value!=='__c'});const v=k=>f[k].value==='__c'?f[k+'c'].value.trim():f[k].value;const fh=v('fh'),fb=v('fb');if(fh)loadFont(fh);if(fb)loadFont(fb);p.querySelector('b').style.fontFamily=fh?fontStack(fh):'';p.querySelector('span').style.fontFamily=fb?fontStack(fb):''},true);
 
 $('#view').addEventListener('input',e=>{const t=e.target;if(!t.dataset.flt||t.dataset.live===undefined)return;const k=t.dataset.flt;const [a,b]=k.split('.');F[a][b]=t.value;clearTimeout(ACT.qt);ACT.qt=setTimeout(()=>{const p=t.selectionStart;pend=false;VIEWS[cur]();const n=document.querySelector('[data-flt="'+k+'"]');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}},300)});
@@ -1184,7 +1194,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   if(f.id==='fPw'){if(!isAdmin()&&f.dataset.id!==me.id)return;const id=f.dataset.id;const u=clone(S.users[id]);u.salt=uid();u.hash=await hashPw(fd.get('p'),u.salt);await put('users',id,u);if(id===me.id)setMe(id);settingsForm();toast('Password changed');return}
   if(f.id==='fFonts'){const pick=k=>g(k)==='__c'?g(k+'c'):g(k);saveTheme({fh:pick('fh'),fb:pick('fb')});toast('Fonts saved');return}
   if(f.id==='fColors'){saveTheme({custom:{p:g('p'),a:g('a'),g:g('g')}});toast('Colours saved');return}
-  if(f.id==='fHead'){putSet({...S.set,company:g('company'),tagline:g('tagline')});toast('Header saved');return}
+  if(f.id==='fHead'){const own=fd.get('hc')==='on';const th={...(S.set.theme||{}),tc:own?g('tc'):'',ts:own?g('ts'):''};putSet({...S.set,company:g('company'),tagline:g('tagline'),theme:th});toast('Header saved');return}
   if(f.id==='fCrew'){const id=f.dataset.id,m=f.dataset.m;const j=clone(S.jobs[id]);const pick=fd.getAll('cw');const old=j.workers||[];
     const nw=m==='add'?[...old,...pick.filter(x=>!old.includes(x))]:pick;
     if(m==='add'&&!pick.length){toast('Tick at least one person to add');return}if(!nw.length){toast('A job needs at least one crew member');return}
