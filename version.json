@@ -1,4 +1,4 @@
 {
-  "version": "1.7.2",
-  "notes": "Records saved only on a device are now added to the shared Google Sheet the first time it connects."
+  "version": "1.8.0",
+  "notes": "New Themes tab with 7 themes and light/dark mode, your company name in the header, and on/off switches for New job card fields."
 }

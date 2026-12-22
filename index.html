@@ -67,14 +67,14 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1>Rotary works job tracker <span class="ver" id="ver" title="App version">v1.7.2</span></h1>
-      <p><span class="co" id="coName">Pump overhaul &amp; rotary maintenance</span> · HPCL Visakh Refinery</p>
+      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.8.0</span></h1>
+      <p id="coSub">Pump overhaul &amp; rotary maintenance · HPCL Visakh Refinery</p>
     </div>
-    <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set" data-a="settings" id="setBtn"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg>Settings</button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
+    <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set mode" data-a="modeToggle" id="modeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="set" data-a="settings" id="setBtn"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg>Settings</button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
   </div>
 </header>
 <nav><div class="in" id="nav">
-  <a href="#dashboard">Dashboard</a><a href="#jobs">Job cards</a><a href="#staff">Staff</a><a href="#attendance">Attendance</a><a href="#overtime">Overtime</a>
+  <a href="#dashboard">Dashboard</a><a href="#jobs">Job cards</a><a href="#staff">Staff</a><a href="#attendance">Attendance</a><a href="#overtime">Overtime</a><a href="#themes">Themes</a>
 </div></nav>
 <div id="banner" hidden></div>
 
@@ -274,6 +274,163 @@ dialog::backdrop{background:rgba(42,10,16,.38);-webkit-backdrop-filter:blur(6px)
 .enter .bar i b,.enter .prog b{transform-origin:left;animation:grow 1.1s var(--ez) .3s both}
 @media (prefers-reduced-motion:reduce){.liquid i{display:none}}
 </style>
+<style id="skins">
+/* ===== Theme system: shared variables (Liquid glass is the default) ===== */
+:root{--bg0:light-dark(#f8eff2,#0f0609);--hdr:linear-gradient(135deg,rgba(123,30,43,.96),rgba(88,19,34,.92) 55%,rgba(130,34,50,.9));--hdr-ink:#fff;--hdr-sub:#f3dfe2;--nav:rgba(66,13,24,.74);--fh:"Saira Condensed",Barlow,sans-serif;--fb:Barlow,system-ui,sans-serif;--r:14px;--rb:9px;--rf:99px;--blur:22px;--blobs:block;--gear1:#8f2a38;--gear2:#f2b705;--gear3:#fff;--gear4:#1e7a3c;--gearhole:#7b1e2b}
+body{background:var(--bg0);font-family:var(--fb)}
+h1,h2,h3,.kpi b,.card h4,.info b,#upd b,nav a,.welcome h3,.tcard b{font-family:var(--fh)}
+.top{background:var(--hdr);color:var(--hdr-ink)}.top p{color:var(--hdr-sub)}
+.dh{background:var(--hdr);color:var(--hdr-ink)}.dh small{color:var(--hdr-sub)}
+nav{background:var(--nav)}
+.box,.kpi,.card,.fbar,.welcome,.gate,.info div,.ck,#banner,dialog,#upd{border-radius:var(--r)}
+.box,.kpi,.card,.fbar,.welcome,.gate,.info div,.ck,#banner{-webkit-backdrop-filter:blur(var(--blur)) saturate(175%);backdrop-filter:blur(var(--blur)) saturate(175%)}
+.btn,input,select,textarea,.seg{border-radius:var(--rb)}.fb,.pill,.chip{border-radius:var(--rf)}
+.kpi.m{background:linear-gradient(140deg,color-mix(in srgb,var(--mar) 80%,#fff),var(--mar))}
+.kpi.y{background:linear-gradient(140deg,color-mix(in srgb,var(--yel) 70%,#fff),var(--yel))}
+.kpi.g{background:linear-gradient(140deg,color-mix(in srgb,var(--grn) 80%,#fff),var(--grn))}
+.fb.on{background:var(--mar)}
+.btn{box-shadow:0 8px 20px -10px color-mix(in srgb,var(--mar) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}
+.liquid{display:var(--blobs)}
+.gears g:nth-child(1) use{fill:var(--gear1)}.gears g:nth-child(2) use{fill:var(--gear2)}.gears g:nth-child(3) use{fill:var(--gear3)}.gears g:nth-child(4) use{fill:var(--gear4)}
+.gears use{--hole:var(--gearhole)!important}
+.top .co{color:var(--yel)}
+.mode{min-width:44px;padding:10px 12px}.mode svg{width:20px;height:20px}
+
+/* switches */
+.sws{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 24px;margin:6px 0 4px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
+.sw input{appearance:none;-webkit-appearance:none;width:48px;height:28px;min-height:0;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background .25s;border:0;padding:0;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .3s var(--ez)}
+.sw input:checked{background:var(--grn)}.sw input:checked::after{transform:translateX(20px)}
+.sw input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+
+/* theme gallery */
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin:16px 0}
+.tcard{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:start;background:var(--gl);border:2px solid var(--edge2);border-radius:var(--r);padding:12px;cursor:pointer;color:var(--ink);transition:transform .35s var(--ez),box-shadow .35s,border-color .3s}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 18px 34px -16px rgba(0,0,0,.45)}
+.tcard.on{border-color:var(--grn);box-shadow:0 0 0 3px color-mix(in srgb,var(--grn) 35%,transparent)}
+.tcard b{display:block;font-size:22px;margin:10px 0 2px}.tcard span{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.tcard em{align-self:flex-start;display:inline-block;margin-top:8px;font-style:normal;font-weight:700;font-size:13px;color:#fff;background:var(--grn);padding:3px 10px;border-radius:99px}
+.tprev{height:130px;border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,.15);display:flex;flex-direction:column}
+.tprev .h{height:34px;display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:14px;gap:6px}
+.tprev .n{height:10px}.tprev .b{flex:1;padding:10px;display:flex;gap:8px}
+.tprev .c{flex:1;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.tprev .l{height:6px;border-radius:3px;opacity:.35}.tprev .k{align-self:flex-start;height:16px;width:54px;border-radius:5px;margin-top:auto}
+.pick{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 10px}.pick label{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.pick input[type=color]{width:52px;height:40px;padding:2px;min-height:0;cursor:pointer}
+.seg.big button{min-height:44px;padding:0 18px;font-weight:700}
+.seg.big button.on{background:var(--mar);color:#fff}
+
+/* ===== Gearworks brass ===== */
+[data-skin=gear]{--mar:#9a6a2a;--mar2:#5e3f17;--yel:#e0a83e;--grn:#56803c;--mt:light-dark(#7a4f17,#e8bf73);--gt:light-dark(#44692f,#9ccf7c);
+ --bg0:light-dark(#ece1cc,#14100b);--bg:light-dark(#fbf6ec,#1d1710);--card:light-dark(#f7efe0,#251c13);--ink:light-dark(#2a1d0f,#f1e4cc);--mut:light-dark(#6e5a40,#c5b08c);--line:light-dark(#dcc9a6,#4a3a26);
+ --gl:light-dark(rgba(255,249,236,.86),rgba(42,31,20,.86));--gl2:light-dark(#fffaf0,#261c12);--edge:light-dark(rgba(255,255,255,.7),rgba(255,220,160,.12));--edge2:light-dark(rgba(120,80,30,.25),rgba(255,220,160,.16));
+ --hdr:radial-gradient(circle at 14px 14px,rgba(255,215,140,.45) 2px,transparent 3px) 0 0/28px 28px,linear-gradient(135deg,#3b2a1a,#5c3e22 55%,#2b1d11);--hdr-sub:#e8d3ad;--nav:#24180e;
+ --fh:"Cinzel",Georgia,serif;--r:10px;--blobs:none;--blur:4px;--gear1:#b5863f;--gear2:#e0a83e;--gear3:#d4cbb8;--gear4:#8a5a2b;--gearhole:#3b2a1a}
+[data-skin=gear] body{background-image:radial-gradient(circle at 50% 50%,light-dark(rgba(154,106,42,.08),rgba(224,168,62,.05)) 0 18px,transparent 19px);background-size:64px 64px}
+[data-skin=gear] .box,[data-skin=gear] .kpi,[data-skin=gear] .card{border:1px solid var(--edge2);box-shadow:0 10px 26px -14px rgba(60,35,10,.45),inset 0 0 0 1px var(--edge)}
+[data-skin=gear] nav a.on{background:rgba(224,168,62,.22);color:#f1d08a}
+
+/* ===== Blueprint ===== */
+[data-skin=blueprint]{--mar:#1f5fae;--mar2:#123d75;--yel:#ffd166;--grn:#2a9d8f;--mt:light-dark(#174a8c,#cfe3ff);--gt:light-dark(#1f7a6f,#7fe0d3);
+ --bg0:light-dark(#e6eef8,#0b2a52);--bg:light-dark(#f4f8fd,#0e3160);--card:light-dark(#fff,#103a70);--ink:light-dark(#0b2240,#eaf3ff);--mut:light-dark(#4a6488,#a9c4e8);--line:light-dark(#c4d5ec,rgba(255,255,255,.22));
+ --gl:light-dark(rgba(255,255,255,.9),rgba(16,58,112,.86));--gl2:light-dark(#fff,#0f3567);--edge:transparent;--edge2:light-dark(rgba(31,95,174,.35),rgba(207,227,255,.35));
+ --hdr:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/24px 24px,#0f3d73;--hdr-sub:#cfe3ff;--nav:#0b2f5a;
+ --fh:"Share Tech Mono",ui-monospace,monospace;--r:4px;--rb:4px;--rf:4px;--blobs:none;--blur:0px;--gear1:transparent;--gear2:transparent;--gear3:transparent;--gear4:transparent;--gearhole:transparent}
+[data-skin=blueprint] body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;--grid:light-dark(rgba(31,95,174,.12),rgba(255,255,255,.07))}
+[data-skin=blueprint] .gears use{stroke:#cfe3ff;stroke-width:2.5}
+[data-skin=blueprint] .box,[data-skin=blueprint] .kpi,[data-skin=blueprint] .fbar,[data-skin=blueprint] .info div{border:1px dashed var(--edge2);box-shadow:none}
+[data-skin=blueprint] .card{border-style:dashed;box-shadow:none}
+[data-skin=blueprint] .btn{box-shadow:none;text-transform:uppercase;letter-spacing:.5px}
+[data-skin=blueprint] nav a.on{background:transparent;box-shadow:inset 0 -3px 0 #ffd166}
+[data-skin=blueprint] .top::after{display:none}
+
+/* ===== Industrial steel ===== */
+[data-skin=steel]{--mar:#e8590c;--mar2:#a63e06;--yel:#ffd43b;--grn:#2f9e44;--mt:light-dark(#c2410c,#ff9b5c);--gt:light-dark(#2b8a3e,#69db7c);
+ --bg0:light-dark(#dee2e6,#121417);--bg:light-dark(#f8f9fa,#1b1e22);--card:light-dark(#f1f3f5,#23272c);--ink:light-dark(#1b1f23,#e9ecef);--mut:light-dark(#5c636a,#adb5bd);--line:light-dark(#ced4da,#3a4048);
+ --gl:light-dark(#f1f3f5,#23272c);--gl2:light-dark(#f8f9fa,#1f2327);--edge:light-dark(#fff,rgba(255,255,255,.06));--edge2:light-dark(#adb5bd,#3a4048);
+ --hdr:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),linear-gradient(180deg,#6c757d,#343a40 70%,#2b3035);--hdr-sub:#dee2e6;--nav:#212529;
+ --fh:"Oswald",Barlow,sans-serif;--r:6px;--rb:4px;--rf:4px;--blobs:none;--blur:0px;--gear1:#868e96;--gear2:#e8590c;--gear3:#ced4da;--gear4:#495057;--gearhole:#343a40}
+[data-skin=steel] .box,[data-skin=steel] .kpi:not(.m):not(.y):not(.g),[data-skin=steel] .card,[data-skin=steel] .fbar{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);border:1px solid var(--edge2);box-shadow:0 4px 14px -8px rgba(0,0,0,.35),inset 0 1px 0 var(--edge)}
+[data-skin=steel] .card{border-top:5px solid var(--mar)}
+[data-skin=steel] .kpi.m,[data-skin=steel] .kpi.y,[data-skin=steel] .kpi.g{border:1px solid var(--edge2)}
+[data-skin=steel] nav a.on{background:#e8590c;color:#fff}
+[data-skin=steel] h2{text-transform:uppercase;letter-spacing:1px}
+
+/* ===== Hazard yellow ===== */
+[data-skin=hazard]{--mar:light-dark(#111,#ffd000);--mar2:#000;--yel:#ffd000;--grn:#2f9e44;--mt:light-dark(#111,#ffd000);--gt:light-dark(#2b8a3e,#69db7c);
+ --bg0:light-dark(#f3f0e6,#0f0f10);--bg:light-dark(#fff,#18181a);--card:light-dark(#fffdf3,#1f1f22);--ink:light-dark(#111,#f5f5f5);--mut:light-dark(#555,#b5b5b5);--line:light-dark(#e3dcc2,#3a3a3d);
+ --gl:light-dark(#fffdf3,#1f1f22);--gl2:light-dark(#fff,#1c1c1f);--edge:light-dark(#fff,rgba(255,255,255,.06));--edge2:light-dark(rgba(0,0,0,.14),rgba(255,208,0,.2));
+ --hdr:#ffd000;--hdr-ink:#111;--hdr-sub:#3a3000;--nav:#111;--fh:"Oswald",Barlow,sans-serif;--r:4px;--rb:3px;--rf:3px;--blobs:none;--blur:0px;--gear1:#111;--gear2:#2b2b2b;--gear3:#fff;--gear4:#555;--gearhole:#ffd000}
+[data-skin=hazard] .top .co{color:#111}
+[data-skin=hazard] .who span{color:#111;background:rgba(0,0,0,.08)}[data-skin=hazard] .set{background:#111;color:#ffd000}[data-skin=hazard] .set.out{background:transparent;color:#111;border-color:#111}
+[data-skin=hazard] .btn:not(.o):not(.g):not(.xl):not(.y),[data-skin=hazard] .fb.on,[data-skin=hazard] .kpi.m b,[data-skin=hazard] .kpi.m span,[data-skin=hazard] .pill.s-in-progress,[data-skin=hazard] .seg.big button.on{color:light-dark(#fff,#111)}
+[data-skin=hazard] nav a.on{background:#ffd000;color:#111}
+[data-skin=hazard] .box,[data-skin=hazard] .kpi,[data-skin=hazard] .fbar{border:2px solid light-dark(#111,#3a3a3d);box-shadow:4px 4px 0 light-dark(#111,#000)}
+[data-skin=hazard] .card{border:2px solid light-dark(#111,#3a3a3d);border-top:8px solid #ffd000;box-shadow:4px 4px 0 light-dark(#111,#000)}
+[data-skin=hazard] .top::after{display:none}
+[data-skin=hazard] h2{text-transform:uppercase}
+
+/* ===== Windows XP ===== */
+[data-skin=xp]{--mar:#245edb;--mar2:#0b3fa8;--yel:#f6b026;--grn:#3c9b2a;--mt:light-dark(#0b3fa8,#8fb7ff);--gt:light-dark(#2f7d22,#8fd67a);
+ --bg0:light-dark(#3a6ea5,#0d1a33);--bg:light-dark(#fff,#1e2228);--card:light-dark(#ece9d8,#2b2e35);--ink:light-dark(#000,#ececec);--mut:light-dark(#444,#b8b8b8);--line:light-dark(#aca899,#4a4d55);
+ --gl:light-dark(#ece9d8,#2b2e35);--gl2:light-dark(#ece9d8,#2b2e35);--edge:transparent;--edge2:light-dark(#0831d9,#3a5cb8);
+ --xpbar:linear-gradient(180deg,#0997ff 0%,#0053ee 8%,#0050ee 40%,#0066ff 88%,#0066ff 93%,#005bff 95%,#003dd7 96%,#003dd7 100%);
+ --hdr:var(--xpbar);--hdr-sub:#dbe8ff;--nav:linear-gradient(180deg,#3168d5 0%,#4993e6 8%,#2a69d9 40%,#245ddb 88%,#1941a5 100%);
+ --fh:Tahoma,"Trebuchet MS",Verdana,sans-serif;--fb:Tahoma,Verdana,"Segoe UI",sans-serif;--r:8px 8px 3px 3px;--rb:3px;--rf:3px;--blobs:none;--blur:0px;--gear1:#5d9cec;--gear2:#f6b026;--gear3:#fff;--gear4:#3c9b2a;--gearhole:#0053ee}
+[data-skin=xp] body{background:linear-gradient(180deg,#4f8fdc 0%,#9fcdf3 42%,#7cbf4a 43%,#3f8f22 100%) fixed}
+[data-skin=xp][data-mode=dark] body{background:linear-gradient(180deg,#0b1730 0%,#1b3358 42%,#183a16 43%,#0b2109 100%) fixed}
+[data-skin=xp] .top h1{font-style:italic;text-shadow:1px 1px 0 #0f1089}
+[data-skin=xp] .box,[data-skin=xp] .welcome,[data-skin=xp] .gate,[data-skin=xp] .fbar{position:relative;border:3px solid var(--edge2);padding-top:36px;box-shadow:3px 3px 8px rgba(0,0,0,.35);overflow:hidden}
+[data-skin=xp] .box::before,[data-skin=xp] .welcome::before,[data-skin=xp] .gate::before,[data-skin=xp] .fbar::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:var(--xpbar)}
+[data-skin=xp] .box::after,[data-skin=xp] .welcome::after,[data-skin=xp] .gate::after,[data-skin=xp] .fbar::after{content:"✕";position:absolute;right:4px;top:3px;width:18px;height:18px;border-radius:3px;border:1px solid #fff;background:linear-gradient(180deg,#e8a08d,#d9512c 50%,#c43a17);color:#fff;font:bold 11px/16px Tahoma;text-align:center}
+[data-skin=xp] .kpi{border:1px solid var(--edge2);box-shadow:2px 2px 4px rgba(0,0,0,.3)}
+[data-skin=xp] .card{border:2px solid var(--edge2);border-top:6px solid var(--mar)}
+[data-skin=xp] .btn,[data-skin=xp] .fb{background:linear-gradient(180deg,#fff 0%,#ecebe6 86%,#d6d0c5 100%);color:#000;border:1px solid #003c74;box-shadow:none;font-weight:400}
+[data-skin=xp] .btn:hover:not(:disabled),[data-skin=xp] .fb:hover{transform:none;box-shadow:inset 0 -2px #f8b636,inset 0 2px #fee4a6,inset -2px 0 #f8b636,inset 2px 0 #fee4a6}
+[data-skin=xp] .btn.g,[data-skin=xp] .btn.xl{background:linear-gradient(180deg,#6cc35a,#3c9b2a 50%,#2d7f1e);color:#fff;border-color:#1d5c13;font-style:italic;font-weight:700}
+[data-skin=xp] .fb.on,[data-skin=xp] .seg.big button.on{background:linear-gradient(180deg,#3d7bf0,#0b3fa8);color:#fff}
+[data-skin=xp][data-mode=dark] .btn:not(.g):not(.xl),[data-skin=xp][data-mode=dark] .fb:not(.on){background:linear-gradient(180deg,#4a4d55,#33363d);color:#eee;border-color:#111}
+[data-skin=xp] .btn::after{display:none}
+[data-skin=xp] input,[data-skin=xp] select,[data-skin=xp] textarea{border:1px solid #7f9db9;border-radius:0;background:light-dark(#fff,#1e2228)}
+[data-skin=xp] nav a{color:#fff;font-family:Tahoma,sans-serif;font-size:15px}
+[data-skin=xp] nav a.on{background:#1e52b7;box-shadow:inset 1px 1px 3px rgba(0,0,0,.55);border-radius:3px}
+[data-skin=xp] dialog{border:3px solid #0831d9;border-radius:8px 8px 3px 3px}
+[data-skin=xp] .x{background:linear-gradient(180deg,#e8a08d,#d9512c 50%,#c43a17);border:1px solid #fff;border-radius:3px}
+[data-skin=xp] .top::after{background:linear-gradient(180deg,rgba(255,255,255,.25),transparent 30%)}
+
+/* ===== Classic Macintosh ===== */
+[data-skin=mac]{--mar:light-dark(#000,#fff);--mar2:light-dark(#000,#fff);--yel:#ffcc00;--grn:#2e8b57;--mt:light-dark(#000,#fff);--gt:light-dark(#1d6b3f,#7fd6a3);
+ --bg0:light-dark(#c8c8c8,#0c0c0c);--bg:light-dark(#fff,#000);--card:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--mut:light-dark(#3a3a3a,#c4c4c4);--line:light-dark(#000,#fff);
+ --gl:light-dark(#fff,#000);--gl2:light-dark(#fff,#000);--edge:transparent;--edge2:light-dark(#000,#fff);
+ --hdr:light-dark(#fff,#000);--hdr-ink:light-dark(#000,#fff);--hdr-sub:light-dark(#000,#fff);--nav:light-dark(#fff,#000);
+ --fh:"Pixelify Sans",Chicago,Geneva,monospace;--fb:Geneva,"Helvetica Neue",Verdana,sans-serif;--r:0px;--rb:7px;--rf:7px;--blobs:none;--blur:0px;--gear1:light-dark(#fff,#000);--gear2:light-dark(#fff,#000);--gear3:light-dark(#fff,#000);--gear4:light-dark(#fff,#000);--gearhole:light-dark(#000,#fff)}
+[data-skin=mac] body{background-image:repeating-conic-gradient(var(--dith) 0 25%,transparent 0 50%);background-size:4px 4px;--dith:light-dark(rgba(0,0,0,.2),rgba(255,255,255,.1))}
+[data-skin=mac] .top{background:repeating-linear-gradient(180deg,var(--ink) 0 1px,var(--bg) 1px 4px);border-bottom:2px solid var(--ink)}
+[data-skin=mac] .top .in>div:first-child{background:var(--bg);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:10px 16px}
+[data-skin=mac] .top .co{color:var(--ink);font-weight:700}
+[data-skin=mac] .top::after{display:none}
+[data-skin=mac] .gears use{stroke:var(--ink);stroke-width:2.5}
+[data-skin=mac] nav{border-bottom:2px solid var(--ink)}
+[data-skin=mac] nav a{color:var(--ink);border-radius:0}
+[data-skin=mac] nav a:hover{background:transparent;color:var(--ink)}
+[data-skin=mac] nav a.on{background:var(--ink);color:var(--bg);box-shadow:none}
+[data-skin=mac] .box,[data-skin=mac] .kpi,[data-skin=mac] .card,[data-skin=mac] .fbar,[data-skin=mac] .welcome,[data-skin=mac] .gate,[data-skin=mac] .info div,[data-skin=mac] .ck,[data-skin=mac] #banner,[data-skin=mac] dialog,[data-skin=mac] .tcard{border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+[data-skin=mac] .card:hover,[data-skin=mac] .kpi:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+[data-skin=mac] .box h3{border-bottom:1px solid var(--ink);padding-bottom:8px}
+[data-skin=mac] .btn,[data-skin=mac] .fb,[data-skin=mac] .btn.g,[data-skin=mac] .btn.xl,[data-skin=mac] .btn.y,[data-skin=mac] .btn.o{background:var(--bg);color:var(--ink);border:1px solid var(--ink);box-shadow:none}
+[data-skin=mac] .btn:not(.o):not(.sm){box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+[data-skin=mac] .btn:active:not(:disabled),[data-skin=mac] .fb.on,[data-skin=mac] .seg.big button.on{background:var(--ink);color:var(--bg)}
+[data-skin=mac] .btn::after{display:none}
+[data-skin=mac] .kpi.m{background:var(--ink)}[data-skin=mac] .kpi.m b,[data-skin=mac] .kpi.m span{color:var(--bg)}
+[data-skin=mac] .dh{background:repeating-linear-gradient(180deg,var(--ink) 0 1px,var(--bg) 1px 4px);color:var(--ink);border-bottom:1px solid var(--ink)}
+[data-skin=mac] .dh>div{background:var(--bg);padding:4px 10px}[data-skin=mac] .dh small{color:var(--ink)}
+[data-skin=mac] .x{background:var(--bg);border:1px solid var(--ink);color:var(--ink);border-radius:0}
+[data-skin=mac] .set{background:var(--bg);color:var(--ink);border:1px solid var(--ink);box-shadow:none}
+[data-skin=mac] .who span{background:var(--bg);color:var(--ink);border:1px solid var(--ink)}
+[data-skin=mac] .bar i b,[data-skin=mac] .prog b{border:1px solid var(--ink)}
+</style>
+
 <div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <dialog id="dlg"><div id="dlgIn"></div></dialog>
 <div id="toast" hidden role="status"></div>
@@ -281,7 +438,7 @@ dialog::backdrop{background:rgba(42,10,16,.38);-webkit-backdrop-filter:blur(6px)
 
 <script>
 {
-const APP_VERSION='1.7.2'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.8.0'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -407,7 +564,7 @@ const opts=(arr,v)=>arr.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option
 /* ---------- render ---------- */
 let cur='dashboard',pend=false,jf='Active',jq='',sf='All',attDate=today(),attTab='day',attMonth=thisMonth(),otMonth=thisMonth();
 function render(){const a=document.activeElement;if(a&&$('#view').contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)){pend=true;return}
-  pend=false;$('#coName').textContent=S.set.company||'Pump overhaul & rotary maintenance';
+  pend=false;applyTheme();
   if(!LOGINS&&!me)me={id:'',name:'',role:'Admin'};
   document.body.classList.toggle('locked',!me);$('#who').hidden=!me;$('#whoName').hidden=!LOGINS;$('#outBtn').hidden=!LOGINS;
   if(!me){gate();return}
@@ -531,6 +688,49 @@ overtime(){
   V(h)}
 };
 
+
+/* ---------- themes ---------- */
+const SKINS=[
+ {id:'glass',name:'Liquid glass',desc:'Frosted glass panels in maroon and gold, with soft colour drifting behind.',pv:{h:'linear-gradient(135deg,#7b1e2b,#561320)',hi:'#fff',n:'#420d18',b:'linear-gradient(135deg,#f6dfe4,#fff4d6,#dff0e4)',c:'rgba(255,255,255,.75)',ci:'#22131a',k:'#7b1e2b',f:'"Saira Condensed",sans-serif'}},
+ {id:'gear',name:'Gearworks brass',desc:'Brass, copper and dark riveted wood, like an old machine shop.',pv:{h:'radial-gradient(circle at 7px 7px,rgba(255,215,140,.5) 1.5px,transparent 2px) 0 0/14px 14px,linear-gradient(135deg,#3b2a1a,#5c3e22)',hi:'#f1d08a',n:'#24180e',b:'#ece1cc',c:'#f7efe0',ci:'#2a1d0f',k:'#9a6a2a',f:'Cinzel,Georgia,serif'}},
+ {id:'blueprint',name:'Blueprint',desc:'An engineering drawing: white lines and a grid on blueprint blue.',pv:{h:'linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px) 0 0/10px 10px,#0f3d73',hi:'#cfe3ff',n:'#0b2f5a',b:'linear-gradient(rgba(31,95,174,.15) 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,rgba(31,95,174,.15) 1px,transparent 1px) 0 0/10px 10px,#e6eef8',c:'#fff',ci:'#0b2240',k:'#1f5fae',f:'"Share Tech Mono",monospace',cb:'1px dashed #1f5fae'}},
+ {id:'steel',name:'Industrial steel',desc:'Brushed steel plates with safety-orange controls.',pv:{h:'linear-gradient(180deg,#6c757d,#343a40)',hi:'#fff',n:'#212529',b:'#dee2e6',c:'#f1f3f5',ci:'#1b1f23',k:'#e8590c',f:'Oswald,sans-serif'}},
+ {id:'hazard',name:'Hazard yellow',desc:'Workshop safety yellow and black, bold and easy to read.',pv:{h:'#ffd000',hi:'#111',n:'#111',b:'#f3f0e6',c:'#fffdf3',ci:'#111',k:'#111',f:'Oswald,sans-serif',cb:'2px solid #111'}},
+ {id:'xp',name:'Windows XP',desc:'Glossy blue title bars, beige windows and green hills.',pv:{h:'linear-gradient(180deg,#0997ff,#0053ee 10%,#0050ee 45%,#0066ff 90%,#003dd7)',hi:'#fff',n:'linear-gradient(180deg,#3168d5,#245ddb)',b:'linear-gradient(180deg,#4f8fdc,#9fcdf3 55%,#7cbf4a 56%,#3f8f22)',c:'#ece9d8',ci:'#000',k:'linear-gradient(180deg,#6cc35a,#2d7f1e)',f:'Tahoma,Verdana,sans-serif',cb:'2px solid #0831d9'}},
+ {id:'mac',name:'Classic Macintosh',desc:'Black and white, pinstriped title bars and square windows.',pv:{h:'repeating-linear-gradient(180deg,#000 0 1px,#fff 1px 4px)',hi:'#000',n:'#fff',b:'repeating-conic-gradient(rgba(0,0,0,.25) 0 25%,transparent 0 50%) 0 0/4px 4px,#ddd',c:'#fff',ci:'#000',k:'#fff',f:'"Pixelify Sans",monospace',cb:'1px solid #000',kb:'1px solid #000'}}];
+const SKINIDS=SKINS.map(x=>x.id);
+const FONTS={gear:'Cinzel:wght@600;700',blueprint:'Share+Tech+Mono',steel:'Oswald:wght@500;600;700',hazard:'Oswald:wght@500;600;700',mac:'Pixelify+Sans:wght@500;700'};
+let MODE='auto';try{MODE=localStorage.getItem('rotary-mode')||'auto'}catch(e){}
+const skinOf=()=>{const t=S.set.theme||{};return SKINIDS.includes(t.skin)?t.skin:'glass'};
+function fontFor(sk){if(!FONTS[sk]||document.getElementById('font-'+sk))return;const l=document.createElement('link');l.id='font-'+sk;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FONTS[sk]+'&display=swap';document.head.appendChild(l)}
+function applyTheme(){const r=document.documentElement,sk=skinOf(),t=S.set.theme||{},c=t.custom||{};
+  r.dataset.skin=sk;fontFor(sk);
+  const sys=r.dataset.theme==='dark'||r.dataset.theme==='light'?r.dataset.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const m=MODE==='auto'?sys:MODE;r.dataset.mode=m;r.style.colorScheme=m;
+  const setv=(k,v)=>v?r.style.setProperty(k,v):r.style.removeProperty(k);
+  setv('--mar',c.p);setv('--mar2',c.p&&'color-mix(in srgb,'+c.p+' 70%,#000)');setv('--mt',c.p&&'light-dark(color-mix(in srgb,'+c.p+' 85%,#000),color-mix(in srgb,'+c.p+' 50%,#fff))');
+  setv('--yel',c.a);setv('--grn',c.g);setv('--gt',c.g&&'light-dark(color-mix(in srgb,'+c.g+' 85%,#000),color-mix(in srgb,'+c.g+' 50%,#fff))');
+  const title=S.set.company||'Rotary works job tracker';$('#coTitle').textContent=title;document.title=title;
+  $('#coSub').textContent=S.set.tagline!=null&&S.set.tagline!==''?S.set.tagline:'Pump overhaul & rotary maintenance · HPCL Visakh Refinery';
+  const mb=$('#modeBtn');if(mb){mb.title=m==='dark'?'Switch to light':'Switch to dark';mb.setAttribute('aria-label',mb.title)}}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(MODE==='auto')applyTheme()})}catch(e){}
+function setMode(m){MODE=m;try{localStorage.setItem('rotary-mode',m)}catch(e){}applyTheme();if(cur==='themes')render()}
+function saveTheme(patch){const t={...(S.set.theme||{}),...patch};putSet({...S.set,theme:t})}
+const pvHTML=p=>`<div class="tprev" style="background:${p.b}" aria-hidden="true"><div class="h" style="background:${p.h};color:${p.hi};font-family:${p.f}">Rotary works</div><div class="n" style="background:${p.n}"></div><div class="b"><div class="c" style="background:${p.c};border:${p.cb||'0'}"><div class="l" style="background:${p.ci};width:70%"></div><div class="l" style="background:${p.ci};width:45%"></div><div class="k" style="background:${p.k};border:${p.kb||'0'}"></div></div><div class="c" style="background:${p.c};border:${p.cb||'0'}"><div class="l" style="background:${p.ci};width:55%"></div><div class="l" style="background:${p.ci};width:80%"></div></div></div></div>`;
+VIEWS.themes=function(){const sk=skinOf(),c=(S.set.theme||{}).custom||{},cs=getComputedStyle(document.documentElement);
+  const val=(k,d)=>{const v=(c[k]||'').trim();return /^#[0-9a-f]{6}$/i.test(v)?v:d};
+  let h=`<div class="hd"><div><h2>Themes</h2><p>Choose the look of the whole app. Every theme has a light and a dark version.</p></div></div>
+  <section class="box"><h3>${gearIco}Light or dark</h3><div class="seg big" role="group" aria-label="Light or dark">${[['light','Light'],['dark','Dark'],['auto','Match this device']].map(([k,l])=>`<button class="${MODE===k?'on':''}" data-a="setMode" data-v="${k}" aria-pressed="${MODE===k}">${l}</button>`).join('')}</div><p class="note">You can also switch any time with the half-moon button in the header. Saved on this device.</p></section>
+  <div class="themes">${SKINS.map(t=>`<button class="tcard${t.id===sk?' on':''}" data-a="setSkin" data-v="${t.id}" aria-pressed="${t.id===sk}">${pvHTML(t.pv)}<b>${esc(t.name)}</b><span>${esc(t.desc)}</span>${t.id===sk?'<em>In use</em>':''}</button>`).join('')}</div>
+  <div class="cols"><section class="box"><h3>${gearIco}Your colours</h3><p class="note" style="margin-top:-4px">Change the main colours on top of any theme. Leave them alone to use the theme's own colours.</p>
+   <form id="fColors"><div class="pick"><label><input type="color" name="p" value="${val('p','#7b1e2b')}">Main colour</label><label><input type="color" name="a" value="${val('a','#f2b705')}">Highlight</label><label><input type="color" name="g" value="${val('g','#1e7a3c')}">Done / success</label></div>
+   <div class="row"><button type="button" class="btn o sm" data-a="resetColors">Use theme colours</button><button class="btn sm">Save colours</button></div></form>${c.p||c.a||c.g?'<p class="note">Your own colours are on.</p>':''}</section>
+  <section class="box"><h3>${gearIco}Header</h3><form id="fHead"><label>Company name (shown as the app's title)<input name="company" value="${esc(S.set.company||'')}" placeholder="Your company name"></label><label style="margin-top:10px">Line under the name<input name="tagline" value="${esc(S.set.tagline!=null?S.set.tagline:'Pump overhaul & rotary maintenance · HPCL Visakh Refinery')}"></label><div class="row"><span></span><button class="btn sm">Save header</button></div></form></section></div>
+  <p class="note">The theme, your colours and the header are shared by every device using the app. Light or dark is chosen on each device.</p>`;
+  V(h)};
+const JF=[['tag','Equipment tag no.'],['eqType','Equipment type'],['unit','Unit / location'],['workType','Work type'],['priority','Priority'],['wo','HPCL work order / permit no.'],['eng','Job engineer'],['desc','Work description'],['createdAt','Job opened at (date & time)'],['target','Target completion'],['estDays','Estimated work days'],['time','Work time (from – to)'],['workers','Assign crew']];
+const jfOn=k=>!(S.set.jf&&S.set.jf[k]===false);
+
 /* ---------- reports (Excel / PDF) ---------- */
 const attSub=(withSt)=>{const f=F.att;const p=[f.cat,withSt&&f.st&&(ATTST.find(x=>x[0]===f.st)||[])[1],f.q&&'Search: '+f.q].filter(Boolean);return p.length?' · '+p.join(' · '):''};
 const REP={
@@ -602,15 +802,16 @@ function openD(title,sub,body){$('#dlgIn').innerHTML=`<div class="dh"><div><smal
 const closeD=()=>dlg.open&&dlg.close();
 function workerPick(sel,name,excl){const ss=staffList().filter(s=>!(excl||[]).includes(s.id));if(!ss.length)return '<p class="note">'+(excl&&excl.length?'Everyone is already on this job.':'No staff yet. Add staff first.')+'</p>';return `<div class="ck">${CATS.map(c=>{const g=ss.filter(s=>s.cat===c);return g.length?`<h5>${c}</h5>`+g.map(s=>`<label><input type="checkbox" name="${name}" value="${esc(s.id)}"${sel.includes(s.id)?' checked':''}>${esc(s.name)} <small style="color:var(--mut)">${esc(s.trade)}</small></label>`).join(''):''}).join('')}</div>`}
 
-function jobForm(id){const j=id?S.jobs[id]:{};const ed=!!id;
+function jobForm(id){const j=id?S.jobs[id]:{};const ed=!!id;const on=jfOn;const row=a=>{const x=a.filter(Boolean);return x.length?`<div class="fg">${x.join('')}</div>`:''};
   openD(ed?'Edit job card':'New job card',ed?esc(j.no):'Opens with status “Open”',`<form id="fJob" data-id="${esc(id||'')}">
-  <div class="fg"><label>Equipment tag no.<input name="tag" required value="${esc(j.tag)}" placeholder="e.g. P-1101A"></label><label>Equipment type<select name="eqType">${opts(EQT,j.eqType)}</select></label><label>Unit / location<input name="unit" value="${esc(j.unit)}" placeholder="e.g. CDU-3"></label></div>
-  <div class="fg"><label>Work type<select name="workType">${opts(WTYPES,j.workType)}</select></label><label>Priority<select name="priority">${opts(PRI,j.priority)}</select></label><label>HPCL work order / permit no.<input name="wo" value="${esc(j.wo)}"></label></div>
-  <div class="fg"><label>Job engineer<input name="eng" list="engList" value="${esc(j.eng)}" placeholder="Engineer in charge of this job" autocomplete="off"></label><datalist id="engList">${engList().map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
-  <label>Work description<textarea name="desc" placeholder="Scope of work, observations, parts required">${esc(j.desc)}</textarea></label>
-  <div class="fg" style="margin-top:12px"><label>Job opened at<input type="datetime-local" name="createdAt" value="${esc(j.createdAt||nowLocal())}" required></label><label>Target completion<input type="date" name="target" value="${esc(j.target||'')}"></label><label>Estimated work days<input type="number" min="0" name="estDays" value="${esc(j.estDays||'')}"></label></div>
-  <div class="fg"><label>Work time from<input type="time" name="from" value="${esc(j.from||S.set.in)}"></label><label>Work time to<input type="time" name="to" value="${esc(j.to||S.set.out)}"></label></div>
-  <label style="margin-bottom:6px">Assign crew</label>${workerPick(j.workers||[],'w')}
+  ${row([on('tag')&&`<label>Equipment tag no.<input name="tag" required value="${esc(j.tag)}" placeholder="e.g. P-1101A"></label>`,on('eqType')&&`<label>Equipment type<select name="eqType">${opts(EQT,j.eqType)}</select></label>`,on('unit')&&`<label>Unit / location<input name="unit" value="${esc(j.unit)}" placeholder="e.g. CDU-3"></label>`])}
+  ${row([on('workType')&&`<label>Work type<select name="workType">${opts(WTYPES,j.workType)}</select></label>`,on('priority')&&`<label>Priority<select name="priority">${opts(PRI,j.priority)}</select></label>`,on('wo')&&`<label>HPCL work order / permit no.<input name="wo" value="${esc(j.wo)}"></label>`])}
+  ${on('eng')?`<div class="fg"><label>Job engineer<input name="eng" list="engList" value="${esc(j.eng)}" placeholder="Engineer in charge of this job" autocomplete="off"></label><datalist id="engList">${engList().map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>`:''}
+  ${on('desc')?`<label style="margin-bottom:12px">Work description<textarea name="desc" placeholder="Scope of work, observations, parts required">${esc(j.desc)}</textarea></label>`:''}
+  ${row([on('createdAt')&&`<label>Job opened at<input type="datetime-local" name="createdAt" value="${esc(j.createdAt||nowLocal())}" required></label>`,on('target')&&`<label>Target completion<input type="date" name="target" value="${esc(j.target||'')}"></label>`,on('estDays')&&`<label>Estimated work days<input type="number" min="0" name="estDays" value="${esc(j.estDays||'')}"></label>`])}
+  ${on('time')?`<div class="fg"><label>Work time from<input type="time" name="from" value="${esc(j.from||S.set.in)}"></label><label>Work time to<input type="time" name="to" value="${esc(j.to||S.set.out)}"></label></div>`:''}
+  ${on('workers')?`<label style="margin-bottom:6px">Assign crew</label>${workerPick(j.workers||[],'w')}`:''}
+  <p class="note">Fields can be switched on or off in Settings.</p>
   <div class="row"><span>${ed&&isAdmin()?`<button type="button" class="btn o" data-a="delJob" data-id="${esc(id)}">Delete job</button>`:''}</span><button class="btn">${ed?'Save changes':'Open job card'}</button></div></form>`)}
 
 function jobDetail(id){const j=S.jobs[id];if(!j){closeD();return}const w=jobWork(j);
@@ -632,7 +833,8 @@ function staffForm(id){const s=id?S.staff[id]:{};
 
 function settingsForm(){const s=S.set;const smp=Object.values(S.staff).some(x=>x.sample)||Object.values(S.jobs).some(x=>x.sample);
   const us=Object.entries(S.users).sort((a,b)=>String(a[1].role).localeCompare(b[1].role)||String(a[1].name).localeCompare(b[1].name));
-  openD('Settings','Workshop · admin only',`<form id="fSet">${local?`<div class="box" style="margin-bottom:14px;border-left:5px solid var(--grn)"><b>Google Sheet storage</b><p class="note" style="margin:4px 0 10px">All records are saved in your Google Sheet so every phone and computer sees the same data. Paste the web app link from the sheet's Apps Script here.</p><label>Google Sheet link (Apps Script web app URL)<input name="sheet" type="url" value="${esc(sheetUrl)}" placeholder="https://script.google.com/macros/s/…/exec"></label><p class="note">${useSheet()?esc($('#sync')?.textContent||''):'Not connected: records are saved in this browser only.'}</p>${useSheet()?'<div class="tools"><button type="button" class="btn o sm" data-a="pullNow">Reload from sheet</button><button type="button" class="btn sm xl" data-a="pushAll">Upload this device’s data to the sheet</button></div>':''}</div>`:''}<label>Company name<input name="company" value="${esc(s.company)}" placeholder="Your contract firm's name"></label><div class="fg" style="margin-top:12px"><label>General shift starts<input type="time" name="in" value="${esc(s.in)}"></label><label>General shift ends<input type="time" name="out" value="${esc(s.out)}"></label><label>Lunch break (hours)<input type="number" step="0.25" min="0" name="brk" value="${esc(s.brk)}"></label></div><div class="fg"><label>When work goes past the shift end, count OT from<input type="time" name="otFrom" value="${esc(s.otFrom||s.out)}"></label><label>Round OT to<select name="otRound">${Object.entries(OTR).map(([k,l])=>`<option value="${k}"${(s.otRound||'exact')===k?' selected':''}>${l}</option>`).join('')}</select></label></div><p class="note">Example: shift ${hhmm(s.in)} – ${hhmm(s.out)}, OT counted from ${hhmm(s.otFrom||s.out)}. Someone who works until 8:00 PM gets ${(()=>{const f=tm(s.otFrom||s.out),e=tm(s.out),y=1200;return y>e?r2((y-Math.min(f,e))/60):0})()} h OT. Leaving at ${hhmm(s.out)} or earlier is no OT. Time before ${hhmm(s.in)} is also OT.</p><div class="row"><span>${smp?'<button type="button" class="btn o" data-a="clearSample">Remove sample data</button>':''}</span><button class="btn">Save settings</button></div></form>
+  openD('Settings','Workshop · admin only',`<form id="fSet">${local?`<div class="box" style="margin-bottom:14px;border-left:5px solid var(--grn)"><b>Google Sheet storage</b><p class="note" style="margin:4px 0 10px">All records are saved in your Google Sheet so every phone and computer sees the same data. Paste the web app link from the sheet's Apps Script here.</p><label>Google Sheet link (Apps Script web app URL)<input name="sheet" type="url" value="${esc(sheetUrl)}" placeholder="https://script.google.com/macros/s/…/exec"></label><p class="note">${useSheet()?esc($('#sync')?.textContent||''):'Not connected: records are saved in this browser only.'}</p>${useSheet()?'<div class="tools"><button type="button" class="btn o sm" data-a="pullNow">Reload from sheet</button><button type="button" class="btn sm xl" data-a="pushAll">Upload this device’s data to the sheet</button></div>':''}</div>`:''}<label>Company name (shown as the app's title)<input name="company" value="${esc(s.company)}" placeholder="Your company name"></label><label style="margin-top:10px">Line under the name<input name="tagline" value="${esc(s.tagline!=null?s.tagline:'Pump overhaul & rotary maintenance · HPCL Visakh Refinery')}"></label><div class="fg" style="margin-top:12px"><label>General shift starts<input type="time" name="in" value="${esc(s.in)}"></label><label>General shift ends<input type="time" name="out" value="${esc(s.out)}"></label><label>Lunch break (hours)<input type="number" step="0.25" min="0" name="brk" value="${esc(s.brk)}"></label></div><div class="fg"><label>When work goes past the shift end, count OT from<input type="time" name="otFrom" value="${esc(s.otFrom||s.out)}"></label><label>Round OT to<select name="otRound">${Object.entries(OTR).map(([k,l])=>`<option value="${k}"${(s.otRound||'exact')===k?' selected':''}>${l}</option>`).join('')}</select></label></div><p class="note">Example: shift ${hhmm(s.in)} – ${hhmm(s.out)}, OT counted from ${hhmm(s.otFrom||s.out)}. Someone who works until 8:00 PM gets ${(()=>{const f=tm(s.otFrom||s.out),e=tm(s.out),y=1200;return y>e?r2((y-Math.min(f,e))/60):0})()} h OT. Leaving at ${hhmm(s.out)} or earlier is no OT. Time before ${hhmm(s.in)} is also OT.</p><div class="box" style="margin-top:14px"><b>New job card fields</b><p class="note" style="margin:2px 0 6px">Switch off the fields you don't use. They disappear from the New job card form; anything already saved on a job is kept.</p><div class="sws">${JF.map(([k,l])=>`<label class="sw">${l}<input type="checkbox" name="jf_${k}"${jfOn(k)?' checked':''}></label>`).join('')}</div></div>
+<div class="row"><span>${smp?'<button type="button" class="btn o" data-a="clearSample">Remove sample data</button>':''}</span><button class="btn">Save settings</button></div></form>
   ${LOGINS?`<h3>User logins</h3><p class="note" style="margin-top:-4px"><b>Admin</b>: everything, including settings, logins, staff import and deleting records. <b>Manager</b>: job cards, status updates, crew changes, work log and attendance.</p>
   <table class="stack"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr></thead><tbody>${us.map(([id,u])=>`<tr><td><b>${esc(u.name)}</b>${id===me.id?'<small>You</small>':''}</td><td>${esc(u.user)}</td><td>${esc(u.role)}</td><td><button class="btn o sm" data-a="pwUser" data-id="${esc(id)}">Reset password</button> ${id!==me.id?`<button class="btn o sm" data-a="delUser" data-id="${esc(id)}">Remove</button>`:''}</td></tr>`).join('')}</tbody></table>
   <form id="fUser" class="box" style="margin-top:12px"><b>Add a login</b><div class="fg" style="margin-top:10px"><label>Full name<input name="n" required></label><label>Username<input name="u" autocapitalize="none" required></label><label>Role<select name="r"><option>Manager</option><option>Admin</option></select></label><label>Password<input name="p" type="password" autocomplete="new-password" minlength="6" required></label></div><div class="row"><span class="note">Share the username and password with the person yourself.</span><button class="btn g">Add login</button></div></form>`:''}`)}
@@ -708,6 +910,8 @@ const ACT={
    if(box.dataset.m===m&&box.innerHTML){box.innerHTML='';box.dataset.m='';return}box.dataset.m=m;
    box.innerHTML=`<form id="fCrew" data-id="${esc(id)}" data-m="${m}" class="box" style="margin-bottom:12px;border-left:5px solid ${m==='add'?'var(--grn)':'var(--yel)'}"><b>${m==='add'?'Add staff to this job':'Change staff on this job'}</b><p class="note" style="margin:2px 0 10px">${m==='add'?'Tick the staff to add. The current crew stays on the job.':'Tick everyone who should be on this job. Anyone not ticked is released.'}</p>${m==='add'?workerPick([],'cw',j.workers||[]):workerPick(j.workers||[],'cw')}<div class="fg" style="margin-top:12px"><label>Date &amp; time<input type="datetime-local" name="at" value="${nowLocal()}" required></label><label>Remarks<input name="note" placeholder="${m==='add'?'e.g. Extra rigger for lifting':'e.g. Fitter moved to another job'}"></label></div><div class="row"><button type="button" class="btn o sm" data-a="crewEd" data-m="${m}" data-id="${esc(id)}">Cancel</button><button class="btn ${m==='add'?'g':''}">${m==='add'?'Add to job':'Save crew change'}</button></div></form>`;
    box.scrollIntoView({behavior:'smooth',block:'nearest'})},
+ setSkin:b=>{saveTheme({skin:b.dataset.v});toast(SKINS.find(x=>x.id===b.dataset.v).name+' theme on')},setMode:b=>setMode(b.dataset.v),
+ modeToggle:()=>setMode(document.documentElement.dataset.mode==='dark'?'light':'dark'),resetColors:()=>{saveTheme({custom:{}});toast('Using the theme colours')},
  exp:b=>exportRep(b.dataset.v,b.dataset.f,b.dataset.id,b),attTab:b=>{attTab=b.dataset.v;render()},
  dPrev:()=>{const d=new Date(attDate+'T00:00');d.setDate(d.getDate()-1);attDate=ds(d);render()},
  dNext:()=>{const d=new Date(attDate+'T00:00');d.setDate(d.getDate()+1);attDate=ds(d);render()},
@@ -747,6 +951,8 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   if(f.id==='fUser'){if(!isAdmin())return;const un=g('u').toLowerCase();if(Object.values(S.users).some(u=>String(u.user).toLowerCase()===un)){toast('That username is already taken');return}
     const id='u'+uid(),salt=uid();await put('users',id,{name:g('n'),user:un,role:g('r')==='Admin'?'Admin':'Manager',salt,hash:await hashPw(fd.get('p'),salt)});settingsForm();toast('Login added for '+g('n'));return}
   if(f.id==='fPw'){if(!isAdmin()&&f.dataset.id!==me.id)return;const id=f.dataset.id;const u=clone(S.users[id]);u.salt=uid();u.hash=await hashPw(fd.get('p'),u.salt);await put('users',id,u);if(id===me.id)setMe(id);settingsForm();toast('Password changed');return}
+  if(f.id==='fColors'){saveTheme({custom:{p:g('p'),a:g('a'),g:g('g')}});toast('Colours saved');return}
+  if(f.id==='fHead'){putSet({...S.set,company:g('company'),tagline:g('tagline')});toast('Header saved');return}
   if(f.id==='fCrew'){const id=f.dataset.id,m=f.dataset.m;const j=clone(S.jobs[id]);const pick=fd.getAll('cw');const old=j.workers||[];
     const nw=m==='add'?[...old,...pick.filter(x=>!old.includes(x))]:pick;
     if(m==='add'&&!pick.length){toast('Tick at least one person to add');return}if(!nw.length){toast('A job needs at least one crew member');return}
@@ -762,7 +968,10 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     put('jobs',id,j);toast(act==='resume'?'Job resumed with '+nw.length+' crew':'Crew updated');jobDetail(id);return}
   if(f.id==='fJob'){const id=f.dataset.id||'j'+uid();const old=S.jobs[id]?clone(S.jobs[id]):null;
     const j=old||{status:'Open',log:[],work:[]};
-    Object.assign(j,{tag:g('tag'),eqType:g('eqType'),unit:g('unit'),workType:g('workType'),priority:g('priority'),wo:g('wo'),eng:g('eng'),desc:g('desc'),createdAt:g('createdAt'),target:g('target'),estDays:g('estDays'),from:g('from'),to:g('to'),workers:fd.getAll('w')});
+    for(const k of ['tag','eqType','unit','workType','priority','wo','eng','desc','createdAt','target','estDays'])if(jfOn(k))j[k]=g(k);
+    if(jfOn('time')){j.from=g('from');j.to=g('to')}else if(!old){j.from=S.set.in;j.to=S.set.out}
+    if(jfOn('workers'))j.workers=fd.getAll('w');else if(!old)j.workers=[];
+    if(!j.createdAt)j.createdAt=nowLocal();if(!old&&!jfOn('workType'))j.workType=j.workType||'';
     if(!old){const n=Object.values(S.jobs).reduce((m,x)=>Math.max(m,+(String(x.no||'').split('-').pop())||0),0)+1;j.no='JC-'+p2(n).padStart(4,'0');j.log=[{status:'Open',stage:'Job opened',at:j.createdAt,note:'Job card opened',by}]}
     else if(j.log[0]&&j.log[0].stage==='Job opened')j.log[0].at=j.createdAt;
     put('jobs',id,j);toast(old?'Job card saved':'Job card '+j.no+' opened');jobDetail(id);return}
@@ -783,7 +992,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     toast(ch?'Work logged · attendance updated':'Work logged');jobDetail(id);return}
   if(f.id==='fStaff'){const id=f.dataset.id||'s'+uid();const old=S.staff[id]?clone(S.staff[id]):{};delete old.sample;delete old.wage;
     put('staff',id,{...old,name:g('name'),emp:g('emp'),cat:g('cat'),trade:g('trade'),phone:g('phone'),doj:g('doj'),active:g('active')==='1'});closeD();toast('Staff saved');return}
-  if(f.id==='fSet'&&isAdmin()){if(local){const u=g('sheet');if(u!==sheetUrl){sheetUrl=u;try{u?localStorage.setItem(SUK,u):localStorage.removeItem(SUK)}catch(_){}syncState='';if(u){syncUI();pull(true).then(()=>{if(syncState==='ok')toast('Connected to the Google Sheet')})}else{syncUI();banner('Records are kept in this browser only.')}}}putSet({company:g('company'),in:g('in')||'08:00',out:g('out')||'16:30',brk:+g('brk')||0,otFrom:g('otFrom')||g('out')||'16:30',otRound:g('otRound')||'exact',v:2});closeD();toast('Settings saved')}
+  if(f.id==='fSet'&&isAdmin()){if(local){const u=g('sheet');if(u!==sheetUrl){sheetUrl=u;try{u?localStorage.setItem(SUK,u):localStorage.removeItem(SUK)}catch(_){}syncState='';if(u){syncUI();pull(true).then(()=>{if(syncState==='ok')toast('Connected to the Google Sheet')})}else{syncUI();banner('Records are kept in this browser only.')}}}putSet({...S.set,company:g('company'),tagline:g('tagline'),in:g('in')||'08:00',out:g('out')||'16:30',brk:+g('brk')||0,otFrom:g('otFrom')||g('out')||'16:30',otRound:g('otRound')||'exact',jf:Object.fromEntries(JF.map(([k])=>[k,fd.get('jf_'+k)==='on'])),v:2});closeD();toast('Settings saved')}
 });
 
 function animIn(){const v=$('#view');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');clearTimeout(animIn.t);animIn.t=setTimeout(()=>v.classList.remove('enter'),1500)}
