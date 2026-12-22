@@ -1,4 +1,4 @@
 {
-  "version": "1.8.1",
-  "notes": "Smoother page opening (Staff flicker fixed), sortable columns, search-as-you-type boxes and a sample Excel download for staff import."
+  "version": "1.9.0",
+  "notes": "Gear opening screen, Basic theme, custom fonts, Check for update button, and a new phone layout with a bottom menu."
 }
