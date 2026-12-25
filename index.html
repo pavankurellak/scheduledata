@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rotary works job tracker</title>
 <meta name="claude:search" content="A workshop job tracker for a pump overhaul and rotary maintenance contractor. Admins and managers sign in, open job cards, assign or change crew from four skill categories, resume on-hold jobs, log status updates with date and time, record work hours and overtime past the general shift, import staff lists from Excel or CSV, mark daily attendance, filter every list by date range, category, status or staff, and download reports as Excel or PDF. Liquid glass look in maroon, white, yellow and green with mechanical gear artwork and smooth motion, like a maintenance management system or job card register.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,7 +70,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.9.5</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
+      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.9.6</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
       <p id="coSub" hidden></p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set mode" data-a="modeToggle" id="modeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="set" data-a="settings" id="setBtn" aria-label="Settings"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg><span class="lbl">Settings</span></button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -528,7 +528,8 @@ nav a{flex:none}
 
 /* ===== Phones and small tablets ===== */
 @media (max-width:760px){
- body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ html{height:100%;overflow:hidden}
+ body{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-top:env(safe-area-inset-top);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  nav:not(.tabbar){display:none}
  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:30;background:var(--gl2);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-top:1px solid var(--edge2);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -14px rgba(0,0,0,.35)}
  .tabbar a{flex:1;display:grid;justify-items:center;gap:2px;padding:4px 0;color:var(--mut);text-decoration:none;font:700 13px/1.1 var(--fb);border-radius:12px;min-height:52px;align-content:center}
@@ -617,7 +618,7 @@ nav a{flex:none}
 
 <script>
 {
-const APP_VERSION='1.9.5'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.9.6'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -1202,7 +1203,7 @@ const ACT={
  newStaff:()=>staffForm(),editStaff:b=>staffForm(b.dataset.id),sample:()=>loadSample(),clearSample:()=>clearSample(),
  fset:b=>{const [a,k]=b.dataset.k.split('.');F[a][k]=b.dataset.v;render()},freset:b=>{const k=b.dataset.v,v=F.jobs.v;F[k]=clone(FDEF[k]);if(k==='jobs')F.jobs.v=v;render()},
  pushAll:()=>{pushAll();closeD()},pullNow:()=>{pull(true);closeD();toast('Reloading from the Google Sheet…')},
- updLater:()=>{$('#upd').hidden=true},updReload:b=>{b.disabled=true;b.textContent='Reloading…';location.reload()},
+ updLater:()=>{$('#upd').hidden=true},updReload:b=>{b.disabled=true;b.textContent='Reloading…';const u=new URL(location.href);u.searchParams.set('v',updSeen||Date.now());location.replace(u.toString())},
  crewEd:b=>{const id=b.dataset.id,m=b.dataset.m,j=S.jobs[id],box=$('#crewBox');if(!box)return;
    if(box.dataset.m===m&&box.innerHTML){box.innerHTML='';box.dataset.m='';return}box.dataset.m=m;
    box.innerHTML=`<form id="fCrew" data-id="${esc(id)}" data-m="${m}" class="box" style="margin-bottom:12px;border-left:5px solid ${m==='add'?'var(--grn)':'var(--yel)'}"><b>${m==='add'?'Add staff to this job':'Change staff on this job'}</b><p class="note" style="margin:2px 0 10px">${m==='add'?'Tick the staff to add. The current crew stays on the job.':'Tick everyone who should be on this job. Anyone not ticked is released.'}</p>${m==='add'?workerPick([],'cw',j.workers||[]):workerPick(j.workers||[],'cw')}<div class="fg" style="margin-top:12px"><label>Date &amp; time<input type="datetime-local" name="at" value="${nowLocal()}" required></label><label>Remarks<input name="note" placeholder="${m==='add'?'e.g. Extra rigger for lifting':'e.g. Fitter moved to another job'}"></label></div><div class="row"><button type="button" class="btn o sm" data-a="crewEd" data-m="${m}" data-id="${esc(id)}">Cancel</button><button class="btn ${m==='add'?'g':''}">${m==='add'?'Add to job':'Save crew change'}</button></div></form>`;
@@ -1309,8 +1310,8 @@ const vNewer=(a,b)=>{const x=vNum(a),y=vNum(b);for(let i=0;i<3;i++){if((x[i]||0)
 async function checkVersion(manual){if(location.protocol==='file:')return 'err';
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return 'err';const j=await r.json();
     if(j&&j.version&&vNewer(j.version,APP_VERSION)){if(j.version!==updSeen||manual){updSeen=j.version;$('#updP').textContent='Version '+j.version+' is ready (you have '+APP_VERSION+').'+(j.notes?' '+j.notes:'')+' Reload to get the latest changes.';$('#upd').hidden=false}return 'new'}return 'same'}catch(e){return 'err'}}
-setTimeout(checkVersion,4000);setInterval(()=>{if(!document.hidden)checkVersion()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});
-function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'dashboard';pend=false;const ae=document.activeElement;if(ae&&$('#view').contains(ae))ae.blur();render();animIn();window.scrollTo(0,0)}
+setTimeout(checkVersion,1500);setInterval(()=>{if(!document.hidden)checkVersion()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});addEventListener('focus',()=>checkVersion());addEventListener('online',()=>checkVersion());addEventListener('pageshow',e=>{if(e.persisted)checkVersion()});
+function route(){const h=location.hash.slice(1);cur=VIEWS[h]?h:'dashboard';pend=false;const ae=document.activeElement;if(ae&&$('#view').contains(ae))ae.blur();render();animIn();window.scrollTo(0,0);document.body.scrollTop=0}
 /* motion: card spotlight, header parallax, button ripple */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
 if(FINE&&!RM){const top=$('.top');
