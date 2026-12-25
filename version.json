@@ -1,4 +1,4 @@
 {
-  "version": "1.9.3",
-  "notes": "Phone layout fixes: header buttons no longer cover your company name, cleaner bottom menu in every theme, better text sizes."
+  "version": "1.9.4",
+  "notes": "Your company name now shows in its script lettering on every device, on one line on phones. Smaller Settings button, and fixes for jumping and cut-off lists."
 }
