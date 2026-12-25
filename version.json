@@ -1,4 +1,1 @@
-{
-  "version": "1.9.4",
-  "notes": "Your company name now shows in its script lettering on every device, on one line on phones. Smaller Settings button, and fixes for jumping and cut-off lists."
-}
+{"version":"1.9.5","notes":"Simpler time picker (hour, minutes, AM/PM); New job card opens with empty fields; no default tagline under the company name."}
