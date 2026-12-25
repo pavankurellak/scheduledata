@@ -70,7 +70,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.9.6</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
+      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.9.7</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
       <p id="coSub" hidden></p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set mode" data-a="modeToggle" id="modeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="set" data-a="settings" id="setBtn" aria-label="Settings"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg><span class="lbl">Settings</span></button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -329,7 +329,7 @@ th[data-dir=asc],th[data-dir=desc]{color:var(--mt)}
 #coTitle.art{display:block;max-width:100%;line-height:0;margin-bottom:6px}#coTitle.art svg{display:block;height:auto;width:calc(var(--ar)*1.15em);max-width:100%}#spName svg{display:block;height:auto}
 #spName svg{width:min(86vw,calc(var(--ar)*1.3em));color:var(--coc,currentColor)}
 .set#setBtn{padding:10px;min-width:44px;justify-content:center}.set#setBtn .lbl{display:none}
-.who{flex-wrap:nowrap}.who>#sync{white-space:nowrap}
+.who{flex-wrap:nowrap}.who>#sync{white-space:nowrap;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;line-height:1.4;opacity:.85}.who>#sync::before{width:7px!important;height:7px!important;margin-right:5px!important}
 dialog{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bg)!important}
 .ck{height:260px;max-height:none!important}
 @media (max-width:760px){.ck{height:230px}#coTitle.art{display:block}#coTitle.art svg{width:100%}}
@@ -618,7 +618,7 @@ nav a{flex:none}
 
 <script>
 {
-const APP_VERSION='1.9.6'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.9.7'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
