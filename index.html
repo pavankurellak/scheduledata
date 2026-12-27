@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Rotary works job tracker</title>
 <meta name="claude:search" content="A workshop job tracker for a pump overhaul and rotary maintenance contractor. Admins and managers sign in, open job cards, assign or change crew from four skill categories, resume on-hold jobs, log status updates with date and time, record work hours and overtime past the general shift, import staff lists from Excel or CSV, mark daily attendance, filter every list by date range, category, status or staff, and download reports as Excel or PDF. Liquid glass look in maroon, white, yellow and green with mechanical gear artwork and smooth motion, like a maintenance management system or job card register.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,7 +70,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.10.0</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
+      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.10.1</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
       <p id="coSub" hidden></p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set mode" data-a="modeToggle" id="modeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="set" data-a="settings" id="setBtn" aria-label="Settings"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg><span class="lbl">Settings</span></button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -511,6 +511,8 @@ dialog{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;bac
 [data-skin=basic] .kpi.m{background:var(--mar)}[data-skin=basic] .kpi.y{background:var(--yel)}[data-skin=basic] .kpi.g{background:var(--grn)}
 [data-skin=basic] .fbar{border-left:4px solid var(--yel)}
 [data-skin=basic] .set{border:1px solid var(--line);box-shadow:none}[data-skin=basic] .set.out{color:var(--ink)}
+[data-skin=basic] .box h3>svg:first-child{display:none}
+[data-skin=basic] .top{box-shadow:none;border-bottom:1px solid var(--line)}
 [data-skin=basic] .who>span{background:transparent;color:var(--ink);border:1px solid var(--line)}
 [data-skin=basic] .dh{border-bottom:1px solid var(--line)}[data-skin=basic] .x{color:var(--ink);border-color:var(--line)}
 [data-skin=basic] dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -549,14 +551,14 @@ nav a{flex:none}
 /* ===== Phones and small tablets ===== */
 @media (max-width:760px){
  html{height:100%;overflow:hidden}
- body{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-top:env(safe-area-inset-top);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+ body{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;touch-action:pan-y;padding-top:env(safe-area-inset-top);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
  nav:not(.tabbar){display:none}
  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:30;background:var(--gl2);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-top:1px solid var(--edge2);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -14px rgba(0,0,0,.35)}
  .tabbar a{flex:1;display:grid;justify-items:center;gap:2px;padding:4px 0;color:var(--mut);text-decoration:none;font:700 13px/1.1 var(--fb);border-radius:12px;min-height:52px;align-content:center}
  .tabbar a svg{width:24px;height:24px;padding:3px 10px;box-sizing:content-box;border-radius:99px;transition:background .25s}
  .tabbar a.on{color:var(--mt)}.tabbar a.on svg{background:color-mix(in srgb,var(--mar) 16%,transparent)}
  .tabbar a:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
- .top .in{padding:14px 14px 14px;align-items:flex-start;gap:10px}
+ .top .in{padding:16px;align-items:flex-start;gap:10px}
  .top h1{font-size:clamp(22px,6.4vw,30px)}
  .top p{font-size:13px;margin-top:4px}
  .gears{width:250px;height:130px;right:-70px;top:-26px;opacity:.55}
@@ -564,7 +566,7 @@ nav a{flex:none}
  .who{flex-wrap:nowrap;gap:6px}
  .who #sync{font-size:0;padding:9px;line-height:0}.who #sync::before{margin:0}
  .set{padding:10px;min-width:44px;justify-content:center}.set .lbl{display:none}
- main{padding:16px 12px 24px}
+ main{padding:16px 16px 24px}
  .hd{margin:0 0 12px}.hd h2{font-size:28px}.hd p{font-size:14px}
  .hd .tools .btn[data-a=newJob]{display:none}
  .kpis{grid-template-columns:1fr 1fr;gap:10px}
@@ -577,7 +579,7 @@ nav a{flex:none}
  .fbar:not(.open) .fact{margin-top:6px}
  .fbar .fact{justify-content:stretch}.fbar .fact .btn{flex:1}
  .fgrid{grid-template-columns:1fr 1fr;margin-top:6px}.fgrid label:has(.cbx){grid-column:1/-1}
- .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.fb{flex:none}
+ .filters{flex-wrap:nowrap;overflow-x:auto;padding:0 16px 4px;margin-inline:-16px;scroll-padding-inline:16px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.fb{flex:none}
  .msort{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--mut);margin:4px 0 8px}.msort select{flex:1}
  .box{padding:14px}
  .stack tbody{display:block}
@@ -591,7 +593,13 @@ nav a{flex:none}
  .fab{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:31;width:58px;height:58px;border-radius:50%;border:0;background:var(--mar);color:#fff;font:400 34px/1 var(--fb);place-items:center;box-shadow:0 12px 26px -8px color-mix(in srgb,var(--mar) 80%,#000);cursor:pointer}
  body.pg-dashboard .fab,body.pg-jobs .fab{display:grid}
  [data-skin=hazard] .fab{color:light-dark(#fff,#111)}[data-skin=mac] .fab{background:var(--bg);color:var(--ink);border:2px solid var(--ink)}
- dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0!important}
+ dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0!important;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}
+ dialog .db{overflow-x:hidden}
+ dialog input,dialog select,dialog textarea{min-width:0;max-width:100%}
+ input[type=date],input[type=datetime-local],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;text-align:left}
+ input::-webkit-date-and-time-value{text-align:left}
+ .frn{font-size:16px}
+ .fbox{padding:12px}
  .dh{padding:12px 14px}.dh h2{font-size:24px}
  .db{padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
  .info{grid-template-columns:1fr 1fr}
@@ -605,14 +613,15 @@ nav a{flex:none}
 }
 @media (max-width:760px){
  /* header: buttons on their own row, name gets the full width */
- .top .in{flex-direction:column-reverse;align-items:stretch;gap:6px;padding:10px 14px 14px}
+ .top .in{flex-direction:column-reverse;align-items:stretch;gap:8px;padding:12px 16px 16px}
  .top .in>div:first-child{min-width:0}
  .who{justify-content:flex-end;gap:8px}
  .who .set{min-height:40px;min-width:40px;padding:8px}
  .who #sync{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px;font-size:0}
  .top h1{font-size:clamp(22px,6.6vw,30px);line-height:1.1;overflow-wrap:anywhere}
  .top h1 .ver,.top h1 .upchk{font-size:12px;padding:5px 9px;top:-3px}
- .top h1 .ver{margin-left:6px}
+ .top h1 .ver{margin-left:0}
+ .top h1 .upchk{margin-left:8px}
  .top p{font-size:13px;margin-top:6px}
  .gears{opacity:.35;width:220px;height:120px;right:-60px;top:-10px}
  /* page */
@@ -638,7 +647,7 @@ nav a{flex:none}
 
 <script>
 {
-const APP_VERSION='1.10.0'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.10.1'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
