@@ -70,7 +70,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.9.7</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
+      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.10.0</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
       <p id="coSub" hidden></p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set mode" data-a="modeToggle" id="modeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="set" data-a="settings" id="setBtn" aria-label="Settings"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg><span class="lbl">Settings</span></button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -167,6 +167,26 @@ td small{display:block;color:var(--mut);font-size:13px}
 .tp>b{color:var(--mut);font-size:18px}
 .tp .ap{flex:none}.tp .ap button{padding:0 10px;font-size:13px;color:var(--ink)}
 .tp .ap button.on{background:var(--mar);color:#fff}
+.fbox{border:1px dashed var(--line);border-radius:12px;padding:12px;margin:10px 0 14px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.fhd{display:flex;justify-content:space-between;align-items:center;gap:10px}.fhd b{font-size:15px}
+.fadd{cursor:pointer;margin:0}.fsub{font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+.flist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.flist li{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.fth{flex:none;width:46px;height:46px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--mar) 12%,var(--card));cursor:pointer;font-style:normal}
+.fth img{width:100%;height:100%;object-fit:cover}.fth span{font-size:11px;font-weight:800;color:var(--mar)}
+.fnm{flex:1;min-width:0}.fnm b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fnm small{color:var(--mut);font-size:12px}
+.frn{width:100%;margin:0;padding:6px 8px;font-size:14px}
+.flist .tools{flex:none;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fprog{height:6px;border-radius:9px;background:var(--line);margin-top:5px;overflow:hidden;padding:0;border:0;box-shadow:none}.fprog i{display:block;height:100%;background:var(--grn);transition:width .3s}
+.ferr{color:#c0392b}.btn.danger{background:#c0392b!important;color:#fff!important;border-color:#c0392b!important}
+#fv{width:min(1000px,96vw);height:min(86vh,900px);max-width:none;max-height:none;padding:0;border:0;border-radius:14px;background:var(--card);color:var(--ink);display:none;flex-direction:column;overflow:hidden}
+#fv[open]{display:flex}#fv::backdrop{background:#000a}
+.fvh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}.fvh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fvh .tools{display:flex;gap:6px;align-items:center;flex:none}
+.fvb{flex:1;min-height:0;display:grid;place-items:center;background:#111;overflow:auto}
+.fvb img,.fvb video{max-width:100%;max-height:100%;object-fit:contain}.fvb iframe{width:100%;height:100%;border:0;background:#fff;align-self:stretch;justify-self:stretch}
+.fvb pre{align-self:stretch;justify-self:stretch;margin:0;padding:14px;background:var(--card);color:var(--ink);white-space:pre-wrap;font-size:13px;overflow:auto}
+.fnone{text-align:center;color:#eee;padding:20px}.fnone span{display:inline-grid;place-items:center;width:80px;height:80px;border-radius:14px;background:var(--mar);color:#fff;font-weight:800;font-size:18px}.fnone .note{color:#bbb;max-width:420px}
+.flist a.btn{text-decoration:none}@media(max-width:760px){.flist li{flex-wrap:wrap}.flist .tools{width:100%;justify-content:flex-start;flex-wrap:nowrap;gap:5px}.flist .tools .btn{flex:1;padding:6px 4px;font-size:12px;min-width:0;text-align:center}#fv{width:100vw;height:100dvh;border-radius:0}}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden}
 .seg button{border:0;background:var(--bg);padding:0 12px;min-height:40px;min-width:40px;font-weight:800;cursor:pointer;border-right:1px solid var(--line)}
 .seg button:last-child{border-right:0}
@@ -618,7 +638,7 @@ nav a{flex:none}
 
 <script>
 {
-const APP_VERSION='1.9.7'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.10.0'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -1109,6 +1129,7 @@ function jobForm(id){buildCombos();const j=id?S.jobs[id]:{};const ed=!!id;const 
   ${row([on('createdAt')&&`<div class="lbl"><span>Job opened at</span>${dtp('createdAt',j.createdAt||nowLocal())}</div>`,on('target')&&`<label>Target completion<input type="date" name="target" value="${esc(j.target||'')}"></label>`,on('estDays')&&`<label>Estimated work days<input type="number" min="0" name="estDays" value="${esc(j.estDays||'')}"></label>`])}
   ${on('time')?`<div class="fg"><label>Work time from${tp('from',j.from)}</label><label>Work time to${tp('to',j.to)}</label></div>`:''}
   ${on('workers')?`<label style="margin-bottom:6px">Assign crew</label>${workerPick(j.workers||[],'w')}`:''}
+  ${filesBox(ed?'e:'+id:'new',null)}
   <p class="note">Fields can be switched on or off in Settings.</p>
   <div class="row"><span>${ed&&isAdmin()?`<button type="button" class="btn o" data-a="delJob" data-id="${esc(id)}">Delete job</button>`:''}</span><button class="btn">${ed?'Save changes':'Open job card'}</button></div></form>`)}
 
@@ -1119,6 +1140,7 @@ function jobDetail(id){const j=S.jobs[id];if(!j){closeD();return}const w=jobWork
   <div class="row" style="margin:0 0 12px;align-items:center"><span>${pill(j.status)} ${j.priority&&j.priority!=='Normal'?`<span class="pill s-in-progress">${esc(j.priority)}</span>`:''} <b style="margin-left:6px">${esc(curStage(j))}</b></span><span class="tools"><button class="btn sm" data-a="exp" data-v="job" data-f="pdf" data-id="${esc(id)}">Job card PDF</button><button class="btn sm xl" data-a="exp" data-v="job" data-f="xlsx" data-id="${esc(id)}">Excel</button><button class="btn o sm" data-a="copyJob" data-id="${esc(id)}">Copy text</button><button class="btn o sm" data-a="editJob" data-id="${esc(id)}">Edit</button></span></div>
   <div class="info">${j.eng?`<div><span>Job engineer</span><b>${esc(j.eng)}</b></div>`:''}<div><span>Opened</span><b>${fmtDT(j.createdAt)}</b></div><div><span>${j.completedAt?'Completed':'Target'}</span><b>${j.completedAt?fmtDT(j.completedAt):fmtD(j.target)}</b></div><div><span>${done?'Took':'Running'}</span><b>${done||dayN(j.createdAt||today(),today())+1} days</b></div><div><span>Work days logged</span><b>${w.days}${j.estDays?' / '+esc(j.estDays)+' est.':''}</b></div><div><span>Man-hours</span><b>${w.mh}</b></div><div><span>OT man-hours</span><b>${w.ot}</b></div><div><span>Work time</span><b>${esc(j.from||'—')}–${esc(j.to||'—')}</b></div></div>
   ${j.desc?`<p class="desc">${esc(j.desc)}</p>`:''}
+  ${filesBox(id,id)}
   <h3>Crew (${(j.workers||[]).length})</h3><div>${(j.workers||[]).map(s=>`<span class="chip"><i style="background:${CATC[S.staff[s]?.cat]||'#999'}"></i>${esc(sName(s))}</span>`).join('')||'<span class="note">No crew assigned.</span>'}</div>
   ${j.status==='On Hold'?`<form id="fResume" data-id="${esc(id)}" class="box" style="margin-top:18px;border:2px solid var(--yel)"><h3 style="margin-top:0">This job is on hold — change crew or resume</h3><p class="note" style="margin-top:-4px">Tick the crew who will work when the job restarts. Crew who are not ticked are released.</p>${workerPick(j.workers||[],'rw')}<div class="fg" style="margin-top:12px"><label>Date &amp; time<input type="datetime-local" name="at" value="${nowLocal()}" required></label><label>Remarks<input name="note" placeholder="e.g. Spares received, work restarted"></label></div><div class="row"><button class="btn o" name="act" value="crew">Save crew only (stay on hold)</button><button class="btn g" name="act" value="resume">Resume job with this crew</button></div></form>`:''}
   <h3 style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">Post a status update${j.status!=='Completed'&&j.status!=='Closed'?`<span class="tools"><button type="button" class="btn o sm" data-a="crewEd" data-m="change" data-id="${esc(id)}">Change staff</button><button type="button" class="btn g sm" data-a="crewEd" data-m="add" data-id="${esc(id)}">Add staff</button></span>`:''}</h3><div id="crewBox"></div><form id="fStat" data-id="${esc(id)}"><div class="fg"><label>Status<select name="status">${opts(STAT,j.status)}</select></label><label>Stage<select name="stage">${opts(STAGES,curStage(j))}</select></label><label>Date &amp; time<input type="datetime-local" name="at" value="${nowLocal()}" required></label></div><label>What was done / remarks<textarea name="note" placeholder="e.g. Casing opened, impeller wear ring clearance 0.9 mm, needs replacement"></textarea></label><div class="row"><span></span><button class="btn">Post update</button></div></form>
@@ -1280,7 +1302,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     if(!j.createdAt)j.createdAt=nowLocal();if(!old&&!jfOn('workType'))j.workType=j.workType||'';
     if(!old){const n=Object.values(S.jobs).reduce((m,x)=>Math.max(m,+(String(x.no||'').split('-').pop())||0),0)+1;j.no='JC-'+p2(n).padStart(4,'0');j.log=[{status:'Open',stage:'Job opened',at:j.createdAt,note:'Job card opened',by}]}
     else if(j.log[0]&&j.log[0].stage==='Job opened')j.log[0].at=j.createdAt;
-    put('jobs',id,j);toast(old?'Job card saved':'Job card '+j.no+' opened');jobDetail(id);return}
+    const fk=old?'e:'+id:'new';const pend=STG[fk]||[];delete STG[fk];put('jobs',id,j);toast(old?'Job card saved':'Job card '+j.no+' opened');jobDetail(id);if(pend.length)fQueue(id,pend);return}
   if(f.id==='fStat'){const id=f.dataset.id;const j=clone(S.jobs[id]);const st=g('status'),at=g('at');j.log=j.log||[];j.log.push({status:st,stage:g('stage'),at,note:g('note'),by});j.log.sort((a,b)=>String(a.at).localeCompare(String(b.at)));j.status=st;
     if(st==='Completed'||(st==='Closed'&&!j.completedAt))j.completedAt=at;else if(st!=='Closed')delete j.completedAt;
     put('jobs',id,j);toast('Status updated: '+st);jobDetail(id);return}
@@ -1302,6 +1324,70 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
 });
 
 function animIn(){const v=$('#view');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');clearTimeout(animIn.t);animIn.t=setTimeout(()=>v.classList.remove('enter'),1500)}
+
+
+/* ---------- job files: stored in Google Drive through the Apps Script, any type, any size ---------- */
+const STG={};const UPQ=[];const FCH=4*1024*1024;let fBusy=false;
+const fSize=n=>{n=+n||0;return n<1024?n+' B':n<1048576?Math.round(n/1024)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB'};
+const fExt=n=>{const m=String(n||'').match(/\.([a-z0-9]{1,5})$/i);return m?m[1].toUpperCase():'FILE'};
+const fKind=(t,n)=>{t=t||'';n=String(n||'');return /^image\//.test(t)||/\.(jpe?g|png|gif|webp|bmp|heic|svg)$/i.test(n)?'img':/^video\//.test(t)||/\.(mp4|mov|webm|m4v|3gp)$/i.test(n)?'vid':/^audio\//.test(t)||/\.(mp3|m4a|wav|ogg|aac)$/i.test(n)?'aud':t==='application/pdf'||/\.pdf$/i.test(n)?'pdf':/^text\/|json|xml|csv/.test(t)||/\.(txt|csv|log|md|json|xml)$/i.test(n)?'txt':'file'};
+const fThumbStg=x=>x.kind==='img'&&x.url?`<img src="${x.url}" alt="">`:`<span>${esc(fExt(x.name))}</span>`;
+const fThumbUp=f=>fKind(f.type,f.name)==='img'?`<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w160" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(fExt(f.name))}'}))">`:`<span>${esc(fExt(f.name))}</span>`;
+function filesBox(key,jobId){const j=jobId?S.jobs[jobId]:null;const stg=STG[key]||[];const up=(j&&j.files)||[];const q=UPQ.filter(x=>x.jobId===jobId&&jobId);
+  if(!useSheet())return `<div class="fbox" data-fk="${esc(key)}"><div class="fhd"><b>Files</b></div><p class="note">File upload works in the version linked to the Google Sheet (the GitHub link).</p></div>`;
+  return `<div class="fbox" data-fk="${esc(key)}"><div class="fhd"><b>Files${up.length?' ('+up.length+')':''}</b><label class="btn o sm fadd">+ Add files<input type="file" multiple data-fadd="${esc(key)}" hidden></label></div>
+  ${stg.length?`<div class="fsub">Ready to upload</div><ul class="flist">${stg.map((x,i)=>`<li><i class="fth" data-a="fView" data-fk="${esc(key)}" data-i="${i}">${fThumbStg(x)}</i><div class="fnm">${x.ren?`<input class="frn" data-frn="${esc(key)}" data-i="${i}" value="${esc(x.name)}" aria-label="File name">`:`<b>${esc(x.name)}</b>`}<small>${fSize(x.file.size)}</small></div><span class="tools"><button type="button" class="btn o sm" data-a="fView" data-fk="${esc(key)}" data-i="${i}">View</button><button type="button" class="btn o sm" data-a="fRen" data-fk="${esc(key)}" data-i="${i}">${x.ren?'Done':'Rename'}</button><button type="button" class="btn o sm" data-a="fRm" data-fk="${esc(key)}" data-i="${i}" aria-label="Remove">✕</button></span></li>`).join('')}</ul>
+    ${jobId?`<div class="row" style="margin:8px 0 0"><span class="note">${stg.length} file${stg.length>1?'s':''} · ${fSize(stg.reduce((a,x)=>a+x.file.size,0))}</span><button type="button" class="btn g sm" data-a="fUp" data-fk="${esc(key)}" data-id="${esc(jobId)}">Upload ${stg.length} file${stg.length>1?'s':''}</button></div>`:`<p class="note" style="margin:6px 0 0">These upload when you save the job card. You can also add files later from the job card.</p>`}`:''}
+  ${q.length?`<div class="fsub">Uploading</div><ul class="flist">${q.map(x=>`<li><i class="fth"><span>${esc(fExt(x.name))}</span></i><div class="fnm"><b>${esc(x.name)}</b><small>${x.status==='err'?'<span class="ferr">Failed: '+esc(x.err)+'</span>':x.status==='wait'?'Waiting · '+fSize(x.size):fSize(x.done)+' of '+fSize(x.size)}</small><div class="fprog"><i style="width:${x.size?Math.round(100*x.done/x.size):100}%"></i></div></div>${x.status==='err'?`<span class="tools"><button type="button" class="btn o sm" data-a="fRetry" data-k="${x.k}">Retry</button><button type="button" class="btn o sm" data-a="fDrop" data-k="${x.k}" aria-label="Cancel">✕</button></span>`:''}</li>`).join('')}</ul>`:''}
+  ${jobId?(up.length?`<ul class="flist">${up.map((f,i)=>`<li><i class="fth" data-a="fOpen" data-id="${esc(jobId)}" data-i="${i}">${fThumbUp(f)}</i><div class="fnm">${f.ren?`<input class="frn" data-frnu="${esc(jobId)}" data-i="${i}" value="${esc(f.name)}" aria-label="File name">`:`<b>${esc(f.name)}</b>`}<small>${fSize(f.size)} · ${fmtDT(f.at)}${f.by?' · '+esc(f.by):''}</small></div><span class="tools"><button type="button" class="btn o sm" data-a="fOpen" data-id="${esc(jobId)}" data-i="${i}">View</button><a class="btn o sm" href="https://drive.google.com/uc?export=download&id=${encodeURIComponent(f.id)}" target="_blank" rel="noopener">Download</a><button type="button" class="btn o sm" data-a="fRenU" data-id="${esc(jobId)}" data-i="${i}">${f.ren?'Save':'Rename'}</button><button type="button" class="btn o sm" data-a="fDel" data-id="${esc(jobId)}" data-i="${i}">Delete</button></span></li>`).join('')}</ul>`:(stg.length||q.length?'':'<p class="note">No files yet. Photos, PDFs, videos, drawings, any file.</p>')):''}
+  </div>`}
+function fRefresh(key){const el=document.querySelector(`.fbox[data-fk="${CSS.escape(key)}"]`);if(!el)return;const jobId=(key==='new'||key.startsWith('e:'))?null:key;el.outerHTML=filesBox(key,jobId)}
+function fAdd(key,list){const a=STG[key]=STG[key]||[];for(const file of list){const kind=fKind(file.type,file.name);a.push({file,name:file.name,kind,url:(kind==='img'||kind==='vid'||kind==='aud'||kind==='pdf')?URL.createObjectURL(file):''})}fRefresh(key)}
+async function fPost(o){const r=await fetch(sheetUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});let j;try{j=await r.json()}catch(e){throw new Error('No answer from the Google Sheet script')}if(!j.ok)throw new Error(/unknown|Cannot read|undefined/.test(j.error||'')?'The Google Sheet script needs the file-upload update':(j.error||'refused'));return j}
+const fB64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=()=>rej(fr.error);fr.readAsDataURL(blob)});
+const fSleep=ms=>new Promise(r=>setTimeout(r,ms));
+function fQueue(jobId,items){for(const it of items){UPQ.push({k:uid(),jobId,file:it.file,name:it.name,size:it.file.size,type:it.file.type||'application/octet-stream',done:0,status:'wait'});if(it.url)URL.revokeObjectURL(it.url)}fRefresh(jobId);fRun()}
+async function fRun(){if(fBusy)return;const q=UPQ.find(x=>x.status==='wait');if(!q)return;fBusy=true;q.status='up';q.done=0;fRefresh(q.jobId);
+  try{const j0=S.jobs[q.jobId];if(!j0)throw new Error('Job card was deleted');
+    const st=await fPost({file:{a:'start',name:q.name,type:q.type,size:q.size,job:j0.no||q.jobId}});let res=st.done?st:null,pos=0;
+    while(!res||!res.done){if(pos>=q.size)break;const end=Math.min(q.size,pos+FCH);const data=await fB64(q.file.slice(pos,end));
+      for(let t=1;;t++){try{res=await fPost({file:{a:'chunk',u:st.u,start:pos,end,total:q.size,data}});break}catch(e){if(t>=3)throw e;await fSleep(2500*t)}}
+      pos=end;q.done=pos;fRefresh(q.jobId)}
+    if(!res||!res.id)throw new Error('Google Drive did not confirm the file');
+    const j=clone(S.jobs[q.jobId]);if(j){j.files=j.files||[];j.files.push({id:res.id,name:q.name,size:q.size,type:q.type,at:nowLocal(),by:me?me.name:''});put('jobs',q.jobId,j)}
+    UPQ.splice(UPQ.indexOf(q),1);toast('Uploaded '+q.name)}
+  catch(e){q.status='err';q.err=String(e&&e.message||e)}
+  fBusy=false;fRefresh(q.jobId);fRun()}
+addEventListener('beforeunload',e=>{if(UPQ.some(x=>x.status==='up'||x.status==='wait')){e.preventDefault();e.returnValue=''}});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-fadd]')){e.stopPropagation();if(t.files&&t.files.length)fAdd(t.dataset.fadd,[...t.files]);t.value=''}},true);
+function fRenSave(inp){if(inp.dataset.frn){const x=(STG[inp.dataset.frn]||[])[+inp.dataset.i];if(x){x.name=inp.value.trim()||x.name;x.ren=false;fRefresh(inp.dataset.frn)}}}
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.matches&&t.matches('.frn')){e.preventDefault();if(t.dataset.frn)fRenSave(t);else{const b=t.closest('li').querySelector('[data-a="fRenU"]');b&&b.click()}}});
+/* viewer */
+function fViewer(title,body,links){let v=$('#fv');if(!v){v=document.createElement('dialog');v.id='fv';document.body.appendChild(v);v.addEventListener('close',()=>{v.innerHTML=''});v.addEventListener('click',e=>{if(e.target===v||e.target.closest('[data-fvx]'))v.close()})}
+  v.innerHTML=`<div class="fvh"><b>${esc(title)}</b><span class="tools">${links||''}<button type="button" class="x" data-fvx aria-label="Close">×</button></span></div><div class="fvb">${body}</div>`;if(!v.open)v.showModal()}
+function fShowStg(x){const nm=esc(x.name);let b;
+  if(x.kind==='img')b=`<img src="${x.url}" alt="${nm}">`;else if(x.kind==='vid')b=`<video src="${x.url}" controls playsinline></video>`;else if(x.kind==='aud')b=`<audio src="${x.url}" controls></audio>`;else if(x.kind==='pdf')b=`<iframe src="${x.url}" title="${nm}"></iframe>`;
+  else if(x.kind==='txt'){b='<pre>Loading…</pre>';x.file.slice(0,300000).text().then(t=>{const p=$('#fv pre');if(p)p.textContent=t+(x.file.size>300000?'\n…':'')})}
+  else b=`<div class="fnone"><span>${esc(fExt(x.name))}</span><p>${nm}<br><small>${fSize(x.file.size)}</small></p><p class="note">No preview on this device for this file type. It will upload as it is, and Google Drive can preview most types after upload.</p></div>`;
+  fViewer(x.name+' · not uploaded yet',b)}
+function fShowUp(f){const id=encodeURIComponent(f.id);fViewer(f.name,`<iframe src="https://drive.google.com/file/d/${id}/preview" title="${esc(f.name)}" allow="autoplay"></iframe>`,`<a class="btn o sm" href="https://drive.google.com/uc?export=download&id=${id}" target="_blank" rel="noopener">Download</a><a class="btn o sm" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">Open in Drive</a>`)}
+Object.assign(ACT,{
+ fView:b=>{const x=(STG[b.dataset.fk]||[])[+b.dataset.i];if(x)fShowStg(x)},
+ fRen:b=>{const k=b.dataset.fk,x=(STG[k]||[])[+b.dataset.i];if(!x)return;if(x.ren){const inp=b.closest('li').querySelector('.frn');if(inp)return fRenSave(inp)}x.ren=true;fRefresh(k);const inp=document.querySelector(`.fbox[data-fk="${CSS.escape(k)}"] .frn`);if(inp){inp.focus();const d=inp.value.lastIndexOf('.');inp.setSelectionRange(0,d>0?d:inp.value.length)}},
+ fRm:b=>{const k=b.dataset.fk,a=STG[k]||[],x=a[+b.dataset.i];if(!x)return;if(x.url)URL.revokeObjectURL(x.url);a.splice(+b.dataset.i,1);fRefresh(k)},
+ fUp:b=>{const k=b.dataset.fk,a=STG[k]||[];if(!a.length)return;delete STG[k];fQueue(b.dataset.id,a)},
+ fRetry:b=>{const q=UPQ.find(x=>x.k===b.dataset.k);if(q){q.status='wait';q.err='';fRefresh(q.jobId);fRun()}},
+ fDrop:b=>{const i=UPQ.findIndex(x=>x.k===b.dataset.k);if(i>=0){const id=UPQ[i].jobId;UPQ.splice(i,1);fRefresh(id)}},
+ fOpen:b=>{const f=((S.jobs[b.dataset.id]||{}).files||[])[+b.dataset.i];if(f)fShowUp(f)},
+ fRenU:async b=>{const id=b.dataset.id,i=+b.dataset.i,j=S.jobs[id];const f=j&&(j.files||[])[i];if(!f)return;
+   if(!f.ren){f.ren=true;fRefresh(id);const inp=document.querySelector(`.fbox[data-fk="${CSS.escape(id)}"] .frn`);if(inp){inp.focus();const d=inp.value.lastIndexOf('.');inp.setSelectionRange(0,d>0?d:inp.value.length)}return}
+   const inp=b.closest('li').querySelector('.frn');const nm=(inp&&inp.value.trim())||f.name;delete f.ren;if(nm===f.name){fRefresh(id);return}
+   b.disabled=true;b.textContent='Saving…';try{await fPost({file:{a:'ren',id:f.id,name:nm}});const c=clone(S.jobs[id]);c.files[i].name=nm;delete c.files[i].ren;put('jobs',id,c);toast('Renamed')}catch(e){toast('Could not rename: '+e.message)}fRefresh(id)},
+ fDel:async b=>{const id=b.dataset.id,i=+b.dataset.i,f=((S.jobs[id]||{}).files||[])[i];if(!f)return;
+   if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to delete';b.classList.add('danger');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete';b.classList.remove('danger')}},4000);return}
+   b.disabled=true;b.textContent='Deleting…';try{await fPost({file:{a:'del',id:f.id}})}catch(e){if(!/not found|No item/i.test(e.message)){toast('Could not delete: '+e.message);fRefresh(id);return}}
+   const c=clone(S.jobs[id]);c.files=(c.files||[]).filter(x=>x.id!==f.id);put('jobs',id,c);toast('File deleted');fRefresh(id)}
+});
 
 /* ---------- new version check: compares APP_VERSION with version.json published beside the app ---------- */
 let updSeen='';
