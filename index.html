@@ -70,7 +70,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.13.0</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
+      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.14.0</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
       <p id="coSub" hidden></p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set mode" data-a="modeToggle" id="modeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="set" data-a="settings" id="setBtn" aria-label="Settings"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg><span class="lbl">Settings</span></button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -586,6 +586,40 @@ form.editing{--sc:#c05621;box-shadow:0 0 0 3px color-mix(in srgb,#c05621 25%,tra
 [data-skin=basic] .dh{border-bottom:1px solid var(--line)}[data-skin=basic] .x{color:var(--ink);border-color:var(--line)}
 [data-skin=basic] dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
 
+
+/* ===== Basic theme, unslop pass: quiet chrome, colour only where it means a status ===== */
+[data-skin=basic]{--st-open:#8a6d1a;--st-prog:#2f6f9f;--st-hold:#b7791f;--st-done:#2e7d32;--st-closed:#6b7280}
+[data-skin=basic] h1,[data-skin=basic] h2,[data-skin=basic] h3,[data-skin=basic] h4,[data-skin=basic] .hd h2{font-weight:600;letter-spacing:0}
+[data-skin=basic] .hd h2{color:var(--ink)}
+[data-skin=basic] .db h3,[data-skin=basic] .box h3{color:var(--ink);font-weight:600}
+/* stat cards are numbers: neutral surface, a status dot says which is which */
+[data-skin=basic] .kpi,[data-skin=basic] .kpi.m,[data-skin=basic] .kpi.y,[data-skin=basic] .kpi.g{background:var(--card);border:1px solid var(--line);border-radius:10px}
+[data-skin=basic] .kpi b,[data-skin=basic] .kpi.m b,[data-skin=basic] .kpi.y b,[data-skin=basic] .kpi.g b{font:600 34px/1.05 var(--fb);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+[data-skin=basic] .kpi span,[data-skin=basic] .kpi.m span,[data-skin=basic] .kpi.y span,[data-skin=basic] .kpi.g span{color:var(--mut);font-weight:500;font-size:13px;display:block;margin-top:6px}
+.sd{display:none}
+[data-skin=basic] .sd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--mut)}
+[data-skin=basic] .sd.s-open{background:var(--st-open)}[data-skin=basic] .sd.s-in-progress{background:var(--st-prog)}[data-skin=basic] .sd.s-on-hold{background:var(--st-hold)}[data-skin=basic] .sd.s-completed{background:var(--st-done)}
+/* status pills: quiet outline with a coloured dot */
+[data-skin=basic] .pill{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line);font-weight:600;font-size:12px;padding:3px 9px 3px 8px;border-radius:6px}
+[data-skin=basic] .pill::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--mut)}
+[data-skin=basic] .pill.s-open::before{background:var(--st-open)}[data-skin=basic] .pill.s-in-progress::before{background:var(--st-prog)}[data-skin=basic] .pill.s-on-hold::before{background:var(--st-hold)}[data-skin=basic] .pill.s-completed::before{background:var(--st-done)}[data-skin=basic] .pill.s-closed::before{background:var(--st-closed)}
+/* job cards: a thin status line instead of a thick stripe */
+[data-skin=basic] .card{border-radius:10px;border-top:3px solid var(--st-prog)}
+[data-skin=basic] .card.st-open{border-top-color:var(--st-open)}[data-skin=basic] .card.st-on-hold{border-top-color:var(--st-hold)}[data-skin=basic] .card.st-completed{border-top-color:var(--st-done)}[data-skin=basic] .card.st-closed{border-top-color:var(--st-closed)}
+/* filters: a plain panel, no coloured edge */
+[data-skin=basic] .fbar{border-left:1px solid var(--line);border-radius:10px}
+[data-skin=basic] .box{border-radius:10px}
+/* one primary colour for actions; secondary actions are outlines */
+[data-skin=basic] .btn.y,[data-skin=basic] .btn.xl{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+[data-skin=basic] .btn.g{background:var(--mar);border-color:var(--mar);color:#fff}
+[data-skin=basic] .btn.o{border-width:1px}
+/* version label is quiet text, not a badge */
+[data-skin=basic] .ver{background:transparent;box-shadow:none;color:var(--mut);border:1px solid var(--line);font:600 12px/1 var(--fb);letter-spacing:0}
+[data-skin=basic] .upchk{color:var(--mut);border-color:var(--line);font-weight:500}
+[data-skin=basic] .fb{border-radius:8px}
+[data-skin=basic] .chip{border-radius:6px;font-weight:600}
+@media(max-width:760px){[data-skin=basic] .kpi b{font-size:28px}}
+
 /* filter bar sits above the panels after it, so search suggestions are never hidden */
 .fbar{position:relative;z-index:6;overflow:visible!important}
 .cbx{z-index:1}.cbx:focus-within{z-index:7}
@@ -716,7 +750,7 @@ nav a{flex:none}
 
 <script>
 {
-const APP_VERSION='1.13.0'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.14.0'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -737,7 +771,7 @@ const gearIco='<svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gea
 const CATS=['High Skilled','Skilled','Semi Skilled','Unskilled'];
 const CATC={'High Skilled':'#7b1e2b','Skilled':'#1e7a3c','Semi Skilled':'#f2b705','Unskilled':'#8a7a7e'};
 const STAT=['Open','In Progress','On Hold','Completed','Closed'];
-const STATC={'Open':'#f2b705','In Progress':'#7b1e2b','On Hold':'#8a7a7e','Completed':'#1e7a3c','Closed':'#5aa874'};
+const STATC={'Open':'var(--st-open,#f2b705)','In Progress':'var(--st-prog,#7b1e2b)','On Hold':'var(--st-hold,#8a7a7e)','Completed':'var(--st-done,#1e7a3c)','Closed':'var(--st-closed,#5aa874)'};
 const STAGES=['Job opened','Isolation / work permit','Dismantling','Inspection & measurement','Repair / machining','Parts replacement','Reassembly','Alignment','Trial run','Handover to HPCL'];
 const WTYPES=['Pump overhaul','Mechanical seal replacement','Bearing replacement','Alignment','Coupling work','Rotary inspection','Gland packing','Impeller / wear ring work','Other'];
 const EQT=['Centrifugal pump','Reciprocating pump','Screw / gear pump','Compressor','Steam turbine','Fan / blower','Gearbox','Agitator / mixer','Other'];
@@ -875,7 +909,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pend)render()},0));
 const V=h=>{$('#view').innerHTML=h;applySorts($('#view'))};
 
 /* ---------- filters ---------- */
-const FDEF={dash:{p:'month'},jobs:{p:'all',st:'Active',wt:'',eq:'',pr:'',sid:'',eng:'',q:'',v:'cards'},staff:{cat:'All',tr:'',act:'1',q:''},att:{cat:'',st:'',q:''},ot:{p:'month',cat:'',sid:''}};
+const FDEF={dash:{p:'month'},jobs:{p:'all',st:'All',wt:'',eq:'',pr:'',sid:'',eng:'',q:'',v:'cards'},staff:{cat:'All',tr:'',act:'1',q:''},att:{cat:'',st:'',q:''},ot:{p:'month',cat:'',sid:''}};
 const F=clone(FDEF);
 const PRE=[['today','Today'],['yesterday','Yesterday'],['week','This week'],['month','This month'],['lastmonth','Last month'],['year','This year'],['all','All time'],['custom','Custom dates']];
 function range(f){const d=new Date(),t=ds(d);const sh=n=>{const x=new Date();x.setDate(x.getDate()+n);return ds(x)};
@@ -889,7 +923,7 @@ function sel(k,label,arr,all){const [a,b]=k.split('.');const v=F[a][b];return `<
 function srch(k,ph,ck){const [a,b]=k.split('.');return `<label>Search<div class="cbx"><input type="search" data-flt="${k}" data-live value="${esc(F[a][b]||'')}" placeholder="${esc(ph)}" autocomplete="off"${ck?` data-combo="${ck}" role="combobox" aria-autocomplete="list" aria-expanded="false"`:''}>${ICON_SEARCH}<ul class="cbl" role="listbox" hidden></ul></div></label>`}
 const FOPEN={};
 function fcount(key){const a=F[key],d=FDEF[key];let n=0;for(const k in d)if(k!=='v'&&k!=='st'&&k!=='cat'&&String(a[k]??'')!==String(d[k]??''))n++;return n}
-function fbar(key,inner,exp){const n=fcount(key);return `<section class="fbar${FOPEN[key]?' open':''}"><button type="button" class="ftog" data-a="ftog" data-v="${key}" aria-expanded="${!!FOPEN[key]}"><span>Filters${n?`<em>${n} on</em>`:''}</span></button><div class="fgrid">${inner}</div><div class="fact"><button class="btn o sm" data-a="freset" data-v="${key}">Reset filters</button>${exp?`<button class="btn sm xl" data-a="exp" data-v="${exp}" data-f="xlsx">Download Excel</button><button class="btn sm" data-a="exp" data-v="${exp}" data-f="pdf">Download PDF</button>`:''}</div></section>`}
+function fbar(key,inner,exp){const n=fcount(key);return `<section class="fbar${FOPEN[key]?' open':''}"><button type="button" class="ftog" data-a="ftog" data-v="${key}" aria-expanded="${!!FOPEN[key]}"><span>Filters${n?`<em>${n} on</em>`:''}</span></button><div class="fgrid">${inner}</div><div class="fact"><button class="btn o sm" data-a="freset" data-v="${key}">Reset filters</button>${exp?`<span class="dlm"><button type="button" class="btn sm" data-a="dlMenu" aria-haspopup="menu" aria-expanded="false">Download<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="dlpop" role="menu" hidden><button type="button" role="menuitem" data-a="exp" data-v="${exp}" data-f="pdf"><b>PDF</b><small>Ready to print or share</small></button><button type="button" role="menuitem" data-a="exp" data-v="${exp}" data-f="xlsx"><b>Excel</b><small>To sort and work with the rows</small></button></span></span>`:''}</div></section>`}
 const fchips=(k,arr)=>{const [a,b]=k.split('.');return `<div class="filters" style="margin-bottom:10px">${arr.map(x=>`<button class="fb${x===F[a][b]?' on':''}" data-a="fset" data-k="${k}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`};
 function statsIn(r){const st={};for(const [d,doc] of Object.entries(S.att)){if(!inR(d,r))continue;for(const [sid,x] of Object.entries(doc.r||{})){const o=st[sid]||(st[sid]={P:0,H:0,A:0,L:0,ot:0,otd:0,hrs:0});o[x.s]=(o[x.s]||0)+1;const ot=otOf(x);o.ot+=ot;if(ot>0)o.otd++;o.hrs+=worked(x)}}return st}
 function filtJobs(){const f=F.jobs,r=range(f),q=(f.q||'').toLowerCase();return jobList().filter(j=>(f.st==='All'||(f.st==='Active'?['Open','In Progress','On Hold'].includes(j.status):j.status===f.st))&&(f.p==='all'||inR(j.createdAt,r))&&(!f.wt||j.workType===f.wt)&&(!f.eq||j.eqType===f.eq)&&(!f.pr||(j.priority||'Normal')===f.pr)&&(!f.sid||(j.workers||[]).includes(f.sid))&&(!f.eng||(j.eng||'')===f.eng)&&(!q||[j.no,j.tag,j.eqType,j.unit,j.workType,j.desc,j.wo,j.eng].join(' ').toLowerCase().includes(q)))}
@@ -917,10 +951,10 @@ dashboard(){
   let h=`<div class="hd"><div><h2>Today at the workshop</h2><p>${fmtD(t)} · ${staff.length} staff on roll · ${jobs.length} job cards</p></div><div class="tools"><button class="btn" data-a="newJob">+ New job card</button><a class="btn o" href="#attendance" style="text-decoration:none;display:inline-flex;align-items:center">Mark attendance</a></div></div>`;
   if(!staff.length&&!jobs.length){h+=`<section class="welcome"><div><h3>Set up your workshop</h3><ol><li>Add or import your staff under four skill categories.</li><li>Open a job card for each pump or rotary job and assign the crew.</li><li>Post status updates through the day: each one is stamped with date and time.</li><li>Mark attendance with in/out time; overtime is counted by the rule in Settings.</li></ol>${isAdmin()?`<div class="tools"><button class="btn" data-a="newStaff">+ Add staff</button><button class="btn o" data-a="importStaff">Import staff</button><button class="btn y" data-a="sample" ${allReady?'':'disabled'}>Load sample data to try it</button></div><p class="note">Sample data can be removed any time from Settings.</p>`:''}</div><svg viewBox="0 0 300 200" aria-hidden="true"><g transform="translate(110 100) scale(1.3)"><use href="#gear" class="spin" fill="#7b1e2b" style="--hole:var(--card)"/></g><g transform="translate(222 62) scale(.75)"><use href="#gear" class="spin rev" fill="#f2b705" style="--hole:var(--card)"/></g><g transform="translate(225 160) scale(.6)"><use href="#gear" class="spin rev fast" fill="#1e7a3c" style="--hole:var(--card)"/></g></svg></section>`}
   h+=fbar('dash',periodCtl('dash'),'dash');
-  h+=`<div class="kpis"><div class="kpi y"><b>${cnt('Open')}</b><span>Open jobs now</span></div><div class="kpi m"><b>${cnt('In Progress')}</b><span>In progress now</span></div><div class="kpi"><b>${cnt('On Hold')}</b><span>On hold now</span></div><div class="kpi"><b>${openP}</b><span>Opened · ${esc(lbl)}</span></div><div class="kpi g"><b>${compP}</b><span>Completed · ${esc(lbl)}</span></div><div class="kpi"><b>${pres}<small style="font-size:.5em">/${staff.length}</small></b><span>Present today</span></div><div class="kpi"><b>${otP}</b><span>OT hours · ${esc(lbl)}</span></div></div>`;
-  const mx=Math.max(1,...STAT.map(cnt));
+  h+=`<div class="kpis">${cnt('Open')?`<div class="kpi y"><b>${cnt('Open')}</b><span><i class="sd s-open"></i>Open jobs now</span></div>`:''}<div class="kpi m"><b>${cnt('In Progress')}</b><span><i class="sd s-in-progress"></i>In progress now</span></div><div class="kpi"><b>${cnt('On Hold')}</b><span><i class="sd s-on-hold"></i>On hold now</span></div><div class="kpi"><b>${openP}</b><span>Opened · ${esc(lbl)}</span></div><div class="kpi g"><b>${compP}</b><span><i class="sd s-completed"></i>Completed · ${esc(lbl)}</span></div><div class="kpi"><b>${pres}<small style="font-size:.5em">/${staff.length}</small></b><span>Present today</span></div><div class="kpi"><b>${otP}</b><span>OT hours · ${esc(lbl)}</span></div></div>`;
+  const mx=Math.max(1,...STAT.map(cnt));const STATD=STAT.filter(x=>(x!=='Open'&&x!=='Closed')||cnt(x));
   const catRows=CATS.map(c=>{const ss=staff.filter(s=>s.cat===c);const p=ss.filter(s=>att[s.id]&&(att[s.id].s==='P'||att[s.id].s==='H')).length;return `<div class="bar"><span>${esc(c)}</span><i><b style="width:${ss.length?Math.round(p/ss.length*100):0}%;background:${CATC[c]}"></b></i><em>${p}/${ss.length}</em></div>`}).join('');
-  h+=`<div class="cols"><section class="box"><h3>${gearIco}Jobs by status</h3>${STAT.map(s=>bar(s,cnt(s),mx,STATC[s])).join('')}</section><section class="box"><h3>${gearIco}Attendance today by category</h3>${catRows}<p class="note">${Object.keys(att).length?'':'Attendance not marked yet for today.'}</p></section></div>`;
+  h+=`<div class="cols"><section class="box"><h3>${gearIco}Jobs by status</h3>${STATD.map(s=>bar(s,cnt(s),mx,STATC[s])).join('')}</section><section class="box"><h3>${gearIco}Attendance today by category</h3>${catRows}<p class="note">${Object.keys(att).length?'':'Attendance not marked yet for today.'}</p></section></div>`;
   const act=jobs.filter(j=>j.status==='Open'||j.status==='In Progress'||j.status==='On Hold');
   h+=`<section class="box" style="margin-top:16px"><h3>${gearIco}Active jobs</h3>${act.length?`<table class="stack sortable" id="t-act"><thead><tr><th>Job card</th><th>Equipment</th><th>Work</th><th>Crew</th><th>Stage</th><th>Running</th><th>Status</th></tr></thead><tbody>${act.map(j=>`<tr data-a="openJob" data-id="${esc(j.id)}" style="cursor:pointer"><td><b>${esc(j.no)}</b></td><td>${esc(j.tag)}<small>${esc(j.eqType)}</small></td><td>${esc(j.workType)}</td><td>${(j.workers||[]).length}</td><td>${esc(curStage(j))}</td><td>${dayN(j.createdAt||today(),today())+1} d</td><td>${pill(j.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No active jobs.</p>'}</section>`;
   const ups=[];for(const j of jobs)for(const l of j.log||[])if(inR(l.at,r))ups.push({...l,no:j.no,tag:j.tag,id:j.id});ups.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
@@ -931,7 +965,7 @@ dashboard(){
 jobs(){
   const f=F.jobs,all=jobList(),js=filtJobs();
   let h=`<div class="hd"><div><h2>Job cards</h2><p>Showing ${js.length} of ${all.length} · tap a job for status history and work log</p></div><div class="tools"><button class="btn" data-a="newJob">+ New job card</button></div></div>`;
-  h+=fchips('jobs.st',['Active','All',...STAT.filter(x=>x!=='Open')]);
+  {const T=['All',...STAT.filter(x=>x!=='Open'&&x!=='Closed')];if(!T.includes(F.jobs.st))F.jobs.st='All';h+=fchips('jobs.st',T)}
   h+=fbar('jobs',periodCtl('jobs')+sel('jobs.wt','Work type',WTYPES)+sel('jobs.eq','Equipment type',EQT)+sel('jobs.pr','Priority',PRI)+sel('jobs.eng','Job engineer',engList())+sel('jobs.sid','Crew member',staffList(true).map(s=>[s.id,s.name]))+srch('jobs.q','Tag, job no, engineer, unit…','jq'),'jobs');
   h+=`<div class="filters" style="margin:0 0 12px"><button class="fb${f.v!=='table'?' on':''}" data-a="fset" data-k="jobs.v" data-v="cards">Cards</button><button class="fb${f.v==='table'?' on':''}" data-a="fset" data-k="jobs.v" data-v="table">Table</button></div>`;
   if(!js.length)h+=`<p class="empty box">${all.length?'No job cards match these filters.':'No job cards yet.'}</p>`;
