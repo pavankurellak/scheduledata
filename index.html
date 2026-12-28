@@ -70,7 +70,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.11.0</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
+      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.12.0</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
       <p id="coSub" hidden></p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set mode" data-a="modeToggle" id="modeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="set" data-a="settings" id="setBtn" aria-label="Settings"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg><span class="lbl">Settings</span></button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -376,6 +376,41 @@ i.opt{font-style:normal;font-weight:400;font-size:12px;color:var(--mut);margin-l
 .ck{align-content:start}.ck label{border-radius:8px;padding:0 6px}.ck label:has(input:checked){background:color-mix(in srgb,var(--grn) 12%,transparent)}
 .info{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
 .info div{padding:8px 12px}.info span{font-size:12px;font-weight:600}.info b{font:600 15px/1.35 var(--fb)!important;display:block;margin-top:2px}
+/* no page scroll behind an open window */
+html:has(dialog[open]),html:has(dialog[open]) body{overflow:hidden!important}
+dialog{overscroll-behavior:contain}
+/* time picker */
+.tpk{display:block;position:relative}
+.tbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:500 16px var(--fb);font-variant-numeric:tabular-nums;cursor:pointer;text-align:left}
+.tbtn.empty span{color:var(--mut)}.tbtn svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round}
+.tbtn:hover{border-color:var(--mut)}.tbtn[aria-expanded=true]{border-color:var(--mar);box-shadow:0 0 0 3px color-mix(in srgb,var(--mar) 18%,transparent)}
+.tpop{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35);padding:12px}
+.tph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.tph b{font-size:22px;font-variant-numeric:tabular-nums}
+.tph .seg button{min-height:36px;padding:0 14px;font-weight:700}.tph .seg button.on{background:var(--mar);color:#fff}
+.tpl{font-size:12px;font-weight:600;color:var(--mut);margin:8px 0 4px}
+.tpg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.tpg button{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 15px var(--fb);font-variant-numeric:tabular-nums;cursor:pointer}
+.tpg button:hover{border-color:var(--mut)}.tpg button.on{background:var(--mar);border-color:var(--mar);color:#fff}
+.tpf{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.dtp{align-items:stretch}
+/* coloured sections */
+.fsec,.dsec{--sc:var(--mut);background:color-mix(in srgb,var(--sc) 6%,var(--card));border:1px solid color-mix(in srgb,var(--sc) 22%,var(--line));border-left:4px solid var(--sc);border-radius:12px;padding:16px;margin-top:16px}
+.fsec.c-eq{--sc:var(--mar);margin-top:0}.c-date{--sc:#2f6f9f}.c-shift{--sc:#b7791f}.c-crew{--sc:#2f855a}.c-file{--sc:#6b7280}.c-stat{--sc:#2f6f9f}.c-work{--sc:#b7791f}.c-hist{--sc:#6b7280}
+.fsec>h4,.dsec>h3,.dsh h3{color:var(--ink)}
+.fsec .fbox{margin:0;border:0;padding:0;background:transparent}
+.dsec.hold{--sc:var(--yel)}
+.fend{margin:16px 0 0;padding:12px 0}
+/* work item, per-person times, work log actions */
+.wiw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wiw select{flex:1 1 200px;width:auto}.winew{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}.winew input{flex:1 1 200px;width:auto}
+.widet{margin-bottom:12px}
+.wit{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,#2f6f9f 14%,var(--card));color:var(--ink);margin-right:6px}
+.pp{margin:12px 0}.ppl{margin-top:10px;display:grid;gap:6px}
+.pph,.ppr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.pph span{font-size:12px;font-weight:600;color:var(--mut)}.ppr b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ppr .tbtn{min-height:40px;padding:6px 10px;font-size:15px}
+.wact{white-space:nowrap}.wact .btn+.btn{margin-left:6px}
+form.editing{--sc:#c05621;box-shadow:0 0 0 3px color-mix(in srgb,#c05621 25%,transparent)}
+@media(max-width:760px){.fsec,.dsec{padding:12px}.pph{display:none}.ppr{grid-template-columns:1fr 1fr}.ppr b{grid-column:1/-1}}
 /* switches */
 .sws{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 24px;margin:6px 0 4px}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
@@ -668,7 +703,7 @@ nav a{flex:none}
 
 <script>
 {
-const APP_VERSION='1.11.0'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.12.0'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -722,7 +757,7 @@ const saveOB=()=>{try{localStorage.setItem(OBK,JSON.stringify(outbox))}catch(e){
 function sView(c,id,o){const st=x=>S.staff[x]||{};
   if(c==='staff')return {main:[id,o.emp||'',o.name||'',o.cat||'',o.trade||'',o.phone||'',o.doj||'',o.active===false?'Inactive':'Active']};
   if(c==='jobs')return {main:[id,o.no||'',fmtDT(o.createdAt),o.tag||'',o.eqType||'',o.unit||'',o.workType||'',o.priority||'Normal',o.wo||'',o.eng||'',(o.workers||[]).map(sName).join(', '),curStage(o),o.status||'',o.completedAt?fmtDT(o.completedAt):'',o.target||''],
-    log:(o.log||[]).map(l=>[id,o.no||'',o.tag||'',fmtDT(l.at),l.status||'',l.stage||'',[l.note,l.crew&&crewTxt(l.crew)].filter(Boolean).join(' — '),l.by||'']),
+    log:(o.log||[]).map(l=>[id,o.no||'',o.tag||'',fmtDT(l.at),l.status||'',l.stage||'',[lNote(l),l.crew&&crewTxt(l.crew)].filter(Boolean).join(' — '),l.by||'']),
     work:(o.work||[]).map(w=>[id,o.no||'',o.tag||'',w.date||'',w.from||'',w.to||'',String(w.hrs??''),String(w.ot??''),(w.workers||[]).map(sName).join(', '),w.note||''])};
   if(c==='att'){const L={P:'Present',H:'Half day',A:'Absent',L:'Leave'};return {rows:Object.entries(o.r||{}).map(([sid,x])=>[id,sid,st(sid).emp||'',st(sid).name||'',st(sid).cat||'',L[x.s]||'',x.in||'',x.out||'',String(worked(x)),String(otOf(x)),x.note||'',JSON.stringify(x)])}}
   return {}}
@@ -785,6 +820,8 @@ const jobList=()=>Object.entries(S.jobs).map(([id,j])=>({id,...j})).sort((a,b)=>
 const lastLog=j=>(j.log||[])[(j.log||[]).length-1];
 function pct(j){if(j.status==='Completed'||j.status==='Closed')return 100;let i=0;for(const l of j.log||[])i=Math.max(i,STAGES.indexOf(l.stage));return Math.round((i+1)/STAGES.length*100)}
 function curStage(j){const l=[...(j.log||[])].reverse().find(x=>x.stage);return l?l.stage:'—'}
+const WI_DEF=['Bearings','Alignment','Other'];const wItems=()=>[...(S.set.items||WI_DEF)];
+const lNote=l=>[l.item?(l.item+(l.itemNote?': '+l.itemNote:'')):'',l.note].filter(Boolean).join(' — ');
 function jobWork(j){const w=j.work||[];const days=new Set(w.map(x=>x.date));let mh=0,ot=0;for(const x of w){const n=(x.workers||[]).length;mh+=(+x.hrs||0)*n;ot+=(+x.ot||0)*n}return {days:days.size,mh:r2(mh),ot:r2(ot)}}
 const pill=s=>`<span class="pill s-${slug(s)}">${esc(s)}</span>`;
 const chip=c=>`<span class="chip"><i style="background:${CATC[c]||'#999'}"></i>${esc(c)}</span>`;
@@ -884,7 +921,7 @@ jobs(){
   h+=`<div class="filters" style="margin:0 0 12px"><button class="fb${f.v!=='table'?' on':''}" data-a="fset" data-k="jobs.v" data-v="cards">Cards</button><button class="fb${f.v==='table'?' on':''}" data-a="fset" data-k="jobs.v" data-v="table">Table</button></div>`;
   if(!js.length)h+=`<p class="empty box">${all.length?'No job cards match these filters.':'No job cards yet.'}</p>`;
   else if(f.v==='table')h+=`<div class="box" style="padding:6px 12px"><table class="stack sortable" id="t-jobs"><thead><tr><th>Job card</th><th>Opened</th><th>Equipment</th><th>Work</th><th>Engineer</th><th>Crew</th><th>Stage</th><th>Last update</th><th>Status</th></tr></thead><tbody>${js.map(j=>{const l=lastLog(j);return `<tr data-a="openJob" data-id="${esc(j.id)}" style="cursor:pointer"><td><b>${esc(j.no)}</b>${j.priority&&j.priority!=='Normal'?`<small style="color:var(--mt)">${esc(j.priority)}</small>`:''}</td><td data-v="${esc(j.createdAt||'')}">${fmtD(j.createdAt)}</td><td>${esc(j.tag)}<small>${esc(j.eqType)}${j.unit?' · '+esc(j.unit):''}</small></td><td>${esc(j.workType)}</td><td>${esc(j.eng||'')}</td><td>${(j.workers||[]).length}</td><td>${esc(curStage(j))}</td><td>${l?fmtDT(l.at):''}</td><td>${pill(j.status)}</td></tr>`}).join('')}</tbody></table></div>`;
-  else h+=`<div class="jobs">${js.map(j=>{const l=lastLog(j);return `<button class="card st-${slug(j.status)}" data-a="openJob" data-id="${esc(j.id)}"><div class="r"><b>${esc(j.no)}</b>${pill(j.status)}</div><h4>${esc(j.tag||'—')}</h4><div class="w">${esc(j.workType)}</div><div class="meta"><span>${esc(j.eqType)}</span>${j.unit?`<span>${esc(j.unit)}</span>`:''}${j.eng?`<span>Engr: ${esc(j.eng)}</span>`:''}<span>${(j.workers||[]).length} crew</span>${j.priority&&j.priority!=='Normal'?`<span style="color:var(--mt);font-weight:700">${esc(j.priority)}</span>`:''}</div><div class="prog"><b style="width:${pct(j)}%"></b></div><div class="meta"><span>Opened ${fmtD(j.createdAt)}</span><span>Target ${fmtD(j.target)}</span></div>${l?`<div class="last"><b>${esc(l.stage||l.status)}</b> · ${fmtDT(l.at)}${l.note?`<br>${esc(l.note)}`:''}</div>`:''}</button>`}).join('')}</div>`;
+  else h+=`<div class="jobs">${js.map(j=>{const l=lastLog(j);return `<button class="card st-${slug(j.status)}" data-a="openJob" data-id="${esc(j.id)}"><div class="r"><b>${esc(j.no)}</b>${pill(j.status)}</div><h4>${esc(j.tag||'—')}</h4><div class="w">${esc(j.workType)}</div><div class="meta"><span>${esc(j.eqType)}</span>${j.unit?`<span>${esc(j.unit)}</span>`:''}${j.eng?`<span>Engr: ${esc(j.eng)}</span>`:''}<span>${(j.workers||[]).length} crew</span>${j.priority&&j.priority!=='Normal'?`<span style="color:var(--mt);font-weight:700">${esc(j.priority)}</span>`:''}</div><div class="prog"><b style="width:${pct(j)}%"></b></div><div class="meta"><span>Opened ${fmtD(j.createdAt)}</span><span>Target ${fmtD(j.target)}</span></div>${l?`<div class="last"><b>${esc(l.stage||l.status)}</b> · ${fmtDT(l.at)}${lNote(l)?`<br>${esc(lNote(l))}`:''}</div>`:''}</button>`}).join('')}</div>`;
   V(h)},
 
 staff(){
@@ -1066,21 +1103,55 @@ async function sampleStaffXlsx(btn){const txt=btn&&btn.textContent;if(btn){btn.d
   catch(e){toast(e&&e.message||'Could not make the file')}finally{if(btn){btn.disabled=false;btn.textContent=txt}}}
 
 
-/* ---------- time pickers: one list of times, 15 minutes apart, starting from 6:00 AM ---------- */
+/* ---------- time picker: tap the box, then tap hour, minutes and AM or PM ---------- */
 function tLbl(v){const m=String(v||'').match(/^(\d{1,2}):(\d{2})/);if(!m)return '';const h=+m[1];return ((h%12)||12)+':'+m[2]+' '+(h<12?'AM':'PM')}
-const tKey=v=>{const m=String(v).match(/^(\d{1,2}):(\d{2})/);return m?((+m[1]*60+ +m[2])-360+1440)%1440:0};
-function tp(name,val,opt){opt=opt||{};val=String(val||'').slice(0,5);if(!/^\d{2}:\d{2}$/.test(val))val='';const L=[];for(let i=0;i<96;i++){const t=(360+i*15)%1440;L.push(p2(Math.floor(t/60))+':'+p2(t%60))}
-  if(val&&!L.includes(val)){L.push(val);L.sort((x,y)=>tKey(x)-tKey(y))}
-  return `<select class="tsel"${name?` name="${name}"`:''}${opt.req?' required':''} aria-label="Time">${opt.req&&val?'':`<option value="">Pick a time</option>`}${L.map(v=>`<option value="${v}"${v===val?' selected':''}>${tLbl(v)}</option>`).join('')}</select>`}
-function dtp(name,val){const v=String(val||'');return `<div class="dtp" data-dtp><input type="date" data-d value="${esc(v.slice(0,10))}" aria-label="Date" required>${tp('',v.slice(11,16),{req:true})}<input type="hidden" name="${name}" value="${esc(v.slice(0,16))}"></div>`}
-function dtpSync(dt){const d=dt.querySelector('[data-d]').value,t=dt.querySelector('.tsel').value||'00:00';const out=dt.querySelector('input[type=hidden]');const v=d?d+'T'+t:'';if(out.value!==v){out.value=v;out.dispatchEvent(new Event('change',{bubbles:true}))}}
-document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-dtp] [data-d],[data-dtp] .tsel')){e.stopPropagation();dtpSync(t.closest('[data-dtp]'))}},true);
-function setTime(sel,v){if(!sel||!v)return;if(![...sel.options].some(o=>o.value===v))sel.add(new Option(tLbl(v),v));sel.value=v}
-/* crew picker: who is ticked always shows above the list */
-function ckSelHtml(w){const c=[...w.querySelectorAll('.ck input:checked')];return c.length?`<span class="ckn">${c.length} selected</span>`+c.map(i=>`<button type="button" class="chip ckx" data-unck="${esc(i.value)}" title="Remove">${esc(sName(i.value))}<b aria-hidden="true">×</b></button>`).join(''):'<span class="ckn none">No one selected yet. Tick names below.</span>'}
-document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('.ck input')){const w=t.closest('.ckw'),b=w&&w.querySelector('.cksel');if(b)b.innerHTML=ckSelHtml(w)}});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-unck]');if(!b)return;e.preventDefault();const w=b.closest('.ckw');const i=w&&[...w.querySelectorAll('.ck input')].find(x=>x.value===b.dataset.unck);if(i){i.checked=false;i.dispatchEvent(new Event('change',{bubbles:true}))}});
+function tp(name,val,opt){opt=opt||{};val=/^\d{2}:\d{2}/.test(val||'')?String(val).slice(0,5):'';
+  return `<span class="tpk" data-tpk${opt.req?' data-req':''}><button type="button" class="tbtn${val?'':' empty'}" aria-haspopup="dialog"><span>${val?tLbl(val):'Pick a time'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><input type="hidden" class="tval"${name?` name="${name}"`:''} value="${val}"></span>`}
+function dtp(name,val){const v=String(val||'');return `<div class="dtp" data-dtp><input type="date" data-d value="${esc(v.slice(0,10))}" aria-label="Date" required>${tp('',v.slice(11,16),{req:true})}<input type="hidden" class="dtv" name="${name}" value="${esc(v.slice(0,16))}"></div>`}
+function dtpSync(dt){const d=dt.querySelector('[data-d]').value,t=dt.querySelector('.tval').value||'00:00';const out=dt.querySelector('.dtv');const v=d?d+'T'+t:'';if(out.value!==v){out.value=v;out.dispatchEvent(new Event('change',{bubbles:true}))}}
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-dtp] [data-d]')){e.stopPropagation();dtpSync(t.closest('[data-dtp]'))}},true);
+function setTime(box,v){if(!box)return;box=box.closest('[data-tpk]')||box;const inp=box.querySelector('.tval'),b=box.querySelector('.tbtn');v=v||'';inp.value=v;b.firstElementChild.textContent=v?tLbl(v):'Pick a time';b.classList.toggle('empty',!v);inp.dispatchEvent(new Event('change',{bubbles:true}));const dt=box.closest('[data-dtp]');if(dt)dtpSync(dt)}
+let TPOP=null;
+function tpClose(){if(TPOP){TPOP.el.remove();TPOP.box.querySelector('.tbtn').setAttribute('aria-expanded','false');TPOP=null}}
+function tpOpen(box){tpClose();const cur=box.querySelector('.tval').value;let h=cur?+cur.slice(0,2):(box.querySelector('.tval').name==='to'?16:8),m=cur?+cur.slice(3,5):0;
+  const host=box.closest('dialog')||document.body;const el=document.createElement('div');el.className='tpop';el.setAttribute('role','dialog');el.setAttribute('aria-label','Pick a time');host.appendChild(el);TPOP={el,box,pos:()=>pos()};
+  const req=box.hasAttribute('data-req');const val=()=>p2(h)+':'+p2(m);
+  const draw=()=>{const h12=(h%12)||12,ap=h<12?'AM':'PM';const mins=[0,5,10,15,20,25,30,35,40,45,50,55];if(!mins.includes(m))mins.push(m),mins.sort((a,b)=>a-b);
+    el.innerHTML=`<div class="tph"><b>${h12}:${p2(m)} ${ap}</b><div class="seg ap">${['AM','PM'].map(x=>`<button type="button" data-tap="${x}" class="${ap===x?'on':''}">${x}</button>`).join('')}</div></div>
+    <div class="tpl">Hour</div><div class="tpg">${[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>`<button type="button" data-th="${x}" class="${x===h12?'on':''}">${x}</button>`).join('')}</div>
+    <div class="tpl">Minutes</div><div class="tpg">${mins.map(x=>`<button type="button" data-tm="${x}" class="${x===m?'on':''}">${p2(x)}</button>`).join('')}</div>
+    <div class="tpf">${req?'<span></span>':'<button type="button" class="btn o sm" data-tpc>Clear</button>'}<button type="button" class="btn sm" data-tpd>Done</button></div>`;pos()};
+  const pos=()=>{const r=box.getBoundingClientRect(),W=Math.min(300,innerWidth-16),H=el.offsetHeight||330;let L=Math.min(Math.max(8,r.left),innerWidth-W-8);let T=r.bottom+6;if(T+H>innerHeight-8&&r.top-H-6>8)T=r.top-H-6;if(T+H>innerHeight-8)T=Math.max(8,innerHeight-H-8);el.style.cssText=`position:fixed;left:${L}px;top:${T}px;width:${W}px;z-index:1001`};
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();
+    if(b.dataset.th){const x=+b.dataset.th,pm=h>=12;h=(x%12)+(pm?12:0)}else if(b.dataset.tm!==undefined)m=+b.dataset.tm;else if(b.dataset.tap){const pm=b.dataset.tap==='PM';h=(h%12)+(pm?12:0)}
+    else if(b.hasAttribute('data-tpc')){setTime(box,'');tpClose();box.querySelector('.tbtn').focus();return}else if(b.hasAttribute('data-tpd')){setTime(box,val());tpClose();box.querySelector('.tbtn').focus();return}
+    setTime(box,val());draw()});
+  box.querySelector('.tbtn').setAttribute('aria-expanded','true');draw();if(!cur)setTime(box,val());el.querySelector('[data-tpd]').focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tbtn');if(b){e.preventDefault();const box=b.closest('[data-tpk]');if(TPOP&&TPOP.box===box){tpClose();return}tpOpen(box);return}
+  if(TPOP&&!e.target.closest('.tpop'))tpClose()},true);
+document.addEventListener('keydown',e=>{if(TPOP&&e.key==='Escape'){e.preventDefault();e.stopPropagation();const b=TPOP.box.querySelector('.tbtn');tpClose();b.focus()}},true);
+document.addEventListener('scroll',e=>{if(!TPOP||(e.target.closest&&e.target.closest('.tpop')))return;const r=TPOP.box.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)tpClose();else TPOP.pos()},true);
+addEventListener('resize',()=>{if(TPOP)TPOP.pos()});
+/* crew picker: who is ticked always shows above the list, with Clear all */
+function ckSelFrom(ids){return ids.length?`<span class="ckn">${ids.length} selected</span>`+ids.map(x=>`<button type="button" class="chip ckx" data-unck="${esc(x)}" title="Remove">${esc(sName(x))}<b aria-hidden="true">×</b></button>`).join('')+`<button type="button" class="btn o sm ckclr" data-ckclr>Clear all</button>`:'<span class="ckn none">No one selected yet. Tick names below.</span>'}
+function ckSelHtml(w){return ckSelFrom([...w.querySelectorAll('.ck input:checked')].map(i=>i.value))}
+function ckSync(w){const b=w&&w.querySelector('.cksel');if(b)b.innerHTML=ckSelHtml(w);const f=w&&w.closest('form');if(f&&f.id==='fWork')ppDraw(f)}
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('.ck input')){const w=t.closest('.ckw');ckSync(w);
+  const q=w&&w.querySelector('[data-cks]');if(q&&q.value){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));q.focus({preventScroll:true})}}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-unck],[data-ckclr]');if(!b)return;e.preventDefault();const w=b.closest('.ckw');if(!w)return;
+  w.querySelectorAll('.ck input').forEach(i=>{if(b.hasAttribute('data-ckclr')||i.value===b.dataset.unck)i.checked=false});ckSync(w)});
+/* per-person times in "Log a day's work" */
+function ppDraw(f){const box=f.querySelector('.ppl');if(!box||box.hidden)return;const old={};box.querySelectorAll('[data-pp]').forEach(r=>{old[r.dataset.pp]=[r.querySelector('.tval[name^=pf_]').value,r.querySelector('.tval[name^=pt_]').value]});
+  const ids=[...f.querySelectorAll('.ck input[name=ww]:checked')].map(i=>i.value);const F=f.querySelector('.tval[name=from]').value,T=f.querySelector('.tval[name=to]').value;
+  box.innerHTML=ids.length?`<div class="pph"><span>Name</span><span>Start</span><span>Finish</span></div>`+ids.map(id=>{const o=old[id]||(f._pp&&f._pp[id])||[F,T];return `<div class="ppr" data-pp="${esc(id)}"><b>${esc(sName(id))}</b>${tp('pf_'+id,o[0],{req:true})}${tp('pt_'+id,o[1],{req:true})}</div>`}).join(''):'<p class="note">Tick who worked first.</p>'}
 
+
+/* work item → details field */
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-wi]')){const f=t.closest('form'),d=f.querySelector('.widet');d.hidden=!t.value;d.querySelector('.wil').textContent=t.value?'Details for '+t.value:'Details';if(t.value)d.querySelector('input').focus()}});
+/* Enter in a field never submits a form by accident */
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const t=e.target;if(!t.matches||!t.matches('form input:not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]),form select'))return;
+  if(t.closest('.winew')){e.preventDefault();const b=t.closest('.winew').querySelector('[data-a=wiSave]');b&&b.click();return}
+  if(t.closest('.fbox'))return;e.preventDefault()});
 /* ---------- reports (Excel / PDF) ---------- */
 const attSub=(withSt)=>{const f=F.att;const p=[f.cat,withSt&&f.st&&(ATTST.find(x=>x[0]===f.st)||[])[1],f.q&&'Search: '+f.q].filter(Boolean);return p.length?' · '+p.join(' · '):''};
 const REP={
@@ -1095,7 +1166,7 @@ const REP={
  job(id){const j=S.jobs[id];const w=jobWork(j);
   return {file:j.no+'-'+(j.tag||'job'),title:'Job card '+j.no,sub:[j.tag,j.eqType,j.workType,'Status: '+j.status+' · '+curStage(j)].filter(Boolean).join(' · '),orient:'p',tables:[
    {name:'Job details',head:['Field','Details'],rows:[['Job card no.',j.no],['Equipment tag',j.tag||''],['Equipment type',j.eqType||''],['Unit / location',j.unit||''],['Work type',j.workType||''],['Priority',j.priority||'Normal'],['HPCL WO / permit',j.wo||''],['Job engineer',j.eng||''],['Status',j.status+' · '+curStage(j)],['Opened',fmtDT(j.createdAt)],['Target',j.target?fmtD(j.target):''],['Completed',j.completedAt?fmtDT(j.completedAt):''],['Work time',(j.from||'')+' – '+(j.to||'')],['Estimated days',j.estDays||''],['Work days logged',w.days],['Man-hours',w.mh],['OT man-hours',w.ot],['Crew',(j.workers||[]).map(s=>sName(s)+' ('+(S.staff[s]?.cat||'')+')').join(', ')],['Description',j.desc||'']]},
-   {name:'Status history',head:['Date & time','Status','Stage','Remarks','By'],rows:(j.log||[]).map(l=>[fmtDT(l.at),l.status,l.stage||'',[l.note,l.crew&&crewTxt(l.crew)].filter(Boolean).join(' — '),l.by||''])},
+   {name:'Status history',head:['Date & time','Status','Stage','Remarks','By'],rows:(j.log||[]).map(l=>[fmtDT(l.at),l.status,l.stage||'',[lNote(l),l.crew&&crewTxt(l.crew)].filter(Boolean).join(' — '),l.by||''])},
    {name:'Work log',head:['Date','From','To','Hours','OT hrs','Workers','Work done'],rows:(j.work||[]).slice().sort((a,b)=>String(a.date).localeCompare(b.date)).map(x=>[fmtD(x.date),x.from,x.to,x.hrs,x.ot,(x.workers||[]).map(sName).join(', '),x.note||''])}]}},
  staff(){const ad=isAdmin(),ms=monthStats(thisMonth()),f=F.staff;
   return {file:'Staff-list',title:'Staff list',sub:[f.cat==='All'?'All categories':f.cat,f.tr,f.act==='1'?'Active':f.act==='0'?'Inactive':'Active and inactive',f.q&&'Search: '+f.q].filter(Boolean).join(' · ')+' · present days and OT for '+MON[new Date().getMonth()]+' '+new Date().getFullYear(),orient:'l',tables:[{name:'Staff',head:['Emp ID','Name','Category','Trade','Phone','Joining date','Status','Present days','OT hrs'],
@@ -1150,24 +1221,24 @@ async function exportRep(name,fmt,arg,btn){const R=REP[name](arg);const txt=btn&
 const dlg=$('#dlg');
 function openD(title,sub,body){$('#dlgIn').innerHTML=`<div class="dh"><div><small>${sub||''}</small><h2>${title}</h2></div><button class="x" data-a="close" aria-label="Close">×</button></div><div class="db">${body}</div>`;if(!dlg.open){dlg.showModal();document.body.classList.add('dlg-open')}}
 const closeD=()=>dlg.open&&dlg.close();
-function workerPick(sel,name,excl){const ss=staffList().filter(s=>!(excl||[]).includes(s.id));if(!ss.length)return '<p class="note">'+(excl&&excl.length?'Everyone is already on this job.':'No staff yet. Add staff first.')+'</p>';const selN=sel.filter(x=>ss.some(s=>s.id===x));return `<div class="ckw"><div class="cksel" aria-live="polite">${selN.length?`<span class="ckn">${selN.length} selected</span>`+selN.map(x=>`<button type="button" class="chip ckx" data-unck="${esc(x)}" title="Remove">${esc(sName(x))}<b aria-hidden="true">×</b></button>`).join(''):'<span class="ckn none">No one selected yet. Tick names below.</span>'}</div><div class="cbx" style="margin-bottom:8px"><input type="search" data-cks placeholder="Search staff by name or trade…" autocomplete="off" aria-label="Search staff">${ICON_SEARCH}</div><div class="ck">${CATS.map(c=>{const g=ss.filter(s=>s.cat===c);return g.length?`<h5>${c}</h5>`+g.map(s=>`<label><input type="checkbox" name="${name}" value="${esc(s.id)}"${sel.includes(s.id)?' checked':''}>${esc(s.name)} <small style="color:var(--mut)">${esc(s.trade)}</small></label>`).join(''):''}).join('')}</div></div>`}
+function workerPick(sel,name,excl){const ss=staffList().filter(s=>!(excl||[]).includes(s.id));if(!ss.length)return '<p class="note">'+(excl&&excl.length?'Everyone is already on this job.':'No staff yet. Add staff first.')+'</p>';const selN=sel.filter(x=>ss.some(s=>s.id===x));return `<div class="ckw"><div class="cksel" aria-live="polite">${ckSelFrom(selN)}</div><div class="cbx" style="margin-bottom:8px"><input type="search" data-cks placeholder="Search staff by name or trade…" autocomplete="off" aria-label="Search staff">${ICON_SEARCH}</div><div class="ck">${CATS.map(c=>{const g=ss.filter(s=>s.cat===c);return g.length?`<h5>${c}</h5>`+g.map(s=>`<label><input type="checkbox" name="${name}" value="${esc(s.id)}"${sel.includes(s.id)?' checked':''}>${esc(s.name)} <small style="color:var(--mut)">${esc(s.trade)}</small></label>`).join(''):''}).join('')}</div></div>`}
 
 function jobForm(id){buildCombos();const j=id?S.jobs[id]:{};const ed=!!id;const on=jfOn;const row=a=>{const x=a.filter(Boolean);return x.length?`<div class="fg">${x.join('')}</div>`:''};
-  openD(ed?'Edit job card':'New job card',ed?esc(j.no):'Opens with status “Open”',`<form id="fJob" data-id="${esc(id||'')}"><section class="fsec first"><h4>Equipment and work</h4>
+  openD(ed?'Edit job card':'New job card',ed?esc(j.no):'Opens with status “Open”',`<form id="fJob" data-id="${esc(id||'')}"><section class="fsec c-eq"><h4>Equipment and work</h4>
   ${row([on('tag')&&`<label>Equipment tag no.${combo('tag',j.tag,'tag','e.g. P-1101A',true)}</label>`,on('eqType')&&`<label>Equipment type${combo('eqType',j.eqType,'eqType','Search or add a type')}</label>`,on('unit')&&`<label>Unit / location${combo('unit',j.unit,'unit','e.g. CDU-3')}</label>`])}
   ${row([on('workType')&&`<label>Work type${combo('workType',j.workType,'workType','Search or add work type')}</label>`,on('priority')&&`<label>Priority<select name="priority"><option value="">Select</option>${opts(PRI,j.priority)}</select></label>`,on('wo')&&`<label>HPCL work order / permit no.<input name="wo" value="${esc(j.wo)}"></label>`])}
   ${on('eng')?`<div class="fg"><label>Job engineer${combo('eng',j.eng,'eng','Search or add an engineer')}</label></div>`:''}
   ${on('desc')?`<label>Work description<textarea name="desc" placeholder="Scope of work, observations, parts required">${esc(j.desc)}</textarea></label>`:''}
   </section>
-  ${on('createdAt')||on('target')||on('estDays')?`<section class="fsec"><h4>Dates</h4><p class="hint">When the job was opened and when it should be finished</p>
+  ${on('createdAt')||on('target')||on('estDays')?`<section class="fsec c-date"><h4>Dates</h4><p class="hint">When the job was opened and when it should be finished</p>
   ${on('createdAt')?`<div class="lbl"><span>Job opened on</span>${dtp('createdAt',j.createdAt||nowLocal())}</div>`:''}
   ${row([on('target')&&`<label>Target finish date <i class="opt">optional</i><input type="date" name="target" value="${esc(j.target||'')}"></label>`,on('estDays')&&`<label>Expected working days <i class="opt">optional</i><input type="number" min="0" inputmode="numeric" name="estDays" placeholder="e.g. 3" value="${esc(j.estDays||'')}"></label>`])}</section>`:''}
-  ${on('time')?`<section class="fsec"><h4>Shift timing</h4><p class="hint">The crew's daily hours on this job. Used to count man-hours and overtime.</p>
+  ${on('time')?`<section class="fsec c-shift"><h4>Shift timing</h4><p class="hint">The crew's daily hours on this job. Used to count man-hours and overtime.</p>
   <div class="fg"><label>Start time${tp('from',j.from)}</label><label>Finish time${tp('to',j.to)}</label></div>
   <button type="button" class="btn o sm" data-a="useShift">Use normal shift: ${tLbl(S.set.in)} to ${tLbl(S.set.out)}</button></section>`:''}
-  ${on('workers')?`<section class="fsec"><h4>Crew</h4><p class="hint">Tick everyone who will work on this job</p>${workerPick(j.workers||[],'w')}</section>`:''}
-  <section class="fsec">${filesBox(ed?'e:'+id:'new',null)}</section>
-  <div class="row fend"><span>${ed&&isAdmin()?`<button type="button" class="btn o" data-a="delJob" data-id="${esc(id)}">Delete job</button>`:''}</span><button class="btn">${ed?'Save changes':'Open job card'}</button></div></form>`)}
+  ${on('workers')?`<section class="fsec c-crew"><h4>Crew</h4><p class="hint">Tick everyone who will work on this job</p>${workerPick(j.workers||[],'w')}</section>`:''}
+  <section class="fsec c-file">${filesBox(ed?'e:'+id:'new',null)}</section>
+  <div class="row fend"><span>${ed?(isAdmin()?`<button type="button" class="btn o" data-a="delJob" data-id="${esc(id)}">Delete job</button>`:''):`<button type="button" class="btn o" data-a="jfClear">Clear all fields</button>`}</span><button class="btn">${ed?'Save changes':'Open job card'}</button></div></form>`)}
 
 function jobDetail(id){const j=S.jobs[id];if(!j){closeD();return}const w=jobWork(j);
   const done=j.completedAt?dayN(j.createdAt,j.completedAt)+1:null;
@@ -1177,23 +1248,26 @@ function jobDetail(id){const j=S.jobs[id];if(!j){closeD();return}const w=jobWork
   <div class="info">${j.eng?`<div><span>Job engineer</span><b>${esc(j.eng)}</b></div>`:''}<div><span>Opened</span><b>${fmtDT(j.createdAt)}</b></div><div><span>${j.completedAt?'Completed':'Target finish'}</span><b>${j.completedAt?fmtDT(j.completedAt):(j.target?fmtD(j.target):'Not set')}</b></div><div><span>${done?'Days taken':'Running for'}</span><b>${(n=>n+(n==1?' day':' days'))(done||dayN(j.createdAt||today(),today())+1)}</b></div><div><span>Days worked</span><b>${w.days}${j.estDays?' of '+esc(j.estDays)+' expected':''}</b></div><div><span>Man-hours</span><b>${w.mh}</b></div><div><span>Overtime hours</span><b>${w.ot}</b></div>${j.from||j.to?`<div><span>Shift</span><b>${j.from?tLbl(j.from):'—'} to ${j.to?tLbl(j.to):'—'}</b></div>`:''}</div>
   ${j.desc?`<p class="desc">${esc(j.desc)}</p>`:''}
   ${filesBox(id,id)}
-  <section class="dsec"><div class="dsh"><h3>Crew (${(j.workers||[]).length})</h3>${j.status!=='Completed'&&j.status!=='Closed'?`<span class="tools"><button type="button" class="btn o sm" data-a="crewEd" data-m="change" data-id="${esc(id)}">Change crew</button><button type="button" class="btn o sm" data-a="crewEd" data-m="add" data-id="${esc(id)}">Add people</button></span>`:''}</div>
+  <section class="dsec c-crew"><div class="dsh"><h3>Crew (${(j.workers||[]).length})</h3>${j.status!=='Completed'&&j.status!=='Closed'?`<span class="tools"><button type="button" class="btn o sm" data-a="crewEd" data-m="change" data-id="${esc(id)}">Change crew</button><button type="button" class="btn o sm" data-a="crewEd" data-m="add" data-id="${esc(id)}">Add people</button></span>`:''}</div>
   <div>${(j.workers||[]).map(s=>`<span class="chip"><i style="background:${CATC[S.staff[s]?.cat]||'#999'}"></i>${esc(sName(s))}</span>`).join('')||'<span class="note">No crew assigned.</span>'}</div><div id="crewBox"></div></section>
   ${j.status==='On Hold'?`<form id="fResume" data-id="${esc(id)}" class="dsec hold"><h3>This job is on hold</h3><p class="hint">Tick the crew who will work when the job restarts. Anyone not ticked is released.</p>${workerPick(j.workers||[],'rw')}<div class="fg" style="margin-top:12px"><div class="lbl"><span>When</span>${dtp('at',nowLocal())}</div><label>Remarks <i class="opt">optional</i><input name="note" placeholder="e.g. Spares received, work restarted"></label></div><div class="row"><button class="btn o" name="act" value="crew">Save crew, stay on hold</button><button class="btn g" name="act" value="resume">Resume job</button></div></form>`:''}
-  <form id="fStat" data-id="${esc(id)}" class="dsec"><h3>Update status</h3><p class="hint">Move the job to its next stage. Each update is saved with its date and time.</p>
+  <form id="fStat" data-id="${esc(id)}" class="dsec c-stat"><h3>Update status</h3><p class="hint">Move the job to its next stage. Each update is saved with its date and time.</p>
   <div class="fg"><label>Status<select name="status">${opts(STAT,j.status)}</select></label><label>Stage<select name="stage">${opts(STAGES,curStage(j))}</select></label></div>
+  <div class="lbl"><span>Work item <i class="opt">optional</i></span><div class="wiw"><select name="item" data-wi aria-label="Work item"><option value="">None</option>${opts(wItems(),'')}</select><button type="button" class="btn o sm" data-a="wiAdd">+ Add new</button><span class="winew" hidden><input placeholder="New item, e.g. Mechanical seal" aria-label="New work item"><button type="button" class="btn sm" data-a="wiSave">Add</button><button type="button" class="btn o sm" data-a="wiCancel">Cancel</button></span></div></div>
+  <label class="widet" hidden><span class="wil">Details</span><input name="itemNote" placeholder="e.g. 6310 C3 bearings replaced both ends"></label>
   <div class="lbl"><span>When</span>${dtp('at',nowLocal())}</div>
   <label>Remarks <i class="opt">optional</i><textarea name="note" rows="2" placeholder="e.g. Casing opened, impeller wear ring clearance 0.9 mm, needs replacement"></textarea></label>
   <div class="row"><span></span><button class="btn">Save status</button></div></form>
-  <form id="fWork" data-id="${esc(id)}" class="dsec"><h3>Log a day's work</h3><p class="hint">Who worked on which day, and for how long. This adds to man-hours and overtime.</p>
+  <form id="fWork" data-id="${esc(id)}" class="dsec c-work"><h3 class="wh">Log a day's work</h3><p class="hint">Who worked on which day, and for how long. This adds to man-hours and overtime.</p>
   <div class="fg"><label>Date<input type="date" name="date" value="${today()}" required></label><label>Start time${tp('from',j.from||S.set.in,{req:true})}</label><label>Finish time${tp('to',j.to||S.set.out,{req:true})}</label></div>
   <label>Overtime hours per person <i class="opt">leave blank to work it out from the finish time</i><input type="number" step="0.25" min="0" inputmode="decimal" name="ot" placeholder="Automatic"></label>
   <div class="lbl"><span>Who worked</span></div>${workerPick(j.workers||[],'ww')}
+  <div class="pp"><button type="button" class="btn o sm" data-a="ppToggle" aria-expanded="false">Different times for some people</button><p class="hint" style="margin:6px 0 0">Use this when someone joins late or leaves early</p><div class="ppl" hidden></div></div>
   <label style="margin-top:12px">Work done<input name="note" placeholder="e.g. Bearing housing cleaned, new 6310 C3 bearings fitted"></label>
-  <div class="row"><span></span><button class="btn g">Add to work log</button></div></form>
-  <section class="dsec"><h3>Status history</h3>${log.length?`<ul class="tl">${log.map(l=>`<li class="${l.status==='Completed'||l.status==='Closed'?'c':''}"><b>${esc(l.status)}${l.stage?' · '+esc(l.stage):''}</b><small>${fmtDT(l.at)}${l.by?' · by '+esc(l.by):''}</small>${l.note?`<p>${esc(l.note)}</p>`:''}${l.crew?`<p class="note">${l.crew.add&&l.crew.add.length?'Crew added: '+l.crew.add.map(s=>esc(sName(s))).join(', ')+'. ':''}${l.crew.rem&&l.crew.rem.length?'Crew released: '+l.crew.rem.map(s=>esc(sName(s))).join(', ')+'.':''}${!(l.crew.add||[]).length&&!(l.crew.rem||[]).length?'Crew unchanged.':''}</p>`:''}</li>`).join('')}</ul>`:'<p class="note">No updates yet.</p>'}
+  <div class="row"><button type="button" class="btn o" data-a="workCancel" hidden>Cancel</button><span></span><button class="btn g wsub">Add to work log</button></div></form>
+  <section class="dsec c-hist"><h3>Status history</h3>${log.length?`<ul class="tl">${log.map(l=>`<li class="${l.status==='Completed'||l.status==='Closed'?'c':''}"><b>${esc(l.status)}${l.stage?' · '+esc(l.stage):''}</b><small>${fmtDT(l.at)}${l.by?' · by '+esc(l.by):''}</small>${l.item?`<p><span class="wit">${esc(l.item)}</span>${l.itemNote?' '+esc(l.itemNote):''}</p>`:''}${l.note?`<p>${esc(l.note)}</p>`:''}${l.crew?`<p class="note">${l.crew.add&&l.crew.add.length?'Crew added: '+l.crew.add.map(s=>esc(sName(s))).join(', ')+'. ':''}${l.crew.rem&&l.crew.rem.length?'Crew released: '+l.crew.rem.map(s=>esc(sName(s))).join(', ')+'.':''}${!(l.crew.add||[]).length&&!(l.crew.rem||[]).length?'Crew unchanged.':''}</p>`:''}</li>`).join('')}</ul>`:'<p class="note">No updates yet.</p>'}
 </section>
-  <section class="dsec"><h3>Work log</h3>${(j.work||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Time</th><th class="num">Hrs</th><th class="num">OT</th><th>Workers</th><th>Work done</th><th></th></tr></thead><tbody>${(j.work||[]).map((x,i)=>({x,i})).sort((a,b)=>String(b.x.date).localeCompare(a.x.date)).map(({x,i})=>`<tr><td>${fmtD(x.date)}</td><td>${esc(x.from)}–${esc(x.to)}</td><td class="num">${esc(x.hrs)}</td><td class="num">${esc(x.ot)}</td><td>${(x.workers||[]).map(s=>esc(sName(s))).join(', ')}</td><td>${esc(x.note)}</td><td><button class="btn o sm" data-a="delWork" data-id="${esc(id)}" data-i="${i}" aria-label="Remove entry">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No work logged yet.</p>'}
+  <section class="dsec c-hist"><h3>Work log</h3>${(j.work||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Time</th><th class="num">Hrs</th><th class="num">OT</th><th>Workers</th><th>Work done</th><th></th></tr></thead><tbody>${(j.work||[]).map((x,i)=>({x,i})).sort((a,b)=>String(b.x.date).localeCompare(a.x.date)).map(({x,i})=>`<tr><td>${fmtD(x.date)}</td><td>${tLbl(x.from)} to ${tLbl(x.to)}</td><td class="num">${esc(x.hrs)}</td><td class="num">${esc(x.ot)}</td><td>${(x.workers||[]).map(s=>esc(sName(s))).join(', ')}</td><td>${esc(x.note)}</td><td class="wact"><button type="button" class="btn o sm" data-a="editWork" data-id="${esc(id)}" data-i="${i}">Edit</button><button type="button" class="btn o sm" data-a="delWork" data-id="${esc(id)}" data-i="${i}" aria-label="Remove entry">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No work logged yet.</p>'}
   </section>`)}
 
 function staffForm(id){buildCombos();const s=id?S.staff[id]:{};
@@ -1293,7 +1367,7 @@ const ACT={
  delJob:b=>{const id=b.dataset.id;if(!armed[id]){armed[id]=1;b.textContent='Tap again to delete';setTimeout(()=>delete armed[id],4000);return}del('jobs',id);closeD();toast('Job card deleted')},
  delStaff:b=>{const id=b.dataset.id;if(!armed[id]){armed[id]=1;b.textContent='Tap again to delete';setTimeout(()=>delete armed[id],4000);return}del('staff',id);closeD();toast('Staff removed')},
  delWork:b=>{const id=b.dataset.id;const k='w'+id+b.dataset.i;if(!armed[k]){armed[k]=1;b.textContent='Sure?';setTimeout(()=>delete armed[k],4000);return}const j=clone(S.jobs[id]);j.work.splice(+b.dataset.i,1);put('jobs',id,j);jobDetail(id)},
- copyJob:b=>{const j=S.jobs[b.dataset.id];const w=jobWork(j);copy([`JOB CARD ${j.no} — ${j.tag} (${j.eqType})`,`Unit: ${j.unit||'-'}  WO: ${j.wo||'-'}  Engineer: ${j.eng||'-'}`,`Work: ${j.workType}  Priority: ${j.priority||'Normal'}`,`Status: ${j.status} · ${curStage(j)}`,`Opened: ${fmtDT(j.createdAt)}${j.completedAt?'  Completed: '+fmtDT(j.completedAt):''}`,`Crew: ${(j.workers||[]).map(sName).join(', ')}`,`Work days: ${w.days}  Man-hours: ${w.mh}  OT man-hours: ${w.ot}`,'',j.desc||'','','Status history:',...(j.log||[]).map(l=>`- ${fmtDT(l.at)}: ${l.status}${l.stage?' / '+l.stage:''}${l.note?' — '+l.note:''}`)].join('\n'))},
+ copyJob:b=>{const j=S.jobs[b.dataset.id];const w=jobWork(j);copy([`JOB CARD ${j.no} — ${j.tag} (${j.eqType})`,`Unit: ${j.unit||'-'}  WO: ${j.wo||'-'}  Engineer: ${j.eng||'-'}`,`Work: ${j.workType}  Priority: ${j.priority||'Normal'}`,`Status: ${j.status} · ${curStage(j)}`,`Opened: ${fmtDT(j.createdAt)}${j.completedAt?'  Completed: '+fmtDT(j.completedAt):''}`,`Crew: ${(j.workers||[]).map(sName).join(', ')}`,`Work days: ${w.days}  Man-hours: ${w.mh}  OT man-hours: ${w.ot}`,'',j.desc||'','','Status history:',...(j.log||[]).map(l=>`- ${fmtDT(l.at)}: ${l.status}${l.stage?' / '+l.stage:''}${lNote(l)?' — '+lNote(l):''}`)].join('\n'))},
  copyStaff:()=>{const ms=monthStats(thisMonth());const ad=isAdmin();copy(tsv([['Emp ID','Name','Category','Trade','Phone','Joining date','Active','Present days (month)','OT hrs (month)'],...staffList(true).map(s=>{const o=ms[s.id]||{};return [s.emp,s.name,s.cat,s.trade,s.phone,s.doj,s.active===false?'No':'Yes',(o.P||0)+(o.H||0)/2,r2(o.ot||0)]})]))},
  copyMonth:()=>{const [y,mm]=attMonth.split('-').map(Number);const nd=new Date(y,mm,0).getDate();const ms=monthStats(attMonth);copy(tsv([['Name','Category',...Array.from({length:nd},(_,i)=>i+1),'P','Half','A','L','OT hrs'],...staffList().map(s=>{const o=ms[s.id]||{};return [s.name,s.cat,...Array.from({length:nd},(_,i)=>{const r=attOf(attMonth+'-'+p2(i+1))[s.id];return r?{P:'P',H:'½',A:'A',L:'L'}[r.s]:''}),o.P||0,o.H||0,o.A||0,o.L||0,r2(o.ot||0)]})]))},
  copyOT:()=>{const ms=monthStats(otMonth);const ad=isAdmin();copy(tsv([['Emp ID','Name','Category','OT days','OT hrs'],...staffList(true).filter(s=>ms[s.id]&&ms[s.id].ot>0).map(s=>{const o=ms[s.id];return [s.emp,s.name,s.cat,o.otd,r2(o.ot)]})]))}
@@ -1350,22 +1424,25 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     if(!j.createdAt)j.createdAt=nowLocal();if(!old&&!jfOn('workType'))j.workType=j.workType||'';
     if(!old){const n=Object.values(S.jobs).reduce((m,x)=>Math.max(m,+(String(x.no||'').split('-').pop())||0),0)+1;j.no='JC-'+p2(n).padStart(4,'0');j.log=[{status:'Open',stage:'Job opened',at:j.createdAt,note:'Job card opened',by}]}
     else if(j.log[0]&&j.log[0].stage==='Job opened')j.log[0].at=j.createdAt;
-    const fk=old?'e:'+id:'new';const pend=STG[fk]||[];delete STG[fk];put('jobs',id,j);toast(old?'Job card saved':'Job card '+j.no+' opened');jobDetail(id);if(pend.length)fQueue(id,pend);return}
-  if(f.id==='fStat'){const id=f.dataset.id;const j=clone(S.jobs[id]);const st=g('status'),at=g('at');j.log=j.log||[];j.log.push({status:st,stage:g('stage'),at,note:g('note'),by});j.log.sort((a,b)=>String(a.at).localeCompare(String(b.at)));j.status=st;
+    const fk=old?'e:'+id:'new';const pend=STG[fk]||[];delete STG[fk];put('jobs',id,j);toast(old?'Job card saved':'Job card '+j.no+' opened'+(pend.length?' · uploading '+pend.length+' file'+(pend.length>1?'s':''):''));if(old)jobDetail(id);else closeD();if(pend.length)fQueue(id,pend);return}
+  if(f.id==='fStat'){const id=f.dataset.id;const j=clone(S.jobs[id]);const st=g('status'),at=g('at');j.log=j.log||[];j.log.push({status:st,stage:g('stage'),at,note:g('note'),...(g('item')?{item:g('item'),itemNote:g('itemNote')}:{}),by});j.log.sort((a,b)=>String(a.at).localeCompare(String(b.at)));j.status=st;
     if(st==='Completed'||(st==='Closed'&&!j.completedAt))j.completedAt=at;else if(st!=='Closed')delete j.completedAt;
     put('jobs',id,j);toast('Status updated: '+st);jobDetail(id);return}
   if(f.id==='fWork'){const id=f.dataset.id;const j=clone(S.jobs[id]);const ws=fd.getAll('ww');if(!ws.length){toast('Pick at least one worker');return}
-    const hrs=span(g('from'),g('to'));const ot=g('ot')!==''?+g('ot'):otCalc(g('from'),g('to'));const date=g('date');
-    j.work=j.work||[];j.work.push({date,from:g('from'),to:g('to'),hrs,ot,workers:ws,note:g('note'),by});put('jobs',id,j);
-    /* carry the job's hours into attendance so overtime is paid */
+    const date=g('date'),F=g('from'),T=g('to');if(!F||!T){toast('Pick the start and finish time');return}
+    const per=!f.querySelector('.ppl').hidden;const grp={};for(const sid of ws){const a=per?(g('pf_'+sid)||F):F,b=per?(g('pt_'+sid)||T):T;(grp[a+'|'+b]=grp[a+'|'+b]||[]).push(sid)}
+    j.work=j.work||[];const ed=f.dataset.edit;if(ed!==undefined&&ed!==''&&j.work[+ed])j.work.splice(+ed,1);
     const doc=clone(S.att[date])||{r:{}};doc.r=doc.r||{};let ch=0;
-    const fM=tm(g('from')),tM=tm(g('to'))<fM?tm(g('to'))+1440:tm(g('to'));
-    for(const sid of ws){let r=doc.r[sid];if(r&&(r.s==='A'||r.s==='L'))continue;
-      if(!r){r=doc.r[sid]={s:'P',in:S.set.in,out:S.set.out,note:''};ch++}
-      const iM=r.in?tm(r.in):Infinity;let oM=r.out?tm(r.out):-1;if(r.out&&r.in&&oM<iM)oM+=1440;
-      if(fM<iM){r.in=g('from');ch++}if(tM>oM){r.out=g('to');ch++}}
-    if(ch){delete doc.sample;put('att',date,doc)}
-    toast(ch?'Work logged · attendance updated':'Work logged');jobDetail(id);return}
+    for(const k of Object.keys(grp)){const [a,b]=k.split('|'),who=grp[k];const hrs=span(a,b);const ot=g('ot')!==''?+g('ot'):otCalc(a,b);
+      j.work.push({date,from:a,to:b,hrs,ot,workers:who,note:g('note'),by});
+      /* carry the job's hours into attendance so overtime is paid */
+      const fM=tm(a),tM=tm(b)<fM?tm(b)+1440:tm(b);
+      for(const sid of who){let r=doc.r[sid];if(r&&(r.s==='A'||r.s==='L'))continue;
+        if(!r){r=doc.r[sid]={s:'P',in:S.set.in,out:S.set.out,note:''};ch++}
+        const iM=r.in?tm(r.in):Infinity;let oM=r.out?tm(r.out):-1;if(r.out&&r.in&&oM<iM)oM+=1440;
+        if(fM<iM){r.in=a;ch++}if(tM>oM){r.out=b;ch++}}}
+    put('jobs',id,j);if(ch){delete doc.sample;put('att',date,doc)}
+    toast((ed!==undefined&&ed!==''?'Work log entry saved':'Work logged')+(ch?' · attendance updated':''));jobDetail(id);return}
   if(f.id==='fStaff'){const id=f.dataset.id||'s'+uid();const old=S.staff[id]?clone(S.staff[id]):{};delete old.sample;delete old.wage;
     put('staff',id,{...old,name:g('name'),emp:g('emp'),cat:g('cat'),trade:g('trade'),phone:g('phone'),doj:g('doj'),active:g('active')==='1'});closeD();toast('Staff saved');return}
   if(f.id==='fSet'&&isAdmin()){if(local){const u=g('sheet');if(u!==sheetUrl){sheetUrl=u;try{u?localStorage.setItem(SUK,u):localStorage.removeItem(SUK)}catch(_){}syncState='';if(u){syncUI();pull(true).then(()=>{if(syncState==='ok')toast('Connected to the Google Sheet')})}else{syncUI();banner('Records are kept in this browser only.')}}}putSet({...S.set,company:g('company'),tagline:g('tagline'),in:g('in')||'08:00',out:g('out')||'16:30',brk:+g('brk')||0,otFrom:g('otFrom')||g('out')||'16:30',otRound:g('otRound')||'exact',jf:Object.fromEntries(JF.map(([k])=>[k,fd.get('jf_'+k)==='on'])),v:2});closeD();toast('Settings saved')}
@@ -1420,7 +1497,18 @@ function fShowStg(x){const nm=esc(x.name);let b;
   fViewer(x.name+' · not uploaded yet',b)}
 function fShowUp(f){const id=encodeURIComponent(f.id);fViewer(f.name,`<iframe src="https://drive.google.com/file/d/${id}/preview" title="${esc(f.name)}" allow="autoplay"></iframe>`,`<a class="btn o sm" href="https://drive.google.com/uc?export=download&id=${id}" target="_blank" rel="noopener">Download</a><a class="btn o sm" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">Open in Drive</a>`)}
 Object.assign(ACT,{
- useShift:b=>{const f=b.closest('form');setTime(f.querySelector('select[name=from]'),S.set.in);setTime(f.querySelector('select[name=to]'),S.set.out)},
+ useShift:b=>{const f=b.closest('form');setTime(f.querySelector('.tval[name=from]'),S.set.in);setTime(f.querySelector('.tval[name=to]'),S.set.out)},
+ jfClear:b=>{const st=STG.new||[];st.forEach(x=>x.url&&URL.revokeObjectURL(x.url));delete STG.new;jobForm();toast('Fields cleared');const t=document.querySelector('#fJob input:not([type=hidden])');t&&t.focus()},
+ ppToggle:b=>{const f=b.closest('form'),box=f.querySelector('.ppl');box.hidden=!box.hidden;b.textContent=box.hidden?'Different times for some people':'Same time for everyone';b.setAttribute('aria-expanded',String(!box.hidden));ppDraw(f)},
+ wiAdd:b=>{const w=b.closest('.wiw');w.querySelector('.winew').hidden=false;w.querySelector('.winew input').focus()},
+ wiCancel:b=>{const n=b.closest('.winew');n.hidden=true;n.querySelector('input').value=''},
+ wiSave:b=>{const n=b.closest('.winew'),v=n.querySelector('input').value.trim();if(!v)return;const L=wItems();if(!L.some(x=>x.toLowerCase()===v.toLowerCase()))putSet({...S.set,items:[...(S.set.items||WI_DEF),v]});const sel=b.closest('.wiw').querySelector('select');if(![...sel.options].some(o=>o.value.toLowerCase()===v.toLowerCase()))sel.add(new Option(v,v));sel.value=[...sel.options].find(o=>o.value.toLowerCase()===v.toLowerCase()).value;sel.dispatchEvent(new Event('change',{bubbles:true}));n.hidden=true;n.querySelector('input').value=''},
+ editWork:b=>{const id=b.dataset.id,i=+b.dataset.i,x=(S.jobs[id].work||[])[i];const f=$('#fWork');if(!x||!f)return;f.dataset.edit=i;
+   f.date.value=x.date;setTime(f.querySelector('.tval[name=from]'),x.from);setTime(f.querySelector('.tval[name=to]'),x.to);f.ot.value=x.ot===otCalc(x.from,x.to)?'':x.ot;f.note.value=x.note||'';
+   const w=f.querySelector('.ckw');w.querySelectorAll('.ck input').forEach(c=>c.checked=(x.workers||[]).includes(c.value));ckSync(w);
+   const box=f.querySelector('.ppl');if(!box.hidden)f.querySelector('[data-a=ppToggle]').click();
+   f.querySelector('.wh').textContent='Edit work log entry';f.querySelector('.wsub').textContent='Save changes';f.querySelector('[data-a=workCancel]').hidden=false;f.classList.add('editing');f.scrollIntoView({behavior:'smooth',block:'start'})},
+ workCancel:b=>jobDetail(b.closest('form').dataset.id),
  fView:b=>{const x=(STG[b.dataset.fk]||[])[+b.dataset.i];if(x)fShowStg(x)},
  fRen:b=>{const k=b.dataset.fk,x=(STG[k]||[])[+b.dataset.i];if(!x)return;if(x.ren){const inp=b.closest('li').querySelector('.frn');if(inp)return fRenSave(inp)}x.ren=true;fRefresh(k);const inp=document.querySelector(`.fbox[data-fk="${CSS.escape(k)}"] .frn`);if(inp){inp.focus();const d=inp.value.lastIndexOf('.');inp.setSelectionRange(0,d>0?d:inp.value.length)}},
  fRm:b=>{const k=b.dataset.fk,a=STG[k]||[],x=a[+b.dataset.i];if(!x)return;if(x.url)URL.revokeObjectURL(x.url);a.splice(+b.dataset.i,1);fRefresh(k)},
