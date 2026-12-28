@@ -70,7 +70,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.14.1</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
+      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.14.2</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
       <p id="coSub" hidden></p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set mode" data-a="modeToggle" id="modeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="set" data-a="settings" id="setBtn" aria-label="Settings"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg><span class="lbl">Settings</span></button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -756,7 +756,7 @@ nav a{flex:none}
 
 <script>
 {
-const APP_VERSION='1.14.1'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.14.2'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -1232,9 +1232,9 @@ const REP={
    rows:filtJobs().map(j=>{const w=jobWork(j),l=lastLog(j);return [j.no,fmtDT(j.createdAt),j.tag||'',j.eqType||'',j.unit||'',j.workType||'',j.priority||'Normal',j.wo||'',j.eng||'',(j.workers||[]).map(sName).join(', '),curStage(j),j.status,l?fmtDT(l.at):'',j.completedAt?fmtDT(j.completedAt):'',(j.completedAt?dayN(j.createdAt,j.completedAt):dayN(j.createdAt||today(),today()))+1,w.days,w.mh,w.ot]})}]}},
  job(id){const j=S.jobs[id];const w=jobWork(j);
   return {file:j.no+'-'+(j.tag||'job'),title:'Job card '+j.no,sub:[j.tag,j.eqType,j.workType,'Status: '+j.status+' · '+curStage(j)].filter(Boolean).join(' · '),orient:'p',tables:[
-   {name:'Job details',head:['Field','Details'],rows:[['Job card no.',j.no],['Equipment tag',j.tag||''],['Equipment type',j.eqType||''],['Unit / location',j.unit||''],['Work type',j.workType||''],['Priority',j.priority||'Normal'],['HPCL WO / permit',j.wo||''],['Job engineer',j.eng||''],['Status',j.status+' · '+curStage(j)],['Opened',fmtDT(j.createdAt)],['Target',j.target?fmtD(j.target):''],['Completed',j.completedAt?fmtDT(j.completedAt):''],['Work time',(j.from||'')+' – '+(j.to||'')],['Estimated days',j.estDays||''],['Work days logged',w.days],['Man-hours',w.mh],['OT man-hours',w.ot],['Crew',(j.workers||[]).map(s=>sName(s)+' ('+(S.staff[s]?.cat||'')+')').join(', ')],['Description',j.desc||'']]},
+   {name:'Job details',pdfPairs:true,pdfWide:['Crew','Description','Status'],head:['Field','Details'],rows:[['Job card no.',j.no],['Equipment tag',j.tag||''],['Equipment type',j.eqType||''],['Unit / location',j.unit||''],['Work type',j.workType||''],['Priority',j.priority||'Normal'],['HPCL WO / permit',j.wo||''],['Job engineer',j.eng||''],['Status',j.status+' · '+curStage(j)],['Opened',fmtDT(j.createdAt)],['Target',j.target?fmtD(j.target):''],['Completed',j.completedAt?fmtDT(j.completedAt):''],['Work time',j.from||j.to?(tLbl(j.from)||'—')+' to '+(tLbl(j.to)||'—'):''],['Estimated days',j.estDays||''],['Work days logged',w.days],['Man-hours',w.mh],['OT man-hours',w.ot],['Crew',(j.workers||[]).map(s=>sName(s)+' ('+(S.staff[s]?.cat||'')+')').join(', ')],['Description',j.desc||'']]},
    {name:'Status history',head:['Date & time','Status','Stage','Remarks','By'],rows:(j.log||[]).map(l=>[fmtDT(l.at),l.status,l.stage||'',[lNote(l),l.crew&&crewTxt(l.crew)].filter(Boolean).join(' — '),l.by||''])},
-   {name:'Work log',head:['Date','From','To','Hours','OT hrs','Workers','Work done'],rows:(j.work||[]).slice().sort((a,b)=>String(a.date).localeCompare(b.date)).map(x=>[fmtD(x.date),x.from,x.to,x.hrs,x.ot,(x.workers||[]).map(sName).join(', '),wNote(x)])}]}},
+   {name:'Work log',head:['Date','From','To','Hours','OT hrs','Workers','Work done'],rows:(j.work||[]).slice().sort((a,b)=>String(a.date).localeCompare(b.date)).map(x=>[fmtD(x.date),tLbl(x.from),tLbl(x.to),x.hrs,x.ot,(x.workers||[]).map(sName).join(', '),wNote(x)])}]}},
  staff(){const ad=isAdmin(),ms=monthStats(thisMonth()),f=F.staff;
   return {file:'Staff-list',title:'Staff list',sub:[f.cat==='All'?'All categories':f.cat,f.tr,f.act==='1'?'Active':f.act==='0'?'Inactive':'Active and inactive',f.q&&'Search: '+f.q].filter(Boolean).join(' · ')+' · present days and OT for '+MON[new Date().getMonth()]+' '+new Date().getFullYear(),orient:'l',tables:[{name:'Staff',head:['Emp ID','Name','Category','Trade','Phone','Joining date','Status','Present days','OT hrs'],
    rows:filtStaff().map(s=>{const o=ms[s.id]||{};return [s.emp||'',s.name,s.cat,s.trade||'',s.phone||'',s.doj?fmtD(s.doj):'',s.active===false?'Inactive':'Active',(o.P||0)+(o.H||0)/2,r2(o.ot||0)]})}]}},
@@ -1262,17 +1262,25 @@ async function toXlsx(R){await lib('xlsx');const X=window.XLSX;const wb=X.utils.
     let nm=String(t.name).replace(/[\\\/?*\[\]:]/g,'').slice(0,31)||'Sheet';while(used.has(nm))nm=nm.slice(0,28)+'-'+used.size;used.add(nm);X.utils.book_append_sheet(wb,ws,nm)}
   return new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 const pdfTxt=s=>String(s??'').replace(/₹/g,'Rs ').replace(/[^\x00-\xFF–—‘’“”•…]/g,'');
+function pdfBrand(){const t=(S.set.theme&&S.set.theme.tc)||'#7b1e2b';const m=/^#?([0-9a-f]{6})$/i.exec(t.trim());const n=m?parseInt(m[1],16):0x7b1e2b;const c=[n>>16&255,n>>8&255,n&255];const mix=(k)=>c.map(v=>Math.round(v*k+255*(1-k)));return {c,line:mix(.16),alt:mix(.05),lab:mix(.09),stripe:mix(.45)}}
 async function toPdf(R){await lib('jspdf');await lib('at');const {jsPDF}=window.jspdf;
   const doc=new jsPDF({orientation:R.orient==='l'?'landscape':'portrait',unit:'pt',format:'a4'});
   const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),co=pdfTxt(S.set.company||'Rotary works job tracker');
-  const head=()=>{doc.setFillColor(123,30,43);doc.rect(0,0,W,50,'F');doc.setFillColor(242,183,5);doc.rect(0,50,W,4,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(pdfTxt(R.title),28,23);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(co+' · HPCL Visakh Refinery',28,39);doc.text('Generated '+pdfTxt(fmtDT(nowLocal())),W-28,39,{align:'right'})};
+  const B=pdfBrand();const head=()=>{doc.setFillColor(...B.c);doc.rect(0,0,W,50,'F');doc.setFillColor(...B.stripe);doc.rect(0,50,W,3,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(pdfTxt(R.title),28,23);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(co+' · HPCL Visakh Refinery',28,39);doc.text('Generated '+pdfTxt(fmtDT(nowLocal())),W-28,39,{align:'right'})};
   head();doc.setTextColor(60,40,45);doc.setFontSize(9.5);const sl=doc.splitTextToSize(pdfTxt(R.sub),W-56);doc.text(sl,28,74);let y=74+sl.length*12+4;
   for(const t of R.tables){const keep=t.head.map((h,i)=>i).filter(i=>!(t.pdfSkip||[]).includes(i)&&(t.keepAll||!t.rows.length||t.rows.some(r=>r[i]!==''&&r[i]!=null)));const pick=r=>keep.map(i=>pdfTxt(r[i]));
     if(y>H-90){doc.addPage();head();y=74}
-    if(R.tables.length>1){doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(123,30,43);doc.text(pdfTxt(t.name),28,y+6);y+=14}
+    if(R.tables.length>1){doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...B.c);doc.text(pdfTxt(t.name),28,y+6);y+=14}
+    if(t.pdfPairs){const rows=t.rows.filter(r=>r[1]!==''&&r[1]!=null),wide=rows.filter(r=>(t.pdfWide||[]).includes(r[0])),nar=rows.filter(r=>!(t.pdfWide||[]).includes(r[0]));const body=[];
+      for(let i=0;i<nar.length;i+=2){const a=nar[i],b=nar[i+1];body.push([pdfTxt(a[0]),pdfTxt(a[1]),b?pdfTxt(b[0]):'',b?pdfTxt(b[1]):''])}
+      for(const r of wide)body.push([pdfTxt(r[0]),{content:pdfTxt(r[1]),colSpan:3}]);
+      const half=(W-56)/2,lw=Math.round(half*.42);
+      doc.autoTable({body,startY:y,margin:{top:66,left:28,right:28,bottom:34},theme:'grid',styles:{font:'helvetica',fontSize:9,cellPadding:5,lineColor:B.line,lineWidth:.5,textColor:[34,19,26],overflow:'linebreak',valign:'middle'},
+        columnStyles:{0:{cellWidth:lw,fillColor:B.lab,textColor:[90,70,75],fontStyle:'bold'},1:{cellWidth:half-lw},2:{cellWidth:lw,fillColor:B.lab,textColor:[90,70,75],fontStyle:'bold'},3:{cellWidth:half-lw}},didDrawPage:()=>head()});
+      y=doc.lastAutoTable.finalY+24;continue}
     doc.autoTable({head:[pick(t.head)],body:t.rows.length?t.rows.map(pick):[[{content:'No records',colSpan:keep.length}]],foot:t.foot&&t.rows.length?[pick(t.foot)]:undefined,showFoot:'lastPage',startY:y,margin:{top:66,left:28,right:28,bottom:34},theme:'grid',
-      styles:{font:'helvetica',fontSize:R.small?6.5:(keep.length>10?7.5:9),cellPadding:R.small?2.5:4,lineColor:[236,220,223],lineWidth:.5,textColor:[34,19,26],overflow:'linebreak',halign:R.small?'center':'left'},
-      headStyles:{fillColor:[123,30,43],textColor:255,fontStyle:'bold'},footStyles:{fillColor:[242,183,5],textColor:[43,26,0],fontStyle:'bold'},alternateRowStyles:{fillColor:[251,246,246]},
+      styles:{font:'helvetica',fontSize:R.small?6.5:(keep.length>10?7.5:9),cellPadding:R.small?2.5:4,lineColor:B.line,lineWidth:.5,textColor:[34,19,26],overflow:'linebreak',halign:R.small?'center':'left'},
+      headStyles:{fillColor:B.c,textColor:255,fontStyle:'bold'},footStyles:{fillColor:B.lab,textColor:[34,19,26],fontStyle:'bold'},alternateRowStyles:{fillColor:B.alt},
       columnStyles:R.small?{0:{halign:'left',cellWidth:90},1:{halign:'left',cellWidth:56}}:{},didDrawPage:()=>head()});
     y=doc.lastAutoTable.finalY+24}
   const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,100,105);doc.text('Page '+i+' of '+n,W-28,H-16,{align:'right'});doc.text(co,28,H-16)}
