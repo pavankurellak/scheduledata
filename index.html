@@ -70,7 +70,7 @@ nav a:focus-visible{outline:2px solid var(--yel);outline-offset:-4px}
   </svg>
   <div class="in">
     <div>
-      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.12.0</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
+      <h1><span id="coTitle">Rotary works job tracker</span> <span class="ver" id="ver" title="App version">v1.12.1</span><button class="upchk" data-a="checkUpd" title="Check for a newer version">Check for update</button></h1>
       <p id="coSub" hidden></p>
     </div>
     <div class="who" id="who" hidden><span id="sync" class="sync" hidden></span><span id="whoName"></span><button class="set mode" data-a="modeToggle" id="modeBtn" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button><button class="set" data-a="settings" id="setBtn" aria-label="Settings"><svg viewBox="-56 -56 112 112" aria-hidden="true"><use href="#gear" fill="currentColor" style="--hole:#fff"/></svg><span class="lbl">Settings</span></button><button class="set out" data-a="logout" id="outBtn">Sign out</button></div>
@@ -401,7 +401,7 @@ dialog{overscroll-behavior:contain}
 .dsec.hold{--sc:var(--yel)}
 .fend{margin:16px 0 0;padding:12px 0}
 /* work item, per-person times, work log actions */
-.wiw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wiw select{flex:1 1 200px;width:auto}.winew{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}.winew input{flex:1 1 200px;width:auto}
+.wiw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wiw select{flex:1 1 100%;width:100%}.winew{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}.winew input{flex:1 1 200px;width:auto}
 .widet{margin-bottom:12px}
 .wit{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,#2f6f9f 14%,var(--card));color:var(--ink);margin-right:6px}
 .pp{margin:12px 0}.ppl{margin-top:10px;display:grid;gap:6px}
@@ -703,7 +703,7 @@ nav a{flex:none}
 
 <script>
 {
-const APP_VERSION='1.12.0'; /* raise this number on every release; keep version.json the same */
+const APP_VERSION='1.12.1'; /* raise this number on every release; keep version.json the same */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
@@ -758,7 +758,7 @@ function sView(c,id,o){const st=x=>S.staff[x]||{};
   if(c==='staff')return {main:[id,o.emp||'',o.name||'',o.cat||'',o.trade||'',o.phone||'',o.doj||'',o.active===false?'Inactive':'Active']};
   if(c==='jobs')return {main:[id,o.no||'',fmtDT(o.createdAt),o.tag||'',o.eqType||'',o.unit||'',o.workType||'',o.priority||'Normal',o.wo||'',o.eng||'',(o.workers||[]).map(sName).join(', '),curStage(o),o.status||'',o.completedAt?fmtDT(o.completedAt):'',o.target||''],
     log:(o.log||[]).map(l=>[id,o.no||'',o.tag||'',fmtDT(l.at),l.status||'',l.stage||'',[lNote(l),l.crew&&crewTxt(l.crew)].filter(Boolean).join(' — '),l.by||'']),
-    work:(o.work||[]).map(w=>[id,o.no||'',o.tag||'',w.date||'',w.from||'',w.to||'',String(w.hrs??''),String(w.ot??''),(w.workers||[]).map(sName).join(', '),w.note||''])};
+    work:(o.work||[]).map(w=>[id,o.no||'',o.tag||'',w.date||'',w.from||'',w.to||'',String(w.hrs??''),String(w.ot??''),(w.workers||[]).map(sName).join(', '),wNote(w)])};
   if(c==='att'){const L={P:'Present',H:'Half day',A:'Absent',L:'Leave'};return {rows:Object.entries(o.r||{}).map(([sid,x])=>[id,sid,st(sid).emp||'',st(sid).name||'',st(sid).cat||'',L[x.s]||'',x.in||'',x.out||'',String(worked(x)),String(otOf(x)),x.note||'',JSON.stringify(x)])}}
   return {}}
 function enqueue(op){if(!useSheet())return;outbox=outbox.filter(x=>!(x.c===op.c&&x.id===op.id));outbox.push(op);saveOB();clearTimeout(enqueue.t);enqueue.t=setTimeout(flush,700);syncUI()}
@@ -821,6 +821,8 @@ const lastLog=j=>(j.log||[])[(j.log||[]).length-1];
 function pct(j){if(j.status==='Completed'||j.status==='Closed')return 100;let i=0;for(const l of j.log||[])i=Math.max(i,STAGES.indexOf(l.stage));return Math.round((i+1)/STAGES.length*100)}
 function curStage(j){const l=[...(j.log||[])].reverse().find(x=>x.stage);return l?l.stage:'—'}
 const WI_DEF=['Bearings','Alignment','Other'];const wItems=()=>[...(S.set.items||WI_DEF)];
+const wNote=x=>[x.item?(x.item+(x.itemNote?': '+x.itemNote:'')):'',x.note].filter(Boolean).join(' — ');
+const wiOpts=v=>`<option value="">None</option>${opts(wItems(),v)}<option value="__new">+ Add new item…</option>`;
 const lNote=l=>[l.item?(l.item+(l.itemNote?': '+l.itemNote:'')):'',l.note].filter(Boolean).join(' — ');
 function jobWork(j){const w=j.work||[];const days=new Set(w.map(x=>x.date));let mh=0,ot=0;for(const x of w){const n=(x.workers||[]).length;mh+=(+x.hrs||0)*n;ot+=(+x.ot||0)*n}return {days:days.size,mh:r2(mh),ot:r2(ot)}}
 const pill=s=>`<span class="pill s-${slug(s)}">${esc(s)}</span>`;
@@ -1147,7 +1149,7 @@ function ppDraw(f){const box=f.querySelector('.ppl');if(!box||box.hidden)return;
 
 
 /* work item → details field */
-document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-wi]')){const f=t.closest('form'),d=f.querySelector('.widet');d.hidden=!t.value;d.querySelector('.wil').textContent=t.value?'Details for '+t.value:'Details';if(t.value)d.querySelector('input').focus()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-wi]')){const f=t.closest('form'),d=f.querySelector('.widet');const nw=t.closest('.wiw').querySelector('.winew');if(t.value==='__new'){nw.hidden=false;d.hidden=true;nw.querySelector('input').focus();return}nw.hidden=true;d.hidden=!t.value;d.querySelector('.wil').textContent=t.value?'Details for '+t.value:'Details';if(t.value)d.querySelector('input').focus()}});
 /* Enter in a field never submits a form by accident */
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const t=e.target;if(!t.matches||!t.matches('form input:not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]),form select'))return;
   if(t.closest('.winew')){e.preventDefault();const b=t.closest('.winew').querySelector('[data-a=wiSave]');b&&b.click();return}
@@ -1167,7 +1169,7 @@ const REP={
   return {file:j.no+'-'+(j.tag||'job'),title:'Job card '+j.no,sub:[j.tag,j.eqType,j.workType,'Status: '+j.status+' · '+curStage(j)].filter(Boolean).join(' · '),orient:'p',tables:[
    {name:'Job details',head:['Field','Details'],rows:[['Job card no.',j.no],['Equipment tag',j.tag||''],['Equipment type',j.eqType||''],['Unit / location',j.unit||''],['Work type',j.workType||''],['Priority',j.priority||'Normal'],['HPCL WO / permit',j.wo||''],['Job engineer',j.eng||''],['Status',j.status+' · '+curStage(j)],['Opened',fmtDT(j.createdAt)],['Target',j.target?fmtD(j.target):''],['Completed',j.completedAt?fmtDT(j.completedAt):''],['Work time',(j.from||'')+' – '+(j.to||'')],['Estimated days',j.estDays||''],['Work days logged',w.days],['Man-hours',w.mh],['OT man-hours',w.ot],['Crew',(j.workers||[]).map(s=>sName(s)+' ('+(S.staff[s]?.cat||'')+')').join(', ')],['Description',j.desc||'']]},
    {name:'Status history',head:['Date & time','Status','Stage','Remarks','By'],rows:(j.log||[]).map(l=>[fmtDT(l.at),l.status,l.stage||'',[lNote(l),l.crew&&crewTxt(l.crew)].filter(Boolean).join(' — '),l.by||''])},
-   {name:'Work log',head:['Date','From','To','Hours','OT hrs','Workers','Work done'],rows:(j.work||[]).slice().sort((a,b)=>String(a.date).localeCompare(b.date)).map(x=>[fmtD(x.date),x.from,x.to,x.hrs,x.ot,(x.workers||[]).map(sName).join(', '),x.note||''])}]}},
+   {name:'Work log',head:['Date','From','To','Hours','OT hrs','Workers','Work done'],rows:(j.work||[]).slice().sort((a,b)=>String(a.date).localeCompare(b.date)).map(x=>[fmtD(x.date),x.from,x.to,x.hrs,x.ot,(x.workers||[]).map(sName).join(', '),wNote(x)])}]}},
  staff(){const ad=isAdmin(),ms=monthStats(thisMonth()),f=F.staff;
   return {file:'Staff-list',title:'Staff list',sub:[f.cat==='All'?'All categories':f.cat,f.tr,f.act==='1'?'Active':f.act==='0'?'Inactive':'Active and inactive',f.q&&'Search: '+f.q].filter(Boolean).join(' · ')+' · present days and OT for '+MON[new Date().getMonth()]+' '+new Date().getFullYear(),orient:'l',tables:[{name:'Staff',head:['Emp ID','Name','Category','Trade','Phone','Joining date','Status','Present days','OT hrs'],
    rows:filtStaff().map(s=>{const o=ms[s.id]||{};return [s.emp||'',s.name,s.cat,s.trade||'',s.phone||'',s.doj?fmtD(s.doj):'',s.active===false?'Inactive':'Active',(o.P||0)+(o.H||0)/2,r2(o.ot||0)]})}]}},
@@ -1253,8 +1255,6 @@ function jobDetail(id){const j=S.jobs[id];if(!j){closeD();return}const w=jobWork
   ${j.status==='On Hold'?`<form id="fResume" data-id="${esc(id)}" class="dsec hold"><h3>This job is on hold</h3><p class="hint">Tick the crew who will work when the job restarts. Anyone not ticked is released.</p>${workerPick(j.workers||[],'rw')}<div class="fg" style="margin-top:12px"><div class="lbl"><span>When</span>${dtp('at',nowLocal())}</div><label>Remarks <i class="opt">optional</i><input name="note" placeholder="e.g. Spares received, work restarted"></label></div><div class="row"><button class="btn o" name="act" value="crew">Save crew, stay on hold</button><button class="btn g" name="act" value="resume">Resume job</button></div></form>`:''}
   <form id="fStat" data-id="${esc(id)}" class="dsec c-stat"><h3>Update status</h3><p class="hint">Move the job to its next stage. Each update is saved with its date and time.</p>
   <div class="fg"><label>Status<select name="status">${opts(STAT,j.status)}</select></label><label>Stage<select name="stage">${opts(STAGES,curStage(j))}</select></label></div>
-  <div class="lbl"><span>Work item <i class="opt">optional</i></span><div class="wiw"><select name="item" data-wi aria-label="Work item"><option value="">None</option>${opts(wItems(),'')}</select><button type="button" class="btn o sm" data-a="wiAdd">+ Add new</button><span class="winew" hidden><input placeholder="New item, e.g. Mechanical seal" aria-label="New work item"><button type="button" class="btn sm" data-a="wiSave">Add</button><button type="button" class="btn o sm" data-a="wiCancel">Cancel</button></span></div></div>
-  <label class="widet" hidden><span class="wil">Details</span><input name="itemNote" placeholder="e.g. 6310 C3 bearings replaced both ends"></label>
   <div class="lbl"><span>When</span>${dtp('at',nowLocal())}</div>
   <label>Remarks <i class="opt">optional</i><textarea name="note" rows="2" placeholder="e.g. Casing opened, impeller wear ring clearance 0.9 mm, needs replacement"></textarea></label>
   <div class="row"><span></span><button class="btn">Save status</button></div></form>
@@ -1264,10 +1264,12 @@ function jobDetail(id){const j=S.jobs[id];if(!j){closeD();return}const w=jobWork
   <div class="lbl"><span>Who worked</span></div>${workerPick(j.workers||[],'ww')}
   <div class="pp"><button type="button" class="btn o sm" data-a="ppToggle" aria-expanded="false">Different times for some people</button><p class="hint" style="margin:6px 0 0">Use this when someone joins late or leaves early</p><div class="ppl" hidden></div></div>
   <label style="margin-top:12px">Work done<input name="note" placeholder="e.g. Bearing housing cleaned, new 6310 C3 bearings fitted"></label>
+  <div class="lbl"><span>Work item <i class="opt">optional</i></span><div class="wiw"><select name="item" data-wi aria-label="Work item">${wiOpts('')}</select><span class="winew" hidden><input placeholder="New item, e.g. Mechanical seal" aria-label="New work item"><button type="button" class="btn sm" data-a="wiSave">Add</button><button type="button" class="btn o sm" data-a="wiCancel">Cancel</button></span></div></div>
+  <label class="widet" hidden><span class="wil">Details</span><input name="itemNote" placeholder="e.g. 6310 C3 bearings replaced both ends"></label>
   <div class="row"><button type="button" class="btn o" data-a="workCancel" hidden>Cancel</button><span></span><button class="btn g wsub">Add to work log</button></div></form>
   <section class="dsec c-hist"><h3>Status history</h3>${log.length?`<ul class="tl">${log.map(l=>`<li class="${l.status==='Completed'||l.status==='Closed'?'c':''}"><b>${esc(l.status)}${l.stage?' · '+esc(l.stage):''}</b><small>${fmtDT(l.at)}${l.by?' · by '+esc(l.by):''}</small>${l.item?`<p><span class="wit">${esc(l.item)}</span>${l.itemNote?' '+esc(l.itemNote):''}</p>`:''}${l.note?`<p>${esc(l.note)}</p>`:''}${l.crew?`<p class="note">${l.crew.add&&l.crew.add.length?'Crew added: '+l.crew.add.map(s=>esc(sName(s))).join(', ')+'. ':''}${l.crew.rem&&l.crew.rem.length?'Crew released: '+l.crew.rem.map(s=>esc(sName(s))).join(', ')+'.':''}${!(l.crew.add||[]).length&&!(l.crew.rem||[]).length?'Crew unchanged.':''}</p>`:''}</li>`).join('')}</ul>`:'<p class="note">No updates yet.</p>'}
 </section>
-  <section class="dsec c-hist"><h3>Work log</h3>${(j.work||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Time</th><th class="num">Hrs</th><th class="num">OT</th><th>Workers</th><th>Work done</th><th></th></tr></thead><tbody>${(j.work||[]).map((x,i)=>({x,i})).sort((a,b)=>String(b.x.date).localeCompare(a.x.date)).map(({x,i})=>`<tr><td>${fmtD(x.date)}</td><td>${tLbl(x.from)} to ${tLbl(x.to)}</td><td class="num">${esc(x.hrs)}</td><td class="num">${esc(x.ot)}</td><td>${(x.workers||[]).map(s=>esc(sName(s))).join(', ')}</td><td>${esc(x.note)}</td><td class="wact"><button type="button" class="btn o sm" data-a="editWork" data-id="${esc(id)}" data-i="${i}">Edit</button><button type="button" class="btn o sm" data-a="delWork" data-id="${esc(id)}" data-i="${i}" aria-label="Remove entry">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No work logged yet.</p>'}
+  <section class="dsec c-hist"><h3>Work log</h3>${(j.work||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Time</th><th class="num">Hrs</th><th class="num">OT</th><th>Workers</th><th>Work done</th><th></th></tr></thead><tbody>${(j.work||[]).map((x,i)=>({x,i})).sort((a,b)=>String(b.x.date).localeCompare(a.x.date)).map(({x,i})=>`<tr><td>${fmtD(x.date)}</td><td>${tLbl(x.from)} to ${tLbl(x.to)}</td><td class="num">${esc(x.hrs)}</td><td class="num">${esc(x.ot)}</td><td>${(x.workers||[]).map(s=>esc(sName(s))).join(', ')}</td><td>${x.item?`<span class="wit">${esc(x.item)}</span>${x.itemNote?esc(x.itemNote)+'<br>':''}`:''}${esc(x.note)}</td><td class="wact"><button type="button" class="btn o sm" data-a="editWork" data-id="${esc(id)}" data-i="${i}">Edit</button><button type="button" class="btn o sm" data-a="delWork" data-id="${esc(id)}" data-i="${i}" aria-label="Remove entry">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No work logged yet.</p>'}
   </section>`)}
 
 function staffForm(id){buildCombos();const s=id?S.staff[id]:{};
@@ -1425,7 +1427,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     if(!old){const n=Object.values(S.jobs).reduce((m,x)=>Math.max(m,+(String(x.no||'').split('-').pop())||0),0)+1;j.no='JC-'+p2(n).padStart(4,'0');j.log=[{status:'Open',stage:'Job opened',at:j.createdAt,note:'Job card opened',by}]}
     else if(j.log[0]&&j.log[0].stage==='Job opened')j.log[0].at=j.createdAt;
     const fk=old?'e:'+id:'new';const pend=STG[fk]||[];delete STG[fk];put('jobs',id,j);toast(old?'Job card saved':'Job card '+j.no+' opened'+(pend.length?' · uploading '+pend.length+' file'+(pend.length>1?'s':''):''));if(old)jobDetail(id);else closeD();if(pend.length)fQueue(id,pend);return}
-  if(f.id==='fStat'){const id=f.dataset.id;const j=clone(S.jobs[id]);const st=g('status'),at=g('at');j.log=j.log||[];j.log.push({status:st,stage:g('stage'),at,note:g('note'),...(g('item')?{item:g('item'),itemNote:g('itemNote')}:{}),by});j.log.sort((a,b)=>String(a.at).localeCompare(String(b.at)));j.status=st;
+  if(f.id==='fStat'){const id=f.dataset.id;const j=clone(S.jobs[id]);const st=g('status'),at=g('at');j.log=j.log||[];j.log.push({status:st,stage:g('stage'),at,note:g('note'),by});j.log.sort((a,b)=>String(a.at).localeCompare(String(b.at)));j.status=st;
     if(st==='Completed'||(st==='Closed'&&!j.completedAt))j.completedAt=at;else if(st!=='Closed')delete j.completedAt;
     put('jobs',id,j);toast('Status updated: '+st);jobDetail(id);return}
   if(f.id==='fWork'){const id=f.dataset.id;const j=clone(S.jobs[id]);const ws=fd.getAll('ww');if(!ws.length){toast('Pick at least one worker');return}
@@ -1434,7 +1436,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     j.work=j.work||[];const ed=f.dataset.edit;if(ed!==undefined&&ed!==''&&j.work[+ed])j.work.splice(+ed,1);
     const doc=clone(S.att[date])||{r:{}};doc.r=doc.r||{};let ch=0;
     for(const k of Object.keys(grp)){const [a,b]=k.split('|'),who=grp[k];const hrs=span(a,b);const ot=g('ot')!==''?+g('ot'):otCalc(a,b);
-      j.work.push({date,from:a,to:b,hrs,ot,workers:who,note:g('note'),by});
+      j.work.push({date,from:a,to:b,hrs,ot,workers:who,note:g('note'),...(g('item')&&g('item')!=='__new'?{item:g('item'),itemNote:g('itemNote')}:{}),by});
       /* carry the job's hours into attendance so overtime is paid */
       const fM=tm(a),tM=tm(b)<fM?tm(b)+1440:tm(b);
       for(const sid of who){let r=doc.r[sid];if(r&&(r.s==='A'||r.s==='L'))continue;
@@ -1500,11 +1502,10 @@ Object.assign(ACT,{
  useShift:b=>{const f=b.closest('form');setTime(f.querySelector('.tval[name=from]'),S.set.in);setTime(f.querySelector('.tval[name=to]'),S.set.out)},
  jfClear:b=>{const st=STG.new||[];st.forEach(x=>x.url&&URL.revokeObjectURL(x.url));delete STG.new;jobForm();toast('Fields cleared');const t=document.querySelector('#fJob input:not([type=hidden])');t&&t.focus()},
  ppToggle:b=>{const f=b.closest('form'),box=f.querySelector('.ppl');box.hidden=!box.hidden;b.textContent=box.hidden?'Different times for some people':'Same time for everyone';b.setAttribute('aria-expanded',String(!box.hidden));ppDraw(f)},
- wiAdd:b=>{const w=b.closest('.wiw');w.querySelector('.winew').hidden=false;w.querySelector('.winew input').focus()},
- wiCancel:b=>{const n=b.closest('.winew');n.hidden=true;n.querySelector('input').value=''},
- wiSave:b=>{const n=b.closest('.winew'),v=n.querySelector('input').value.trim();if(!v)return;const L=wItems();if(!L.some(x=>x.toLowerCase()===v.toLowerCase()))putSet({...S.set,items:[...(S.set.items||WI_DEF),v]});const sel=b.closest('.wiw').querySelector('select');if(![...sel.options].some(o=>o.value.toLowerCase()===v.toLowerCase()))sel.add(new Option(v,v));sel.value=[...sel.options].find(o=>o.value.toLowerCase()===v.toLowerCase()).value;sel.dispatchEvent(new Event('change',{bubbles:true}));n.hidden=true;n.querySelector('input').value=''},
+ wiCancel:b=>{const n=b.closest('.winew');n.hidden=true;n.querySelector('input').value='';const sel=b.closest('.wiw').querySelector('select');sel.value='';sel.dispatchEvent(new Event('change',{bubbles:true}))},
+ wiSave:b=>{const n=b.closest('.winew'),v=n.querySelector('input').value.trim();if(!v)return;const L=wItems();if(!L.some(x=>x.toLowerCase()===v.toLowerCase()))putSet({...S.set,items:[...(S.set.items||WI_DEF),v]});const sel=b.closest('.wiw').querySelector('select');if(![...sel.options].some(o=>o.value.toLowerCase()===v.toLowerCase()))sel.add(new Option(v,v),sel.options[sel.options.length-1]);sel.value=[...sel.options].find(o=>o.value.toLowerCase()===v.toLowerCase()).value;sel.dispatchEvent(new Event('change',{bubbles:true}));n.hidden=true;n.querySelector('input').value=''},
  editWork:b=>{const id=b.dataset.id,i=+b.dataset.i,x=(S.jobs[id].work||[])[i];const f=$('#fWork');if(!x||!f)return;f.dataset.edit=i;
-   f.date.value=x.date;setTime(f.querySelector('.tval[name=from]'),x.from);setTime(f.querySelector('.tval[name=to]'),x.to);f.ot.value=x.ot===otCalc(x.from,x.to)?'':x.ot;f.note.value=x.note||'';
+   f.date.value=x.date;setTime(f.querySelector('.tval[name=from]'),x.from);setTime(f.querySelector('.tval[name=to]'),x.to);f.ot.value=x.ot===otCalc(x.from,x.to)?'':x.ot;f.note.value=x.note||'';const wi=f.querySelector('[data-wi]');if(x.item&&![...wi.options].some(o=>o.value===x.item))wi.add(new Option(x.item,x.item),wi.options[wi.options.length-1]);wi.value=x.item||'';wi.dispatchEvent(new Event('change',{bubbles:true}));f.itemNote.value=x.itemNote||'';
    const w=f.querySelector('.ckw');w.querySelectorAll('.ck input').forEach(c=>c.checked=(x.workers||[]).includes(c.value));ckSync(w);
    const box=f.querySelector('.ppl');if(!box.hidden)f.querySelector('[data-a=ppToggle]').click();
    f.querySelector('.wh').textContent='Edit work log entry';f.querySelector('.wsub').textContent='Save changes';f.querySelector('[data-a=workCancel]').hidden=false;f.classList.add('editing');f.scrollIntoView({behavior:'smooth',block:'start'})},
